@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Claude Access Reddit? Why Not, and the Fix | RedCopilot guides</title>
+<meta name="description" content="No, Claude cannot open Reddit links by itself. See why Reddit is blocked and how RedCopilot gives Claude live Reddit posts with no Reddit API key.">
+<link rel="canonical" href="https://certifiedkarma.com/blog/can-claude-access-reddit">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can Claude Access Reddit? Why Not, and the Fix | RedCopilot guides">
+<meta property="og:description" content="No, Claude cannot open Reddit links by itself. See why Reddit is blocked and how RedCopilot gives Claude live Reddit posts with no Reddit API key.">
+<meta property="og:url" content="https://certifiedkarma.com/blog/can-claude-access-reddit">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Can Claude Access Reddit? Why Not, and the Fix</h1>
+<p class="meta">By Certified Karma team · Updated <time datetime="2026-12-07">7 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>No. Claude cannot open Reddit pages by itself. Reddit blocks bots that have no agreement with it, and Anthropic says its bots obey those blocks. The fix is a connector. <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit&amp;utm_content=answer">RedCopilot</a> by Certified Karma gives Claude live Reddit data: trending posts, thread search and subreddit activity. It is read-only and needs no Reddit API key.</p></section>
+<p class="lbl0">This guide answers</p><ul class="qs"><li>Can Claude access Reddit?</li><li>Why can&#x27;t Claude access Reddit?</li><li>How does RedCopilot give Claude access to Reddit?</li></ul>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You pasted a Reddit link into Claude and asked for a summary. Claude said it could not open the page. So can Claude access Reddit? Not by itself. This page shows why, and the fix: RedCopilot by Certified Karma, an AI chat and connector that gives Claude live Reddit marketing data.</p>
+
+<h2 id="can-claude-access-reddit">Can Claude access Reddit?</h2>
+
+<p>No, not by itself. Claude cannot open a reddit.com page, in the chat app or in Claude Code. It can still work with Reddit data in two ways: through a connector, or from text you paste in.</p>
+
+<div class="tbl"><table><thead><tr><th>How you ask</th><th>Does Claude get Reddit data?</th><th>What happens</th></tr></thead><tbody><tr><td data-label="How you ask"><strong><a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit" target="_blank" rel="noopener">RedCopilot, a chat with live Reddit marketing data</a></strong>, added to Claude as a connector</td><td data-label="Does Claude get Reddit data?">Yes</td><td data-label="What happens">Claude gets trending posts, thread search and subreddit activity</td></tr><tr><td data-label="How you ask">A Reddit link pasted into a Claude chat</td><td data-label="Does Claude get Reddit data?">No</td><td data-label="What happens">Claude says it cannot open the page</td></tr><tr><td data-label="How you ask">A Reddit page fetched by Claude Code</td><td data-label="Does Claude get Reddit data?">No</td><td data-label="What happens">"Claude Code is unable to fetch from www.reddit.com"</td></tr><tr><td data-label="How you ask">Claude in Chrome on a Reddit tab</td><td data-label="Does Claude get Reddit data?">No</td><td data-label="What happens">Claude says reddit.com is blocked</td></tr><tr><td data-label="How you ask">Thread text you copy and paste in</td><td data-label="Does Claude get Reddit data?">Yes</td><td data-label="What happens">It works, one thread at a time</td></tr></tbody></table></div>
+
+<p>Rows 2 and 4 are from <a href="https://www.whytryai.com/p/claude-code-cannot-access-reddit-fix" target="_blank" rel="noopener">a test by Why Try AI</a>. Row 3 is from our own test. Row 1 shows the RedCopilot tool results we pulled for this post. Both are shown below.</p>
+
+<p>Three reasons make the connector the fix. It reads live Reddit data, so Claude answers from this week's posts. It is read-only. And it needs no Reddit API key.</p>
+
+<figure class="post-figure"><a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit&amp;utm_content=figure"><img src="https://certifiedkarma.com/blog/img/redcopilot-chat.jpg" alt="RedCopilot answering a question with live Reddit threads" style="max-width:100%;height:auto;border-radius:12px" loading="lazy"></a><figcaption>RedCopilot answers "What features do people want in a CRM?" with what people in r/CRM are talking about.</figcaption></figure>
+
+<h2 id="why-cant-claude-access-reddit">Why can't Claude access Reddit?</h2>
+
+<p>Two public rules explain most of it. Reddit shuts out bots that have no agreement with it. And Anthropic says its bots obey such rules. Here are the facts, with one more on top.</p>
+
+<p><strong>1. Reddit closed its site to unknown bots.</strong> In June 2024, <a href="https://techcrunch.com/2024/06/25/reddits-upcoming-changes-attempt-to-safeguard-the-platform-against-ai-crawlers/" target="_blank" rel="noopener">TechCrunch reported</a> that Reddit was updating its robots.txt file. That file tells bots what they are allowed to read. Reddit also said it would keep "rate-limiting and blocking unknown bots and crawlers".</p>
+
+<p>The same report says who gets blocked: bots that do not follow Reddit's Public Content Policy and have no agreement with Reddit. A month later, <a href="https://9to5google.com/2024/07/24/reddit-search-engine-block-google-deal/" target="_blank" rel="noopener">9to5Google reported</a> that the file was changed "to block all bots from scraping any part of the site".</p>
+
+<p><strong>2. Anthropic says its bots obey robots.txt.</strong> <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Anthropic's help page</a> says its bots respect "do not crawl" signals "by honoring industry standard directives in robots.txt". One of those bots is Claude-User. It visits websites when a person asks Claude a question. The page also says the bots will not try to get past CAPTCHAs.</p>
+
+<p><strong>3. Reddit has data deals with Google and OpenAI.</strong> In February 2024, <a href="https://blog.google/inside-google/company-announcements/expanded-reddit-partnership/" target="_blank" rel="noopener">Google said</a> it "now has access to Reddit's Data API". In May 2024, <a href="https://openai.com/index/openai-and-reddit-partnership/" target="_blank" rel="noopener">Reddit and OpenAI announced</a> that OpenAI "will access Reddit's Data API". We found no such deal between Reddit and Anthropic.</p>
+
+<p>In June 2025, Reddit sued Anthropic. <a href="https://fortune.com/2025/06/04/reddit-sues-anthropic-user-comments-train-ai-claude/" target="_blank" rel="noopener">Fortune published the Associated Press report</a>. Reddit accused Anthropic of scraping its users' comments to train Claude. Anthropic said it disagreed with the claims and would defend itself.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 190" role="img" aria-label="Why Claude cannot access Reddit, in three steps"><g font-family="Inter" font-size="14" fill="#0d2a1f"><path d="M20,10h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="40">1. Reddit blocks bots that have no agreement with it</text><path d="M20,70h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="100">2. Anthropic says its bots obey a site's robots.txt file</text><path d="M20,130h600v48h-600z" fill="#b23b2e" stroke="#c9d3ce"/><text x="40" y="160" fill="#ffffff">3. So Claude does not open reddit.com pages</text></g></svg><figcaption>Two public rules that point the same way.</figcaption></figure>
+
+<p>Anthropic's help page does not name Reddit. <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" target="_blank" rel="noopener">Claude's Chrome help page</a> does not name it either. So we cannot tell you which fact causes the block. We can show you the block itself.</p>
+
+<h2 id="what-happens-when-you-ask-claude-to-open-reddit">What happens when you ask Claude to open Reddit?</h2>
+
+<p>It fails with a clear message. Here is a small test you can repeat.</p>
+
+<p><strong>Without a connector.</strong> We asked Claude Code to fetch a page on www.reddit.com. The answer was one line:</p>
+
+<blockquote>Claude Code is unable to fetch from www.reddit.com</blockquote>
+
+<p>A page on developers.reddit.com was refused the same way. In the same session, Claude Code opened news sites and help pages with no trouble.</p>
+
+<p>The chat app acts the same way. Why Try AI's screenshots show Claude failing to read a Reddit link. They also show Claude in Chrome saying that reddit.com is on its blocked list.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 200" role="img" aria-label="Claude asked for Reddit data without a connector and with a Reddit connector"><g font-family="Inter" font-size="13" fill="#0d2a1f"><path d="M20,10h290v180h-290z" fill="#ffffff" stroke="#c9d3ce"/><text x="40" y="40" font-size="15">Claude alone</text><text x="40" y="72">1. You paste a Reddit link</text><text x="40" y="100">2. Claude tries to open the page</text><text x="40" y="128">3. The page does not open</text><path d="M40,145h250v30h-250z" fill="#b23b2e"/><text x="52" y="165" fill="#ffffff">No Reddit data</text><path d="M330,10h290v180h-290z" fill="#f2f8f5" stroke="#1f8a5b"/><text x="350" y="40" font-size="15">Claude with a Reddit connector</text><text x="350" y="72">1. You ask a Reddit question</text><text x="350" y="100">2. Claude calls a connector tool</text><text x="350" y="128">3. The tool reads public Reddit data</text><path d="M350,145h250v30h-250z" fill="#1f8a5b"/><text x="362" y="165" fill="#f2f8f5">Posts, upvotes, comments</text></g></svg><figcaption>The same question, two ways.</figcaption></figure>
+
+<p><strong>With a connector.</strong> Then we called RedCopilot's MCP server, the same address Claude connects to, and ran its trending posts tool on r/ClaudeAI, sorted by top of the week. It gave back real posts. Here are the top three.</p>
+
+<div class="tbl"><table><thead><tr><th>Post title</th><th>Upvotes</th><th>Comments</th></tr></thead><tbody><tr><td data-label="Post title">"Marriage"</td><td data-label="Upvotes">3,971</td><td data-label="Comments">55</td></tr><tr><td data-label="Post title">"Claude is helping me build a game. Sharing my workflow."</td><td data-label="Upvotes">3,316</td><td data-label="Comments">461</td></tr><tr><td data-label="Post title">"Claude diagnosed a problem with my car from a 2 minute sound recording."</td><td data-label="Upvotes">2,351</td><td data-label="Comments">169</td></tr></tbody></table></div>
+
+<p>Next we ran thread search for the word "reddit" in the same subreddit. It brought back 8 posts. One was titled "Claude refuses to open Reddit. Has anybody found any workaround/hack?" It had 13 comments. People in r/ClaudeAI hit the same wall you did.</p>
+
+<p>The activity tool added the size of the place. It counted 1,901 posts and 17,969 comments in r/ClaudeAI from 30 November to 5 December 2026. The busiest posting hours were 17:00, 16:00 and 15:00 UTC.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 220" role="img" aria-label="Posts per day in r/ClaudeAI from 30 November to 5 December 2026"><g font-family="Inter" font-size="14" fill="#0d2a1f"><text x="20" y="33">30 Nov</text><path d="M110,16h282v24h-282z" fill="#1f8a5b"/><text x="400" y="33">338</text><text x="20" y="67">1 Dec</text><path d="M110,50h300v24h-300z" fill="#1f8a5b"/><text x="418" y="67">360</text><text x="20" y="101">2 Dec</text><path d="M110,84h270v24h-270z" fill="#1f8a5b"/><text x="388" y="101">324</text><text x="20" y="135">3 Dec</text><path d="M110,118h267v24h-267z" fill="#1f8a5b"/><text x="385" y="135">320</text><text x="20" y="169">4 Dec</text><path d="M110,152h230v24h-230z" fill="#1f8a5b"/><text x="348" y="169">276</text><text x="20" y="203">5 Dec</text><path d="M110,186h236v24h-236z" fill="#1f8a5b"/><text x="354" y="203">283</text></g></svg><figcaption>Posts per day in r/ClaudeAI, counted by the subreddit activity tool.</figcaption></figure>
+
+<p>Good to know: that thread search covered the newest 400 posts, about 29 hours of r/ClaudeAI. The busy hours come from the newest posts too. Thread search and activity update through the day.</p>
+
+<h2 id="how-do-you-give-claude-access-to-reddit">How do you give Claude access to Reddit?</h2>
+
+<p>Add a Reddit connector. <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">Claude's help page</a> says connectors "let Claude access your apps and services, retrieve your data, and take actions within connected services." The one we recommend only retrieves. It takes no actions on Reddit.</p>
+
+<p>Here is the same research, done two ways.</p>
+
+<div class="tbl"><table><thead><tr><th>Job</th><th>By hand</th><th>With RedCopilot in Claude</th></tr></thead><tbody><tr><td data-label="Job">See what a subreddit is talking about</td><td data-label="By hand">Open Reddit, read the top posts, paste them into Claude</td><td data-label="With RedCopilot in Claude">Ask "What is trending in r/SaaS this week?"</td></tr><tr><td data-label="Job">Find threads on your topic</td><td data-label="By hand">Search each subreddit and copy each thread</td><td data-label="With RedCopilot in Claude">Ask for threads on your topic in a subreddit</td></tr><tr><td data-label="Job">Find when a subreddit is busy</td><td data-label="By hand">Count posts by hour yourself</td><td data-label="With RedCopilot in Claude">Ask for the busiest hours</td></tr><tr><td data-label="Job">Sum up one thread from its link</td><td data-label="By hand">Copy the thread text and paste it in</td><td data-label="With RedCopilot in Claude">Ask for threads on that topic, or paste the text</td></tr></tbody></table></div>
+
+<p>Our guides to <a href="https://certifiedkarma.com/blog/reddit-trend-spotting" target="_blank" rel="noopener">Reddit trend spotting</a> and <a href="https://certifiedkarma.com/blog/reddit-customer-research" target="_blank" rel="noopener">Reddit customer research</a> show the manual way in full.</p>
+
+<h2 id="how-does-redcopilot-give-claude-access-to-reddit">How does RedCopilot give Claude access to Reddit?</h2>
+
+<p>RedCopilot is an AI chat with live Reddit marketing data: what people in a niche are talking about, what is trending and which threads are worth answering. It works as a web chat and as a hosted MCP server for Claude, ChatGPT and Cursor. It is read-only and needs no Reddit API key.</p>
+
+<p>In Claude, it is a custom connector with 7 read-only tools: trending posts, thread search, subreddit activity, subreddit search, user history, subreddit rules and account status.</p>
+
+<p>MCP is short for Model Context Protocol. <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">Its docs</a> call it "an open-source standard for connecting AI applications to external systems." Our guide to <a href="https://certifiedkarma.com/blog/reddit-mcp-server" target="_blank" rel="noopener">what a Reddit MCP server is</a> explains it in plain words.</p>
+
+<p>Set it up in five steps.</p>
+
+<ol><li><strong>Try it first.</strong> Open the web chat on the site and ask one Reddit question. The chat is free to try.</li><li><strong>Add it to Claude.</strong> On the site, click "Add to Claude" under "Works In Your AI".</li><li><strong>Or add it by hand.</strong> In Claude, open Customize, then Connectors. Click "+ Add", then "Add custom connector". Enter the server address `https://api.certifiedkarma.com/mcp` (the address in the <a href="https://registry.modelcontextprotocol.io/v0/servers?search=certifiedkarma" target="_blank" rel="noopener">official MCP registry</a>) and click "Continue", then "Add".</li><li><strong>Turn it on in a chat.</strong> Click the "+" button in the lower left of the chat. Open Connectors and switch it on.</li><li><strong>Ask.</strong> Try "What is trending in r/SaaS this week?"</li></ol>
+
+<figure class="post-figure"><svg viewBox="0 0 640 250" role="img" aria-label="Four steps to add RedCopilot to Claude as a custom connector"><g font-family="Inter" font-size="14" fill="#0d2a1f"><path d="M20,10h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="40">1. Customize, then Connectors, then "+ Add"</text><path d="M20,70h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="100">2. "Add custom connector", paste the server address</text><path d="M20,130h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="160">3. In a chat, "+" then Connectors, switch it on</text><path d="M20,190h600v48h-600z" fill="#1f8a5b" stroke="#c9d3ce"/><text x="40" y="220" fill="#f2f8f5">4. Ask a Reddit question</text></g></svg><figcaption>Adding RedCopilot to Claude by hand, from Claude's custom connector guide.</figcaption></figure>
+
+<p>Steps 3 and 4 are from <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Claude's custom connector guide</a>. The guide says custom connectors work on Free, Pro, Max, Ultra, Team and Enterprise plans. Free users are limited to one custom connector. On Team and Enterprise plans, an owner adds the connector first.</p>
+
+<p>Good to know: ask by topic or by subreddit, and it finds the threads for you. It never logs in to your Reddit account, so your account stays safe. You can try it free. Need something more? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. It is independent and not affiliated with Reddit.</p>
+
+<aside class="fromus" aria-label="Try RedCopilot"><div class="tx"><p class="lb">Give Claude Reddit</p><p class="msg">See which Reddit posts are trending in your niche this week, and which threads are worth answering, right inside Claude.</p></div><a class="btn2" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit&amp;utm_content=mid">Try RedCopilot free</a></aside>
+
+<figure class="post-figure"><a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit&amp;utm_content=figure"><img src="https://certifiedkarma.com/blog/img/redcopilot-data.jpg" alt="A search for CRM that returns recent posts from r/sales with scores and comment counts" style="max-width:100%;height:auto;border-radius:12px" loading="lazy"></a><figcaption>One search for "CRM" brings back recent r/sales posts with their scores and comment counts.</figcaption></figure>
+
+<h2 id="what-if-you-do-not-want-a-connector">What if you do not want a connector?</h2>
+
+<p>The connector is fix number one. Two more ways work, each with a limit.</p>
+
+<h3 id="paste-the-thread-text-yourself">Paste the thread text yourself</h3>
+
+<p>Open the thread in your browser. Copy the post and the comments you need. Paste them into Claude and ask your question.</p>
+
+<p>This works well for one thread. It is slow for research across many threads, because you do the reading and the copying.</p>
+
+<h3 id="run-an-open-source-reddit-server-yourself">Run an open-source Reddit server yourself</h3>
+
+<p>Pick this only if you already hold Reddit API access. The <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README</a> says "Reddit stopped accepting new requests for public API access on 2026-10-31". It adds that you need credentials "that Reddit has already approved".</p>
+
+<p>The <a href="https://github.com/jordanburke/reddit-mcp-server" target="_blank" rel="noopener">jordanburke/reddit-mcp-server README</a> says Reddit "blocks unauthenticated API requests with HTTP 403". That server also has a keyless mode, and its README lists the limits of that mode.</p>
+
+<p>Our list of the <a href="https://certifiedkarma.com/blog/best-reddit-mcp-servers" target="_blank" rel="noopener">best Reddit MCP servers</a> compares eight options. Our page on <a href="https://certifiedkarma.com/blog/reddit-api-pricing" target="_blank" rel="noopener">Reddit API pricing</a> has the dates and the costs.</p>
+
+<h3 id="what-should-you-skip">What should you skip?</h3>
+
+<p>Tricks to get around the block. I would not. Reddit blocks bots on purpose. Anthropic says its bots obey robots.txt and will not try to get past CAPTCHAs. Why Try AI tried browser tools too, and each try was blocked or refused.</p>
+
+<h2 id="how-do-you-check-that-it-worked">How do you check that it worked?</h2>
+
+<p>Run three small checks.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 190" role="img" aria-label="Three checks that Claude can now read Reddit data"><g font-family="Inter" font-size="14" fill="#0d2a1f"><path d="M20,10h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="40">1. Ask for this week's top posts in one subreddit</text><path d="M20,70h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="100">2. Open that subreddit and compare the top post</text><path d="M20,130h600v48h-600z" fill="#1f8a5b" stroke="#c9d3ce"/><text x="40" y="160" fill="#f2f8f5">3. Check its 7 tools are marked read-only</text></g></svg><figcaption>If check 1 fails, the connector is not switched on in that chat.</figcaption></figure>
+
+<ol><li><strong>Ask for a fact.</strong> Type "What are the top 3 posts in r/ClaudeAI this week?" A working setup answers with post titles, upvotes and comment counts.</li><li><strong>Compare.</strong> Open the subreddit in your browser and look at the top posts of the week. The first title should match.</li><li><strong>Check it is safe.</strong> <a href="https://glama.ai/mcp/connectors/com.certifiedkarma/redcopilot" target="_blank" rel="noopener">The Glama listing</a> marks each of the 7 tools as read-only, so your Reddit account stays safe.</li></ol>
+
+<p>Did check 1 fail? Open the "+" menu in the chat and make sure the connector is switched on. Then ask again.</p>
+
+<p>Want more ways to use it? See our list of the <a href="https://certifiedkarma.com/blog/best-claude-connectors" target="_blank" rel="noopener">best Claude connectors for marketing</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-claude-access-reddit-posts">Can Claude access Reddit posts?</h3>
+
+<p>Not by itself. Claude cannot open a reddit.com link. With a Reddit connector, Claude gets posts through the connector's tools: titles, text snippets, upvotes, comment counts and links.</p>
+
+<h3 id="why-does-claude-say-it-cannot-open-a-reddit-link">Why does Claude say it cannot open a Reddit link?</h3>
+
+<p>Reddit blocks bots that have no agreement with it, and Anthropic says its bots obey robots.txt. Nothing is wrong with your account or your link. In Claude Code the message reads "Claude Code is unable to fetch from www.reddit.com".</p>
+
+<h3 id="can-claude-search-reddit-with-redcopilot">Can Claude search Reddit with RedCopilot?</h3>
+
+<p>Yes. Thread search finds recent posts and comments in a subreddit by keyword. The trending posts tool shows the hot posts, or the top posts of the day, week or month. Ask about several subreddits and it runs the searches one after another.</p>
+
+<h3 id="is-there-a-claude-reddit-connector">Is there a Claude Reddit connector?</h3>
+
+<p>Yes. RedCopilot is a hosted Reddit connector that you add to Claude as a custom connector. Claude's guide says custom connectors "haven't been verified by Anthropic", so add only the ones you trust. This one is read-only, which keeps the risk low.</p>
+
+<h3 id="can-chatgpt-access-reddit">Can ChatGPT access Reddit?</h3>
+
+<p>OpenAI has a data deal with Reddit. In May 2024 the two companies said OpenAI would bring Reddit content to ChatGPT through Reddit's Data API. For marketing questions, the same connector works in ChatGPT too. See <a href="https://certifiedkarma.com/blog/chatgpt-for-market-research" target="_blank" rel="noopener">ChatGPT for market research</a>.</p>
+
+<h3 id="can-claude-code-read-reddit">Can Claude Code read Reddit?</h3>
+
+<p>Not with its own fetch tool. In our test it answered "Claude Code is unable to fetch from www.reddit.com". A Reddit MCP server gives it Reddit data again. Never let a tool post for you, though. Our guide to <a href="https://certifiedkarma.com/blog/reddit-automation-tools" target="_blank" rel="noopener">Reddit automation tools</a> explains why.</p>
+
+<aside class="fromus" aria-label="Try RedCopilot"><div class="tx"><p class="lb">Your next step</p><p class="msg">Ask what people in your niche are talking about on Reddit this week, the question Claude cannot answer alone.</p></div><a class="btn2" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit&amp;utm_content=end">Try RedCopilot free</a></aside>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener">Does Anthropic crawl data from the web, and how can site owners block the crawler? (Claude Help Center)</a></li><li><a href="https://techcrunch.com/2024/06/25/reddits-upcoming-changes-attempt-to-safeguard-the-platform-against-ai-crawlers/" target="_blank" rel="noopener">Reddit's upcoming changes attempt to safeguard the platform against AI crawlers (TechCrunch)</a></li><li><a href="https://9to5google.com/2024/07/24/reddit-search-engine-block-google-deal/" target="_blank" rel="noopener">Reddit now blocks all search engines other than Google (9to5Google)</a></li><li><a href="https://blog.google/inside-google/company-announcements/expanded-reddit-partnership/" target="_blank" rel="noopener">Google expands partnership with Reddit (Google)</a></li><li><a href="https://openai.com/index/openai-and-reddit-partnership/" target="_blank" rel="noopener">OpenAI and Reddit Partnership (OpenAI)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0/servers?search=certifiedkarma" target="_blank" rel="noopener">RedCopilot in the official MCP registry</a></li><li><a href="https://fortune.com/2025/06/04/reddit-sues-anthropic-user-comments-train-ai-claude/" target="_blank" rel="noopener">Reddit sues Anthropic for allegedly sneaking user comments to train Claude AI (Associated Press, in Fortune)</a></li><li><a href="https://www.whytryai.com/p/claude-code-cannot-access-reddit-fix" target="_blank" rel="noopener">How To Give Claude Code Access To Reddit (Why Try AI)</a></li><li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">Use connectors to extend Claude's capabilities (Claude Help Center)</a></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Get started with custom connectors using remote MCP (Claude Help Center)</a></li><li><a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" target="_blank" rel="noopener">Get started with Claude in Chrome (Claude Help Center)</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol (MCP)? (official docs)</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">karanb192/reddit-mcp-buddy (GitHub)</a></li><li><a href="https://github.com/jordanburke/reddit-mcp-server" target="_blank" rel="noopener">jordanburke/reddit-mcp-server (GitHub)</a></li><li><a href="https://glama.ai/mcp/connectors/com.certifiedkarma/redcopilot" target="_blank" rel="noopener">Glama connector listing</a></li><li><a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit" target="_blank" rel="noopener">Product site</a></li><li>Live trending posts, thread search and subreddit activity for r/ClaudeAI, pulled for this post</li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=can-claude-access-reddit">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://certifiedkarma.com/blog/can-claude-access-reddit">certifiedkarma.com</a>. Read the original at <a href="https://certifiedkarma.com/blog/can-claude-access-reddit">https://certifiedkarma.com/blog/can-claude-access-reddit</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

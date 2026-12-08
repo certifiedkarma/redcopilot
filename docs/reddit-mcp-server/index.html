@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit MCP Server: Give ChatGPT, Claude and Cursor Reddit Data | RedCopilot guides</title>
+<meta name="description" content="What a Reddit MCP server is, what it can do inside ChatGPT, Claude and Cursor, the 7 read-only RedCopilot tools, and what to check before you add one.">
+<link rel="canonical" href="https://certifiedkarma.com/blog/reddit-mcp-server">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit MCP Server: Give ChatGPT, Claude and Cursor Reddit Data | RedCopilot guides">
+<meta property="og:description" content="What a Reddit MCP server is, what it can do inside ChatGPT, Claude and Cursor, the 7 read-only RedCopilot tools, and what to check before you add one.">
+<meta property="og:url" content="https://certifiedkarma.com/blog/reddit-mcp-server">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit MCP Server: Give ChatGPT, Claude and Cursor Reddit Data</h1>
+<p class="meta">By Certified Karma team · Updated <time datetime="2026-12-06">6 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>A Reddit MCP server lets an AI app like Claude, ChatGPT or Cursor read Reddit data while you chat. You add the server to your AI app once. Then you can ask things like &quot;which subreddits fit my product and what are their rules?&quot; and the AI fetches the answer from Reddit instead of guessing.</p></section>
+<p class="lbl0">This guide answers</p><ul class="qs"><li>What is an MCP server?</li><li>What can a Reddit MCP server do?</li><li>Is a Reddit MCP server safe to use?</li></ul>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You asked ChatGPT which subreddits to post in. It gave you a confident list. Half the names were wrong, closed or full of rules it did not mention. AI models answer from memory, and Reddit changes every day. A Reddit MCP server fixes that by letting the AI look things up. Here is what it is and how it works.</p>
+
+<h2 id="what-is-an-mcp-server">What is an MCP server?</h2>
+
+<p>MCP stands for Model Context Protocol. Its official docs call it "an open-source standard for connecting AI applications to external systems." They compare it to a USB-C port: one standard plug, many devices.</p>
+
+<p>An MCP server is the thing on the other end of that plug. It offers tools the AI can call. A weather MCP server gives the AI a "get weather" tool. A Reddit MCP server gives it Reddit tools.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 250" role="img" aria-label="How a Reddit MCP server works"><g font-family="Inter" font-size="15" fill="#0d2a1f"><path d="M20,10h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="40">1. You ask your AI app a Reddit question</text><path d="M20,70h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="100">2. The AI picks a tool from the Reddit MCP server</text><path d="M20,130h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="160">3. The server reads public Reddit data</text><path d="M20,190h600v48h-600z" fill="#1f8a5b" stroke="#c9d3ce"/><text x="40" y="220" fill="#f2f8f5">4. The AI answers with that data</text></g></svg><figcaption>The AI decides which tool to call. You just ask in plain words.</figcaption></figure>
+
+<h2 id="what-can-a-reddit-mcp-server-do">What can a Reddit MCP server do?</h2>
+
+<p>It depends on the server. Ours is called <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server" target="_blank" rel="noopener">RedCopilot</a>. It has seven tools, all read-only:</p>
+
+<div class="tbl"><table><thead><tr><th>Tool</th><th>What you can ask</th></tr></thead><tbody><tr><td data-label="Tool">find&#95;subreddits</td><td data-label="What you can ask">"Which subreddits talk about invoicing?"</td></tr><tr><td data-label="Tool">subreddit&#95;rules</td><td data-label="What you can ask">"What are r/SaaS's rules and karma limits?"</td></tr><tr><td data-label="Tool">subreddit&#95;activity</td><td data-label="What you can ask">"How busy is r/startups, and when?"</td></tr><tr><td data-label="Tool">trending&#95;posts</td><td data-label="What you can ask">"What is hot in r/marketing right now?"</td></tr><tr><td data-label="Tool">search&#95;threads</td><td data-label="What you can ask">"What did r/SaaS say about pricing this month?"</td></tr><tr><td data-label="Tool">user&#95;history</td><td data-label="What you can ask">"What does this user post about?"</td></tr><tr><td data-label="Tool">account&#95;status</td><td data-label="What you can ask">"Is my account shadowbanned?"</td></tr></tbody></table></div>
+
+<p>None of the tools post, vote or log in to Reddit. They read public data only.</p>
+
+<h2 id="which-ai-apps-can-use-a-reddit-mcp-server">Which AI apps can use a Reddit MCP server?</h2>
+
+<p>Most big ones now support MCP. The MCP docs list Claude, ChatGPT, Visual Studio Code and Cursor among the apps that support it. RedCopilot's site lists Claude, ChatGPT, Cursor, VS Code, Windsurf and Gemini CLI.</p>
+
+<p>Each app adds servers in its own way, usually in a "connectors" or "MCP" settings page. The <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP docs</a> link to each app's own setup guide.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 158" role="img" aria-label="Where a Reddit MCP server works"><g font-family="Inter" fill="#0d2a1f" text-anchor="middle"><path d="M10,10h200v138h-200z" fill="#f2f8f5" stroke="#c9d3ce"/><path d="M10,10h200v40h-200z" fill="#1f8a5b"/><text x="110" y="36" font-size="15" fill="#f2f8f5">Chat apps</text><text x="110" y="76" font-size="13">Claude</text><text x="110" y="100" font-size="13">ChatGPT</text><text x="110" y="124" font-size="13">Add as a connector</text><path d="M220,10h200v138h-200z" fill="#f2f8f5" stroke="#c9d3ce"/><path d="M220,10h200v40h-200z" fill="#1f8a5b"/><text x="320" y="36" font-size="15" fill="#f2f8f5">Code editors</text><text x="320" y="76" font-size="13">Cursor</text><text x="320" y="100" font-size="13">VS Code</text><text x="320" y="124" font-size="13">Windsurf</text><path d="M430,10h200v138h-200z" fill="#f2f8f5" stroke="#c9d3ce"/><path d="M430,10h200v40h-200z" fill="#1f8a5b"/><text x="530" y="36" font-size="15" fill="#f2f8f5">Command line</text><text x="530" y="76" font-size="13">Gemini CLI</text><text x="530" y="100" font-size="13">Claude Code</text><text x="530" y="124" font-size="13">Add by config</text></g></svg><figcaption>Setup differs by app. Each app has its own guide.</figcaption></figure>
+
+<h2 id="what-does-a-real-answer-look-like">What does a real answer look like?</h2>
+
+<p>Here is one tool call from 6 December 2026. We asked for the rules of r/SaaS. The server returned 857,973 members, the community type, and the full rule list. One rule says promotion is allowed with a "Max 1 mention or 3 links can be shared every 60 days."</p>
+
+<p>Another rule surprised us. r/SaaS does not allow promotion for products made for "advertising, promotional outreach, lead/opportunity detection, or ad/content generation." An AI working from memory would likely miss that. A live lookup did not.</p>
+
+<h2 id="how-do-i-add-redcopilot-to-my-ai-app">How do I add RedCopilot to my AI app?</h2>
+
+<p>Sign in on the RedCopilot site and open the app page. It shows how to connect your AI app, with an "Add to Claude" button and an MCP key for apps like Cursor and Claude Code. MCP access comes with the paid plans. The plans section on the site shows which plan covers which apps.</p>
+
+<p>You can also try it without any setup. The RedCopilot chat on the site is free to try. RedCopilot is made by Certified Karma and is not affiliated with Reddit.</p>
+
+<h2 id="why-not-just-ask-chatgpt-about-reddit">Why not just ask ChatGPT about Reddit?</h2>
+
+<p>Because the AI's memory is old. Models learn from data up to a cutoff date. After that, they do not know what changed. On Reddit, a lot changes: rules, mods, community size, and which communities still exist.</p>
+
+<p>Some AI apps can search the web. That helps, but web search often lands on old blog lists or a few threads. It rarely reads a community's current rule list.</p>
+
+<p>An MCP server gives the AI a direct tool for each question. Rules come from the rules. Activity comes from counted posts. That makes answers you can check.</p>
+
+<p>We saw the gap ourselves. Many online lists still suggest r/selfpromotion and r/shamelessplug. When RedCopilot looked them up on 6 December 2026, both came back as "not found."</p>
+
+<h2 id="is-an-mcp-server-the-same-as-the-reddit-api">Is an MCP server the same as the Reddit API?</h2>
+
+<p>No. The Reddit API is Reddit's own way for apps to read Reddit data, and developers write code for it. An MCP server is a layer your AI app can use directly, with no code from you. RedCopilot is its own service, independent and not affiliated with Reddit. It gives you API access of its own: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly.</p>
+
+<h2 id="is-a-reddit-mcp-server-safe-to-use">Is a Reddit MCP server safe to use?</h2>
+
+<p>A read-only one is low risk for your Reddit account, because it never acts as you. It does not need your Reddit password. Still, check three things for any MCP server:</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 190" role="img" aria-label="Three checks before you add any MCP server"><g font-family="Inter" font-size="15" fill="#0d2a1f"><path d="M20,10h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="40">1. Is it read-only, or can it post and vote?</text><path d="M20,70h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="100">2. Does it ask for your Reddit password?</text><path d="M20,130h600v48h-600z" fill="#1f8a5b" stroke="#c9d3ce"/><text x="40" y="160" fill="#f2f8f5">3. Who runs it, and what data does it keep?</text></g></svg><figcaption>A tool that can post as you is a much bigger risk than one that reads.</figcaption></figure>
+
+<p>Tools that post or vote for you are a different story. Reddit's rules ban "content manipulation," and automated posting is how many accounts get flagged. Our guide to <a href="https://certifiedkarma.com/blog/reddit-automation-tools" target="_blank" rel="noopener">Reddit automation tools</a> explains what is safe.</p>
+
+<h2 id="what-can-i-do-with-it-first">What can I do with it first?</h2>
+
+<p>Start with one real question. Good first questions:</p>
+
+<ul><li>"Find 10 subreddits for my product where new accounts can post." See also <a href="https://certifiedkarma.com/blog/how-to-find-subreddits" target="_blank" rel="noopener">how to find subreddits</a>.</li><li>"Read the rules of r/startups and tell me if I can share my launch." See also <a href="https://certifiedkarma.com/blog/subreddit-rules" target="_blank" rel="noopener">subreddit rules</a>.</li><li>"Check if my account is shadowbanned." See also our <a href="https://certifiedkarma.com/blog/reddit-shadowban-recovery" target="_blank" rel="noopener">shadowban guide</a>.</li></ul>
+
+<p>Your next step: ask one Reddit question in the free chat, and compare the answer with what your AI app says from memory.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol (MCP)? (official docs)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li>Live rule lookup from <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server" target="_blank" rel="noopener">RedCopilot</a>, as of 6 December 2026</li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://certifiedkarma.com/blog/reddit-mcp-server">certifiedkarma.com</a>. Read the original at <a href="https://certifiedkarma.com/blog/reddit-mcp-server">https://certifiedkarma.com/blog/reddit-mcp-server</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Algorithm: How Hot, Best, Top, Rising Work | RedCopilot guides</title>
+<meta name="description" content="How the Reddit algorithm ranks posts: Hot, Best, Top, New, Controversial and Rising, from Reddit&#x27;s own code, with live r/SaaS data pulled via RedCopilot.">
+<link rel="canonical" href="https://certifiedkarma.com/blog/reddit-algorithm">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Algorithm: How Hot, Best, Top, Rising Work | RedCopilot guides">
+<meta property="og:description" content="How the Reddit algorithm ranks posts: Hot, Best, Top, New, Controversial and Rising, from Reddit&#x27;s own code, with live r/SaaS data pulled via RedCopilot.">
+<meta property="og:url" content="https://certifiedkarma.com/blog/reddit-algorithm">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Algorithm: How Hot, Best, Top, Rising Work</h1>
+<p class="meta">By Certified Karma team · Updated <time datetime="2026-12-07">7 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>The Reddit algorithm is a set of sorts. Hot mixes votes with post age, Top counts votes in a time range, Best ranks comments by how sure Reddit is they are liked, and the home feed adds personal picks. <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm&amp;utm_content=answer">RedCopilot</a> by Certified Karma, a chat with live Reddit marketing data, shows any subreddit&#x27;s hot and top posts side by side.</p></section>
+<p class="lbl0">This guide answers</p><ul class="qs"><li>How does the Reddit algorithm work?</li><li>What is the difference between Hot and Top on Reddit?</li><li>How does RedCopilot show the Reddit algorithm at work?</li></ul>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your post got 30 upvotes and still sank below a post with 4. That is the Reddit algorithm at work. This page shows how each sort ranks posts, with Reddit's own published code, live data from one subreddit, and how <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm" target="_blank" rel="noopener">RedCopilot by Certified Karma, a chat with live Reddit marketing data</a> lets you watch it happen.</p>
+
+<h2 id="how-does-the-reddit-algorithm-work">How does the Reddit algorithm work?</h2>
+
+<p>The Reddit algorithm is not one formula. It is a set of sorts, and each one ranks posts by different rules. Votes matter in all of them. Time matters a lot in Hot. Your own activity matters in the home feed.</p>
+
+<div class="tbl"><table><thead><tr><th>Sort</th><th>What it ranks by</th><th>Best used for</th></tr></thead><tbody><tr><td data-label="Sort"><strong>Hot</strong></td><td data-label="What it ranks by">Net votes, with newer posts getting a big head start</td><td data-label="Best used for">What a subreddit cares about right now</td></tr><tr><td data-label="Sort"><strong>Top</strong></td><td data-label="What it ranks by">Net votes inside a time range, like a day or a week</td><td data-label="Best used for">The proven winners of a period</td></tr><tr><td data-label="Sort"><strong>Best</strong> (comments)</td><td data-label="What it ranks by">How sure Reddit can be that people like a comment</td><td data-label="Best used for">Reading the strongest replies first</td></tr><tr><td data-label="Sort"><strong>New</strong></td><td data-label="What it ranks by">Time only, newest first</td><td data-label="Best used for">Catching posts before anyone else</td></tr><tr><td data-label="Sort"><strong>Controversial</strong></td><td data-label="What it ranks by">Many votes, split close to half up and half down</td><td data-label="Best used for">Finding fights and hot takes</td></tr><tr><td data-label="Sort"><strong>Rising</strong></td><td data-label="What it ranks by">Recent posts gaining upvotes</td><td data-label="Best used for">Spotting posts on the way up</td></tr></tbody></table></div>
+
+<p>Reddit's own announcement, quoted by <a href="https://www.socialmediatoday.com/news/reddit-looks-to-improve-content-discovery-with-algorithm-defined-best-lis/603446/" target="_blank" rel="noopener">Social Media Today</a>, lists the same options: "Hot, New Top, Controversial, Rising, and the very best of them all, the Best sort."</p>
+
+<p>The formulas below come from Reddit's own source code, which Reddit published on <a href="https://github.com/reddit-archive/reddit" target="_blank" rel="noopener">GitHub</a>. Good to know: that code was archived on 9 November 2017. Reddit may have changed the math since. It is still the clearest public view of how the sorts were built.</p>
+
+<figure class="post-figure"><a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm&amp;utm_content=figure"><img src="https://certifiedkarma.com/blog/img/redcopilot-chat.jpg" alt="RedCopilot answering a question with live Reddit threads" style="max-width:100%;height:auto;border-radius:12px" loading="lazy"></a><figcaption>RedCopilot searches the right subreddits and sums up what people there talk about most right now.</figcaption></figure>
+
+<h2 id="what-does-hot-mean-on-reddit">What does Hot mean on Reddit?</h2>
+
+<p>Hot ranks posts by votes, but time counts just as much. In Reddit's published <a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/db/_sorts.pyx" target="_blank" rel="noopener">sort code</a>, the hot score is two parts added together:</p>
+
+<ol><li><strong>Votes:</strong> the log (base 10) of upvotes minus downvotes. 10 net votes add 1 point. 100 add 2. 1,000 add 3.</li><li><strong>Time:</strong> when the post was made, in seconds after a fixed date in December 2005, divided by 45,000. A newer post gets 1 more point for every 12.5 hours.</li></ol>
+
+<p>So in that formula, a post 12.5 hours newer with 10 votes ties an older post with 100 votes. The first 10 votes count as much as the next 90. This is why a fresh post with a few votes can sit above an old post with many.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 230" role="img" aria-label="Reddit hot formula: votes a post needs to tie, by how much older it is"><g font-family="Inter" font-size="14" fill="#0d2a1f"><text x="20" y="28">Votes needed to tie a new post with 10 votes (old hot formula)</text><path d="M160,50h40v26h-40z" fill="#1f8a5b"/><text x="20" y="68">Same age</text><text x="210" y="68">10 votes</text><path d="M160,92h120v26h-120z" fill="#1f8a5b"/><text x="20" y="110">12.5 hours older</text><text x="290" y="110">100 votes</text><path d="M160,134h300v26h-300z" fill="#1f8a5b"/><text x="20" y="152">25 hours older</text><text x="470" y="152">1,000 votes</text><text x="20" y="200" font-size="12">Bars are not to scale. Each 12.5 hours of age costs a factor of 10 in votes.</text></g></svg><figcaption>In the old hot formula, age costs a post a lot of votes.</figcaption></figure>
+
+<h2 id="what-do-best-top-new-controversial-and-rising-do">What do Best, Top, New, Controversial and Rising do?</h2>
+
+<p>Each sort answers a different question. Here is each one in plain words.</p>
+
+<h3 id="best">Best</h3>
+
+<p>In the published code, Best (named "confidence" there) is the <a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/models/account.py" target="_blank" rel="noopener">default sort for comments</a>. It does not rank by raw score. It ranks by the lower bound of a <a href="https://www.evanmiller.org/how-not-to-sort-by-average-rating.html" target="_blank" rel="noopener">Wilson score interval</a>. In plain words, it asks how sure we can be, given the votes so far, that people like the comment. Reddit's code uses 80% confidence.</p>
+
+<p>Worked from that code: a comment with 10 upvotes and 0 downvotes scores about 0.86. A comment with 40 up and 20 down scores about 0.59. So the comment with the lower net score (10 against 20) ranks higher, because every vote it got was positive.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 190" role="img" aria-label="Reddit Best comment sort: a comment with 10 up and 0 down beats one with 40 up and 20 down"><g font-family="Inter" font-size="14" fill="#0d2a1f"><text x="20" y="28">Best score (Wilson lower bound, 80% confidence)</text><text x="20" y="72">10 up, 0 down</text><path d="M200,54h344v26h-344z" fill="#1f8a5b"/><text x="554" y="72">0.86</text><text x="20" y="120">40 up, 20 down</text><path d="M200,102h236v26h-236z" fill="#c9d3ce"/><text x="446" y="120">0.59</text><text x="20" y="168" font-size="12">Net score 10 beats net score 20, because all of its votes were up.</text></g></svg><figcaption>Worked from Reddit's published confidence sort code.</figcaption></figure>
+
+<h3 id="top">Top</h3>
+
+<p>Top is the simplest sort. In the <a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/db/queries.py" target="_blank" rel="noopener">published code</a>, it ranks by score, which the code defines as upvotes minus downvotes, inside the time range you pick. Age does not matter inside the range.</p>
+
+<h3 id="new">New</h3>
+
+<p>New shows posts by time, newest first. Votes play no part. It is the place to see posts before votes shape them.</p>
+
+<h3 id="controversial">Controversial</h3>
+
+<p>Controversial looks for posts with many votes that split close to even. The code takes total votes to the power of a "balance" number: the smaller vote count divided by the larger one. 50 up and 50 down scores 100. 90 up and 10 down scores under 2.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 190" role="img" aria-label="Reddit Controversial sort: 50 up and 50 down scores 100, 90 up and 10 down scores about 1.67"><g font-family="Inter" font-size="14" fill="#0d2a1f"><text x="20" y="28">Controversy score, 100 votes each</text><text x="20" y="72">50 up, 50 down</text><path d="M200,54h340v26h-340z" fill="#b23b2e"/><text x="550" y="72">100</text><text x="20" y="120">90 up, 10 down</text><path d="M200,102h6v26h-6z" fill="#c9d3ce"/><text x="216" y="120">about 1.67</text><text x="20" y="168" font-size="12">Same number of votes. Only the even split counts as controversial.</text></g></svg><figcaption>Worked from Reddit's published controversy sort code.</figcaption></figure>
+
+<h3 id="rising">Rising</h3>
+
+<p>Rising picks recent posts that are gaining upvotes. In the published <a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/rising.py" target="_blank" rel="noopener">rising code</a>, only posts with more than 1 upvote count. The <a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/count.py" target="_blank" rel="noopener">part that counted activity</a> is only a stub in the public code, so the exact math is not public.</p>
+
+<h2 id="hot-vs-top-what-does-one-subreddit-look-like-today">Hot vs Top: what does one subreddit look like today?</h2>
+
+<p>The two lists look very different, even on the same day. I asked RedCopilot for the hot posts and the top posts of the day in r/SaaS. Both lists were pulled live on 6 December 2026 at 22:13 UTC.</p>
+
+<div class="tbl"><table><thead><tr><th>Rank</th><th>Hot: score, posted (UTC)</th><th>Top of the day: score, posted (UTC)</th></tr></thead><tbody><tr><td data-label="Rank">1</td><td data-label="Hot: score, posted (UTC)">4 votes, 6 Dec 19:10</td><td data-label="Top of the day: score, posted (UTC)">31 votes, 6 Dec 00:47</td></tr><tr><td data-label="Rank">2</td><td data-label="Hot: score, posted (UTC)">9 votes, 6 Dec 15:30</td><td data-label="Top of the day: score, posted (UTC)">18 votes, 6 Dec 05:29</td></tr><tr><td data-label="Rank">3</td><td data-label="Hot: score, posted (UTC)">5 votes, 6 Dec 18:40</td><td data-label="Top of the day: score, posted (UTC)">12 votes, 6 Dec 07:18</td></tr><tr><td data-label="Rank">4</td><td data-label="Hot: score, posted (UTC)">3 votes, 6 Dec 19:50</td><td data-label="Top of the day: score, posted (UTC)">9 votes, 6 Dec 00:44</td></tr><tr><td data-label="Rank">5</td><td data-label="Hot: score, posted (UTC)">6 votes, 6 Dec 15:23</td><td data-label="Top of the day: score, posted (UTC)">8 votes, 6 Dec 15:30</td></tr></tbody></table></div>
+
+<p>What the data shows:</p>
+
+<ul><li><strong>The top post of the day was not in the hot top 10.</strong> It had 31 votes, but it was over 21 hours old.</li><li><strong>The number 1 hot post had 4 votes.</strong> It was 3 hours old, so time carried it.</li><li><strong>The number 2 top post sat at number 10 in hot.</strong> It had 18 votes and was about 17 hours old.</li></ul>
+
+<p>This is the hot formula at work: a few hours of age outweighed a few dozen votes. Scores also move a little between loads. One post showed 9 votes in the hot list and 8 in the top list a second later, so read this as a snapshot.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 200" role="img" aria-label="r/SaaS on 6 December 2026: top post of the day versus number 1 hot post"><g font-family="Inter" font-size="14" fill="#0d2a1f"><path d="M20,10h290v170h-290z" fill="#f2f8f5" stroke="#1f8a5b"/><text x="40" y="42" font-weight="600">Number 1 in Hot</text><text x="40" y="78">4 votes</text><text x="40" y="108">3 hours old</text><text x="40" y="150" font-size="12">Time carried it to the top</text><path d="M330,10h290v170h-290z" fill="#ffffff" stroke="#c9d3ce"/><text x="350" y="42" font-weight="600">Number 1 in Top (day)</text><text x="350" y="78">31 votes</text><text x="350" y="108">Over 21 hours old</text><text x="350" y="150" font-size="12" fill="#b23b2e">Not in the hot top 10</text></g></svg><figcaption>Same subreddit, same minute, two sorts. Data pulled live on 6 December 2026.</figcaption></figure>
+
+<aside class="fromus" aria-label="Try RedCopilot"><div class="tx"><p class="lb">See both lists</p><p class="msg">Get the hot and top posts of your subreddit side by side, and see which posts the algorithm is pushing today.</p></div><a class="btn2" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm&amp;utm_content=mid">Try RedCopilot free</a></aside>
+
+<h2 id="how-does-redcopilot-help-you-see-the-reddit-algorithm-at-work">How does RedCopilot help you see the Reddit algorithm at work?</h2>
+
+<p>RedCopilot by Certified Karma is an AI chat with live Reddit marketing data: what people in a niche talk about, what is trending, and which threads are worth answering. It works as a web chat free to try, and as a hosted MCP server for Claude, ChatGPT and Cursor. It is read-only, needs no Reddit API key, and is not affiliated with Reddit.</p>
+
+<p>For this topic, the trending posts tool gives you the hot list or the top list (day, week or month) of any subreddit, with scores, comment counts and post times. That is the raw material to see what the algorithm rewards in your niche.</p>
+
+<div class="tbl"><table><thead><tr><th>Job</th><th>By hand</th><th>With RedCopilot</th></tr></thead><tbody><tr><td data-label="Job">Compare Hot and Top</td><td data-label="By hand">Open the subreddit, switch sorts, copy each post</td><td data-label="With RedCopilot">Ask one question, get both lists</td></tr><tr><td data-label="Job">See post ages</td><td data-label="By hand">Hover over each time stamp</td><td data-label="With RedCopilot">Post times come in the answer</td></tr><tr><td data-label="Job">Check several subreddits</td><td data-label="By hand">Repeat for each one</td><td data-label="With RedCopilot">Ask about each one in the same chat</td></tr><tr><td data-label="Job">Find threads to answer</td><td data-label="By hand">Scroll and guess</td><td data-label="With RedCopilot">Ask which hot threads match your topic</td></tr><tr><td data-label="Job">See busy hours</td><td data-label="By hand">Guess from post times</td><td data-label="With RedCopilot">The subreddit activity tool lists the busiest hours</td></tr></tbody></table></div>
+
+<p>Good questions to start with:</p>
+
+<ul><li>"Show me the hot posts and the top posts of the day in r/SaaS."</li><li>"What is trending in r/marketing this week, and how old are those posts?"</li><li>"Which hot threads in r/smallbusiness ask about invoicing tools?"</li></ul>
+
+<p>Good to know: its trending tool shows Hot posts and the Top posts of the day, week or month. It never logs in to your Reddit account, so your account stays safe.</p>
+
+<figure class="post-figure"><a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm&amp;utm_content=figure"><img src="https://certifiedkarma.com/blog/img/redcopilot-data.jpg" alt="Live Reddit posts with upvotes and comment counts for one subreddit" style="max-width:100%;height:auto;border-radius:12px" loading="lazy"></a><figcaption>The chat finds Reddit posts on a topic, with upvotes, comments and dates.</figcaption></figure>
+
+<h2 id="how-does-the-home-feed-pick-posts-in-2026">How does the home feed pick posts in 2026?</h2>
+
+<p>Your home feed is more personal than the subreddit sorts. It has changed in a big way at least three times since 2021.</p>
+
+<div class="tbl"><table><thead><tr><th>When</th><th>What changed</th><th>Source</th></tr></thead><tbody><tr><td data-label="When">By July 2021</td><td data-label="What changed">On mobile, the home feed Best sort began to use machine learning on your upvotes, downvotes, subscriptions, posts and comments</td><td data-label="Source"><a href="https://www.socialmediatoday.com/news/reddit-looks-to-improve-content-discovery-with-algorithm-defined-best-lis/603446/" target="_blank" rel="noopener">Social Media Today</a></td></tr><tr><td data-label="When">December 2025</td><td data-label="What changed">Reddit said r/popular would no longer be shown to new users, to show "better, more relevant, and personalized posts"</td><td data-label="Source"><a href="https://www.heise.de/en/news/More-personalization-Reddit-bids-farewell-to-the-front-page-of-the-internet-11103270.html" target="_blank" rel="noopener">heise online</a></td></tr><tr><td data-label="When">October 2026</td><td data-label="What changed">Reddit began rolling out separate "For You" and "Following" home feeds, after r/all was deprecated earlier in the year</td><td data-label="Source"><a href="https://www.digitaltrends.com/phones/reddit-wants-to-send-you-down-new-rabbit-holes-with-its-personalized-for-you-feed/" target="_blank" rel="noopener">Digital Trends</a></td></tr></tbody></table></div>
+
+<p>In that 2021 announcement, Reddit described the old Best home sort: it "used upvotes, downvotes, the age of posts, and how much time someone spent on a community."</p>
+
+<p>Today, Following shows posts only from subreddits you joined. For You mixes your joined subreddits with recommendations based on your interests and activity, as <a href="https://tech.slashdot.org/story/26/10/29/0518249/reddit-is-getting-a-for-you-feed" target="_blank" rel="noopener">Slashdot reported</a>. Reddit remembers which feed you used last.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 200" role="img" aria-label="How the Reddit home feed is built in 2026: Following versus For You"><g font-family="Inter" font-size="14" fill="#0d2a1f"><path d="M20,10h600v48h-600z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="40" y="40">Your home page has two feeds</text><path d="M20,80h290v100h-290z" fill="#ffffff" stroke="#1f8a5b"/><text x="40" y="110" font-weight="600">Following</text><text x="40" y="136">Only subreddits you joined</text><text x="40" y="160" font-size="12">You control it by joining and leaving</text><path d="M330,80h290v100h-290z" fill="#ffffff" stroke="#1f8a5b"/><text x="350" y="110" font-weight="600">For You</text><text x="350" y="136">Joined subreddits plus picks</text><text x="350" y="160" font-size="12">Picks come from your activity</text></g></svg><figcaption>The two home feeds Reddit began rolling out in October 2026.</figcaption></figure>
+
+<h2 id="how-do-you-reset-your-reddit-algorithm">How do you reset your Reddit algorithm?</h2>
+
+<p>None of the sources above mention a single reset button. These steps work on what you can control:</p>
+
+<ol><li><strong>Switch to the Following feed.</strong> It shows only the subreddits you joined, so recommendations drop out.</li><li><strong>Leave subreddits you no longer want.</strong> That changes both feeds.</li><li><strong>Vote and join on purpose.</strong> The 2021 Best feed used your upvotes, downvotes, subscriptions, posts and comments as signals. What you do is what it learns.</li></ol>
+
+<p>Digital Trends reports that Reddit plans to test more controls, like hiding posts and asking to see some things less. Those were plans in October 2026, not a finished feature.</p>
+
+<h2 id="what-does-the-reddit-algorithm-mean-for-your-posts">What does the Reddit algorithm mean for your posts?</h2>
+
+<p>Time is the part you control best. In the hot formula, your post loses ground every hour. Use that in four steps:</p>
+
+<ol><li><strong>Pick a subreddit where your post fits.</strong> RedCopilot way: ask "Which subreddits talk about my topic?" Our guide to the <a href="https://certifiedkarma.com/blog/most-active-subreddits" target="_blank" rel="noopener">most active subreddits</a> helps too.</li><li><strong>Read what is hot there now.</strong> Look at what earns votes this week. Same chat: ask for the hot and top lists side by side.</li><li><strong>Post when people are there.</strong> A post that waits hours for its first votes loses ground to every newer post. Same chat: ask for the subreddit's busy hours. See also our <a href="https://certifiedkarma.com/blog/best-time-post-reddit" target="_blank" rel="noopener">best time to post on Reddit</a> guide.</li><li><strong>Stay and reply.</strong> Answer early comments. A thread with talk gives people a reason to come back and vote.</li></ol>
+
+<p>A good title helps a post earn those first votes. Our <a href="https://certifiedkarma.com/blog/reddit-title-optimization" target="_blank" rel="noopener">Reddit title guide</a> covers it, and <a href="https://certifiedkarma.com/blog/reddit-viral-posts" target="_blank" rel="noopener">what makes Reddit posts go viral</a> shows the rest.</p>
+
+<h2 id="can-you-game-the-reddit-algorithm">Can you game the Reddit algorithm?</h2>
+
+<p>No. <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit's rules</a> ask users to "participate authentically" and not to engage in "content manipulation." The same page lists what Reddit can do to rule breakers, up to temporary or permanent suspension of accounts.</p>
+
+<p>Our posts on <a href="https://certifiedkarma.com/blog/reddit-vote-manipulation" target="_blank" rel="noopener">how Reddit spots vote manipulation</a> and <a href="https://certifiedkarma.com/blog/buy-reddit-upvotes-risks" target="_blank" rel="noopener">why buying upvotes backfires</a> explain what happens. Votes also feed your karma, which our <a href="https://certifiedkarma.com/blog/how-karma-works" target="_blank" rel="noopener">Reddit karma guide</a> explains.</p>
+
+<p>The honest way to win is the slow one: post what a subreddit already rewards, at the hour it is awake.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-does-redcopilot-show-the-reddit-algorithm-at-work">How does RedCopilot show the Reddit algorithm at work?</h3>
+
+<p>The chat pulls the hot list and the top list of any subreddit, with scores and post times. Put them side by side and you see how age and votes trade off. The web chat is free to try.</p>
+
+<h3 id="what-is-the-difference-between-hot-and-top-on-reddit">What is the difference between Hot and Top on Reddit?</h3>
+
+<p>Hot mixes votes with age, so new posts climb fast and old ones fade. Top counts only votes inside the time range you pick. In our r/SaaS check, the top post of the day was not in the hot top 10.</p>
+
+<h3 id="what-does-best-mean-on-reddit">What does Best mean on Reddit?</h3>
+
+<p>For comments, Best ranks by how sure Reddit can be that people like a comment, using a Wilson score. For the home feed on mobile, Best became a personal, machine-learning sort in 2021.</p>
+
+<h3 id="does-a-downvote-hurt-more-than-an-upvote-helps">Does a downvote hurt more than an upvote helps?</h3>
+
+<p>No. In the published Hot and Top code, one downvote cancels one upvote, because the score is upvotes minus downvotes. Best and Controversial look at the mix of votes, not only the net score.</p>
+
+<h3 id="how-do-i-see-trending-posts-in-a-subreddit">How do I see trending posts in a subreddit?</h3>
+
+<p>Open the subreddit and pick Hot, or Top for the day. Or ask RedCopilot "What is trending in r/yoursubreddit this week?" and get the posts with votes, comments and dates. Our <a href="https://certifiedkarma.com/blog/reddit-trend-spotting" target="_blank" rel="noopener">trend spotting guide</a> has more ways.</p>
+
+<aside class="fromus" aria-label="Try RedCopilot"><div class="tx"><p class="lb">Watch the algorithm</p><p class="msg">See what the hot and top lists of your subreddit reward this week, with the real posts, votes and times.</p></div><a class="btn2" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm&amp;utm_content=end">Try RedCopilot free</a></aside>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/reddit-archive/reddit" target="_blank" rel="noopener">reddit-archive/reddit: Reddit's historical source code (GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/db/_sorts.pyx" target="_blank" rel="noopener">Reddit sort code: hot, controversy and confidence (GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/rising.py" target="_blank" rel="noopener">Reddit rising code (GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/count.py" target="_blank" rel="noopener">Reddit count code, a stub in the public repo (GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/lib/db/queries.py" target="_blank" rel="noopener">Reddit query code: hot, new and top sorts (GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/models/account.py" target="_blank" rel="noopener">Reddit account code: default comment sort (GitHub)</a></li><li><a href="https://www.evanmiller.org/how-not-to-sort-by-average-rating.html" target="_blank" rel="noopener">How Not To Sort By Average Rating, Evan Miller (Wilson score)</a></li><li><a href="https://www.socialmediatoday.com/news/reddit-looks-to-improve-content-discovery-with-algorithm-defined-best-lis/603446/" target="_blank" rel="noopener">Reddit Looks to Improve Content Discovery with Algorithm-Defined 'Best' Listing (Social Media Today, July 2021)</a></li><li><a href="https://www.heise.de/en/news/More-personalization-Reddit-bids-farewell-to-the-front-page-of-the-internet-11103270.html" target="_blank" rel="noopener">More personalization: Reddit bids farewell to the "front page of the internet" (heise online, December 2025)</a></li><li><a href="https://www.digitaltrends.com/phones/reddit-wants-to-send-you-down-new-rabbit-holes-with-its-personalized-for-you-feed/" target="_blank" rel="noopener">Reddit wants to send you down new rabbit holes with its personalized 'For You' feed (Digital Trends, October 2026)</a></li><li><a href="https://tech.slashdot.org/story/26/10/29/0518249/reddit-is-getting-a-for-you-feed" target="_blank" rel="noopener">Reddit is getting a For You feed (Slashdot, October 2026)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li>r/SaaS hot and top lists: pulled live with <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm" target="_blank" rel="noopener">a chat with live Reddit marketing data</a> on 6 December 2026, 22:13 UTC</li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-algorithm">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://certifiedkarma.com/blog/reddit-algorithm">certifiedkarma.com</a>. Read the original at <a href="https://certifiedkarma.com/blog/reddit-algorithm">https://certifiedkarma.com/blog/reddit-algorithm</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>
