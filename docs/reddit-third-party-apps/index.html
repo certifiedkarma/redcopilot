@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Third Party Apps: What Still Works (2026) | RedCopilot guides</title>
+<meta name="description" content="Which Reddit third party apps still work in 2026, what closed in 2023, and what the public API shutdown in March 2027 means for your app.">
+<link rel="canonical" href="https://certifiedkarma.com/blog/reddit-third-party-apps">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Third Party Apps: What Still Works (2026) | RedCopilot guides">
+<meta property="og:description" content="Which Reddit third party apps still work in 2026, what closed in 2023, and what the public API shutdown in March 2027 means for your app.">
+<meta property="og:url" content="https://certifiedkarma.com/blog/reddit-third-party-apps">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-third-party-apps&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Third Party Apps: What Still Works (2026)</h1>
+<p class="meta">By Certified Karma team · Updated <time datetime="2026-11-28">28 Nov 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Most big Reddit third party apps, like Apollo, RIF and Sync, shut down in June 2023 when Reddit began charging for its API. A few, like Narwhal, Relay and RedReader, stayed. In 2026 Reddit said it will close its public API by March 2027, keeping only apps that have a written deal with Reddit.</p></section>
+<p class="lbl0">This guide answers</p><ul class="qs"><li>How do I reddit third party apps: what still works (2026)?</li><li>How does this work on Reddit?</li><li>What are the best practices for this on Reddit?</li><li>How do I get started with this approach?</li><li>What mistakes should I avoid?</li></ul>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-third-party-apps">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your old Reddit app stopped loading years ago, and now you hear the API is closing too. Here is a plain list of which Reddit third party apps still work, what changed in 2023, what is changing now, and how to keep your account safe whichever app you use.</p>
+
+<h2 id="which-reddit-third-party-apps-still-work">Which Reddit third party apps still work?</h2>
+
+<p>A small group. Most of the well-known apps closed in 2023. The ones below lasted, but the 2026 rules mean each one needs a deal with Reddit to keep going.</p>
+
+<div class="tbl"><table><thead><tr><th>App or feature</th><th>Platform</th><th>Status</th></tr></thead><tbody><tr><td data-label="App or feature">Official Reddit app and website</td><td data-label="Platform">All</td><td data-label="Status">Works</td></tr><tr><td data-label="App or feature">Narwhal</td><td data-label="Platform">iPhone</td><td data-label="Status">Stayed in 2023 with paid plans. Named by Reddit in 2026 as a client that can get an exemption</td></tr><tr><td data-label="App or feature">Relay for Reddit</td><td data-label="Platform">Android</td><td data-label="Status">Stayed in 2023, moved to paid plans</td></tr><tr><td data-label="App or feature">Now for Reddit</td><td data-label="Platform">Android</td><td data-label="Status">Stayed in 2023, moved to paid plans</td></tr><tr><td data-label="App or feature">RedReader, Dystopia</td><td data-label="Platform">Android</td><td data-label="Status">Got accessibility exemptions in 2023</td></tr><tr><td data-label="App or feature">Old Reddit (old.reddit.com)</td><td data-label="Platform">Web</td><td data-label="Status">Limited to some logged-in users</td></tr><tr><td data-label="App or feature">RSS feeds</td><td data-label="Platform">Any reader</td><td data-label="Status">Reddit said they would end on November 13, 2026</td></tr><tr><td data-label="App or feature">Apollo, RIF, Sync, BaconReader</td><td data-label="Platform">Phone apps</td><td data-label="Status">Shut down June 30, 2023</td></tr></tbody></table></div>
+
+<p>Sources for each row are in the sections below. App status can change fast, so check the developer's own news before you pay for anything.</p>
+
+<figure class="post-figure">
+<svg viewBox="0 0 640 250" role="img" aria-label="Status grid. Works: the official Reddit app and website. Needs a deal with Reddit: Narwhal, Relay, Now for Reddit, RedReader and Dystopia. Limited: Old Reddit. Gone: Apollo, RIF, Sync, BaconReader and RSS feeds." font-family="Inter, sans-serif">
+<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2a1f">Where each option stands in late 2026</text>
+<rect x="10" y="40" width="145" height="180" rx="10" fill="#f2f8f5" stroke="#1f8a5b" stroke-width="2"/>
+<rect x="167" y="40" width="145" height="180" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<rect x="324" y="40" width="145" height="180" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<rect x="481" y="40" width="149" height="180" rx="10" fill="#ffffff" stroke="#b23b2e" stroke-width="2"/>
+<text x="82" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#1f8a5b">Works</text>
+<text x="82" y="100" text-anchor="middle" font-size="13" fill="#0d2a1f">Official app</text>
+<text x="82" y="122" text-anchor="middle" font-size="13" fill="#0d2a1f">reddit.com</text>
+<text x="239" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0d2a1f">Needs a deal</text>
+<text x="239" y="100" text-anchor="middle" font-size="13" fill="#0d2a1f">Narwhal</text>
+<text x="239" y="122" text-anchor="middle" font-size="13" fill="#0d2a1f">Relay</text>
+<text x="239" y="144" text-anchor="middle" font-size="13" fill="#0d2a1f">Now for Reddit</text>
+<text x="239" y="166" text-anchor="middle" font-size="13" fill="#0d2a1f">RedReader</text>
+<text x="239" y="188" text-anchor="middle" font-size="13" fill="#0d2a1f">Dystopia</text>
+<text x="396" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#0d2a1f">Limited</text>
+<text x="396" y="100" text-anchor="middle" font-size="13" fill="#0d2a1f">Old Reddit</text>
+<text x="396" y="122" text-anchor="middle" font-size="12" fill="#0d2a1f">Some logged-in</text>
+<text x="396" y="140" text-anchor="middle" font-size="12" fill="#0d2a1f">users only</text>
+<text x="555" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#b23b2e">Gone</text>
+<text x="555" y="100" text-anchor="middle" font-size="13" fill="#0d2a1f">Apollo</text>
+<text x="555" y="122" text-anchor="middle" font-size="13" fill="#0d2a1f">RIF</text>
+<text x="555" y="144" text-anchor="middle" font-size="13" fill="#0d2a1f">Sync</text>
+<text x="555" y="166" text-anchor="middle" font-size="13" fill="#0d2a1f">BaconReader</text>
+<text x="555" y="188" text-anchor="middle" font-size="13" fill="#0d2a1f">RSS feeds</text>
+<text x="320" y="242" text-anchor="middle" font-size="12" fill="#0d2a1f">Needs a deal: must have a written Reddit agreement after March 2027.</text>
+</svg>
+<figcaption>Four groups: works, needs a deal with Reddit, limited, and gone.</figcaption>
+</figure>
+
+<h2 id="what-happened-to-reddit-third-party-apps-in-2023">What happened to Reddit third party apps in 2023?</h2>
+
+<p>Reddit started charging for its API, and most apps could not pay. The API is the door apps use to load posts and comments. Reddit announced the change on April 18, 2023 (<a href="https://en.wikipedia.org/wiki/2023_Reddit_API_controversy" target="_blank" rel="noopener">Wikipedia</a>).</p>
+
+<p>Apollo, the best-known iPhone app, said it would close on June 30, 2023. Its developer said "Reddit's recent decisions and actions have unfortunately made it impossible for Apollo to continue" (<a href="https://www.theverge.com/2023/6/8/23754183/apollo-reddit-app-shutting-down-api" target="_blank" rel="noopener">The Verge</a>). RIF, Sync and BaconReader closed the same day.</p>
+
+<p>Users pushed back. Thousands of subreddits went dark in a protest that started on June 12, 2023 (<a href="https://en.wikipedia.org/wiki/2023_Reddit_API_controversy" target="_blank" rel="noopener">Wikipedia</a>). The fees stayed.</p>
+
+<p>A few apps found a way to stay:</p>
+
+<ul><li><strong>Narwhal</strong> on iPhone said it was "not going anywhere" and planned paid plans (<a href="https://www.theverge.com/2023/6/29/23777992/reddit-third-party-ios-app-narwhal" target="_blank" rel="noopener">The Verge</a>).</li><li><strong>Relay</strong> and <strong>Now for Reddit</strong> on Android stayed open and moved to paid plans (<a href="https://www.theverge.com/2023/6/30/23780407/reddit-third-party-apps-relay-now-nara-api-changes" target="_blank" rel="noopener">The Verge</a>).</li><li><strong>RedReader</strong> and <strong>Dystopia</strong> got exemptions for "non-commercial apps that address accessibility needs" (<a href="https://www.theverge.com/2023/6/13/23759761/reddit-disability-accessibility-blackout-api-blind" target="_blank" rel="noopener">The Verge</a>).</li></ul>
+
+<p>Our guide on <a href="https://certifiedkarma.com/blog/reddit-api-changes" target="_blank" rel="noopener">Reddit API changes</a> covers the full story.</p>
+
+<figure class="post-figure">
+<svg viewBox="0 0 648 250" role="img" aria-label="Timeline: April 2023 Reddit announces paid API. June 12, 2023 subreddit blackout. June 30, 2023 Apollo, RIF, Sync and BaconReader shut down. September 30, 2026 Reddit announces end of public API. November 13, 2026 RSS ends. January 12, 2027 unregistered apps lose access. March 2027 public API closes." font-family="Inter, sans-serif">
+<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2a1f">How Reddit third party apps got squeezed</text>
+<line x1="40" y1="120" x2="600" y2="120" stroke="#c9d3ce" stroke-width="4"/>
+<circle cx="60" cy="120" r="8" fill="#1f8a5b"/>
+<circle cx="140" cy="120" r="8" fill="#1f8a5b"/>
+<circle cx="220" cy="120" r="8" fill="#b23b2e"/>
+<circle cx="340" cy="120" r="8" fill="#1f8a5b"/>
+<circle cx="420" cy="120" r="8" fill="#1f8a5b"/>
+<circle cx="500" cy="120" r="8" fill="#1f8a5b"/>
+<circle cx="580" cy="120" r="8" fill="#b23b2e"/>
+<text x="60" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#0d2a1f">Apr 2023</text>
+<text x="60" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Paid API</text>
+<text x="140" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#0d2a1f">Jun 12, 2023</text>
+<text x="140" y="176" text-anchor="middle" font-size="12" fill="#0d2a1f">Blackout</text>
+<text x="220" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b23b2e">Jun 30, 2023</text>
+<text x="220" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Apollo, RIF close</text>
+<text x="340" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#0d2a1f">Sep 30, 2026</text>
+<text x="340" y="176" text-anchor="middle" font-size="12" fill="#0d2a1f">API end announced</text>
+<text x="420" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#0d2a1f">Nov 13, 2026</text>
+<text x="420" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">RSS ends</text>
+<text x="500" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#0d2a1f">Jan 12, 2027</text>
+<text x="500" y="176" text-anchor="middle" font-size="12" fill="#0d2a1f">Unregistered cut</text>
+<text x="580" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#b23b2e">Mar 2027</text>
+<text x="580" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Public API closes</text>
+<text x="320" y="225" text-anchor="middle" font-size="13" fill="#0d2a1f">Red dots mark the two biggest cutoffs.</text>
+</svg>
+<figcaption>Key dates from 2023 to 2027, from Wikipedia, The Verge, TechCrunch and PPC Land.</figcaption>
+</figure>
+
+<h2 id="what-is-changing-in-2026-and-2027">What is changing in 2026 and 2027?</h2>
+
+<p>Reddit is closing its public API. On September 30, 2026, it said public API access will end by March 2027 (<a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/" target="_blank" rel="noopener">TechCrunch</a>). Reddit gave scraping and "automated abuse" as the reason.</p>
+
+<p>Here are the dates Reddit gave, as reported by <a href="https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/" target="_blank" rel="noopener">PPC Land</a>:</p>
+
+<ul><li><strong>October 31, 2026.</strong> No new requests for public API access.</li><li><strong>November 13, 2026.</strong> RSS feeds stop.</li><li><strong>January 12, 2027.</strong> Access starts closing for apps that have not registered.</li><li><strong>March 2027.</strong> Public access closes for all remaining apps and users.</li></ul>
+
+<p>There is an exception. Reddit said it will exempt partners with written agreements, "like accessibility apps or mobile clients, like Narwhal" (PPC Land). So a surviving app keeps working only if it has a deal with Reddit. We could not confirm which apps have one.</p>
+
+<p>Old Reddit is changing too. TechCrunch says Reddit is "adding safeguards" there. Access will be limited to logged-in mods and users who used Old Reddit in the last six months. Our guide on <a href="https://certifiedkarma.com/blog/old-reddit-vs-new-reddit" target="_blank" rel="noopener">Old Reddit vs New Reddit</a> compares the two.</p>
+
+<h2 id="what-should-i-use-to-read-reddit-now">What should I use to read Reddit now?</h2>
+
+<p>For most people, the official app or the website. They are the only options sure to keep working after March 2027.</p>
+
+<p>If you rely on a third party app, check three things:</p>
+
+<ul><li><strong>Does the developer say it has an agreement with Reddit?</strong> Look on the app's own site or store page.</li><li><strong>Is it an accessibility app?</strong> Reddit has made exceptions for these since 2023.</li><li><strong>Is it still getting updates?</strong> An app with no updates in a long time may stop without warning.</li></ul>
+
+<figure class="post-figure">
+<svg viewBox="0 0 640 300" role="img" aria-label="Decision tree for choosing how to read Reddit. Do you need accessibility features? If yes, try an exempt app like RedReader. If no, does your favorite app say it has a deal with Reddit? If yes, keep using it. If no, switch to the official app or website before March 2027." font-family="Inter, sans-serif">
+<defs><marker id="tpA1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f8a5b"/></marker></defs>
+<rect x="20" y="20" width="330" height="50" rx="10" fill="#f2f8f5" stroke="#1f8a5b" stroke-width="2"/>
+<text x="185" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#0d2a1f">Do you need accessibility features?</text>
+<rect x="20" y="120" width="330" height="50" rx="10" fill="#ffffff" stroke="#c9d3ce" stroke-width="2"/>
+<text x="185" y="150" text-anchor="middle" font-size="14" fill="#0d2a1f">Does your app say it has a Reddit deal?</text>
+<rect x="20" y="220" width="330" height="60" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<text x="185" y="246" text-anchor="middle" font-size="14" fill="#0d2a1f">Switch to the official app</text>
+<text x="185" y="266" text-anchor="middle" font-size="14" fill="#0d2a1f">or website before March 2027</text>
+<line x1="185" y1="70" x2="185" y2="118" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tpA1)"/>
+<line x1="185" y1="170" x2="185" y2="218" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tpA1)"/>
+<text x="195" y="99" font-size="13" fill="#0d2a1f">No</text>
+<text x="195" y="199" font-size="13" fill="#0d2a1f">No</text>
+<line x1="350" y1="45" x2="396" y2="45" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tpA1)"/>
+<line x1="350" y1="145" x2="396" y2="145" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tpA1)"/>
+<text x="360" y="37" font-size="13" fill="#0d2a1f">Yes</text>
+<text x="360" y="137" font-size="13" fill="#0d2a1f">Yes</text>
+<rect x="400" y="20" width="220" height="50" rx="10" fill="#f2f8f5" stroke="#1f8a5b" stroke-width="2"/>
+<text x="510" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#0d2a1f">Try an exempt app</text>
+<text x="510" y="59" text-anchor="middle" font-size="13" fill="#0d2a1f">such as RedReader</text>
+<rect x="400" y="120" width="220" height="50" rx="10" fill="#f2f8f5" stroke="#1f8a5b" stroke-width="2"/>
+<text x="510" y="141" text-anchor="middle" font-size="14" font-weight="700" fill="#0d2a1f">Keep using it</text>
+<text x="510" y="159" text-anchor="middle" font-size="13" fill="#0d2a1f">Watch for its news</text>
+</svg>
+<figcaption>A quick way to pick how you read Reddit after the API closes.</figcaption>
+</figure>
+
+<h2 id="are-third-party-apps-safe-for-my-account">Are third party apps safe for my account?</h2>
+
+<p>They can be, if you set them up with care. Three habits keep your account safe.</p>
+
+<ul><li><strong>Use 2FA.</strong> When Reddit launched it in 2018, it said 2FA covers desktop, mobile and third party apps (<a href="https://9to5google.com/2018/01/25/reddit-two-factor-authentication/" target="_blank" rel="noopener">9to5Google</a>). Our <a href="https://certifiedkarma.com/blog/reddit-two-factor-auth" target="_blank" rel="noopener">Reddit two-factor auth guide</a> has the steps.</li><li><strong>Remove apps you no longer use.</strong> Check the connected apps in your account settings. Old access you forgot about is an easy way in.</li><li><strong>Only install from official app stores.</strong> Be careful with any app that asks for your password outside Reddit's own login page. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">CISA</a> says to avoid links and downloads you did not expect.</li></ul>
+
+<p>Remember the rules too. Reddit's <a href="https://redditinc.com/policies/user-agreement" target="_blank" rel="noopener">User Agreement</a> says you must keep your account secure and tell Reddit if someone got in. For more, read our <a href="https://certifiedkarma.com/blog/reddit-account-security" target="_blank" rel="noopener">Reddit account security guide</a>.</p>
+
+<h2 id="what-should-moderators-and-bot-makers-do">What should moderators and bot makers do?</h2>
+
+<p>Register now and plan a move to Devvit. Devvit is Reddit's own developer platform. Apps and bots that have not registered start losing access on January 12, 2027 (<a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/" target="_blank" rel="noopener">TechCrunch</a>).</p>
+
+<p>Reddit says more than 14,000 apps and bots have already registered (<a href="https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/" target="_blank" rel="noopener">PPC Land</a>). Devvit uses TypeScript, not Python. On Python support, Reddit said "we don't currently have it on our roadmap." Bots built on Python tools like PRAW will need a rewrite.</p>
+
+<p>For mod alerts that used RSS, Reddit points to a Devvit app called Discord Relay (TechCrunch). Our guide on <a href="https://certifiedkarma.com/blog/reddit-automation-tools" target="_blank" rel="noopener">Reddit automation tools</a> covers what is allowed.</p>
+
+<h2 id="what-is-the-honest-pick">What is the honest pick?</h2>
+
+<p>Use the official app or website as your main way in. Keep a third party app only if its developer says it has a deal with Reddit. Your next step: open your account settings today and remove any connected apps you no longer use.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li>Wikipedia: <a href="https://en.wikipedia.org/wiki/2023_Reddit_API_controversy" target="_blank" rel="noopener">2023 Reddit API controversy</a></li><li>The Verge (2023): <a href="https://www.theverge.com/2023/6/8/23754183/apollo-reddit-app-shutting-down-api" target="_blank" rel="noopener">Apollo for Reddit is shutting down</a></li><li>The Verge (2023): <a href="https://www.theverge.com/2023/6/29/23777992/reddit-third-party-ios-app-narwhal" target="_blank" rel="noopener">At least one big third-party Reddit iOS app will live on</a></li><li>The Verge (2023): <a href="https://www.theverge.com/2023/6/30/23780407/reddit-third-party-apps-relay-now-nara-api-changes" target="_blank" rel="noopener">More Reddit developers announce their apps will switch to a subscription model</a></li><li>The Verge (2023): <a href="https://www.theverge.com/2023/6/13/23759761/reddit-disability-accessibility-blackout-api-blind" target="_blank" rel="noopener">Why disabled users joined the Reddit blackout</a></li><li>TechCrunch (2026): <a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/" target="_blank" rel="noopener">Reddit is killing RSS feeds, ending public API access</a></li><li>PPC Land (2026): <a href="https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/" target="_blank" rel="noopener">Reddit to halt public Data API access in March 2027 as 14,000 apps register</a></li><li>9to5Google (2018): <a href="https://9to5google.com/2018/01/25/reddit-two-factor-authentication/" target="_blank" rel="noopener">Reddit rolls out two-factor authentication to all users</a></li><li>Reddit: <a href="https://redditinc.com/policies/user-agreement" target="_blank" rel="noopener">User Agreement</a></li><li>CISA: <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">Recognize and report phishing</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-third-party-apps">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://certifiedkarma.com/blog/reddit-third-party-apps">certifiedkarma.com</a>. Read the original at <a href="https://certifiedkarma.com/blog/reddit-third-party-apps">https://certifiedkarma.com/blog/reddit-third-party-apps</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

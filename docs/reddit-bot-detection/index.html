@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Bot Detection: How Reddit Catches Bots | RedCopilot guides</title>
+<meta name="description" content="How Reddit bot detection works: the checks Reddit has made public, its daily removal numbers, what a human check means, and what to do if flagged.">
+<link rel="canonical" href="https://certifiedkarma.com/blog/reddit-bot-detection">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Bot Detection: How Reddit Catches Bots | RedCopilot guides">
+<meta property="og:description" content="How Reddit bot detection works: the checks Reddit has made public, its daily removal numbers, what a human check means, and what to do if flagged.">
+<meta property="og:url" content="https://certifiedkarma.com/blog/reddit-bot-detection">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-bot-detection&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Bot Detection: How Reddit Catches Bots</h1>
+<p class="meta">By Certified Karma team · Updated <time datetime="2026-11-28">28 Nov 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Reddit checks accounts when they sign up, watches how fast they post, and uses AI to spot groups acting together. An account that looks automated may be asked to prove it is human with Face ID or a passkey. Reddit removes about 100,000 bot and spam accounts a day. Honest bots can get an [APP] label.</p></section>
+<p class="lbl0">This guide answers</p><ul class="qs"><li>How do I reddit bot detection: how reddit catches bots?</li><li>How does this work on Reddit?</li><li>What are the best practices for this on Reddit?</li><li>How do I get started with this approach?</li><li>What mistakes should I avoid?</li></ul>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-bot-detection">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You posted a few times, and then Reddit asked you to prove you are human. Or your comments started to vanish. You are not a bot, so what happened? Here is what Reddit has said in public about its bot detection, what sets it off, and what to do if it catches you by mistake.</p>
+
+<h2 id="how-does-reddit-bot-detection-work">How does Reddit bot detection work?</h2>
+
+<p>Reddit checks accounts at several points, from sign-up to posting. It has shared the main checks, but not the full formula.</p>
+
+<div class="tbl"><table><thead><tr><th>What Reddit checks</th><th>What Reddit has said</th><th>Source</th></tr></thead><tbody><tr><td data-label="What Reddit checks">Sign-up</td><td data-label="What Reddit has said">Signals checked "right when an account is created"</td><td data-label="Source">Social Media Today</td></tr><tr><td data-label="What Reddit checks">Speed</td><td data-label="What Reddit has said">How quickly an account tries to write or post</td><td data-label="Source">TechCrunch</td></tr><tr><td data-label="What Reddit checks">Groups</td><td data-label="What Reddit has said">AI that spots coordinated fake behavior</td><td data-label="Source">Social Media Today</td></tr><tr><td data-label="What Reddit checks">Votes</td><td data-label="What Reddit has said">Almost 2 million fake post votes removed a day</td><td data-label="Source">Social Media Today</td></tr><tr><td data-label="What Reddit checks">Human check</td><td data-label="What Reddit has said">Suspected bots must prove they are human</td><td data-label="Source">TechCrunch, Engadget</td></tr></tbody></table></div>
+
+<p>Reddit told <a href="https://www.socialmediatoday.com/news/reddit-reports-more-than-23-million-daily-spam-views/824541/" target="_blank" rel="noopener">Social Media Today</a> that it uses large AI models to catch "coordinated patterns of fake behavior and artificial hype" that older tools missed. <a href="https://techcrunch.com/2026/03/25/reddit-bots-new-human-verification-requirements" target="_blank" rel="noopener">TechCrunch</a> reported that its tools look at account signals and posting speed.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 200" role="img" aria-label="Where Reddit checks for bots"><g font-family="Inter" font-size="16" fill="#0d2a1f" text-anchor="middle"><path d="M10,40h140v70h-140zM170,40h140v70h-140zM330,40h140v70h-140z" fill="#f2f8f5" stroke="#c9d3ce"/><path d="M490,40h140v70h-140z" fill="#1f8a5b"/><path d="M150,75h20M310,75h20M470,75h20" stroke="#1f8a5b" stroke-width="3"/><text x="80" y="81">Sign-up</text><text x="240" y="81">Posting speed</text><text x="400" y="81">Group behavior</text><text x="560" y="81" fill="#f2f8f5">Human check</text><g font-size="14"><text x="80" y="140">Signals at once</text><text x="240" y="140">How fast you post</text><text x="400" y="140">Fake hype, votes</text><text x="560" y="140">Only if it looks off</text></g></g></svg><figcaption>The checks Reddit has described in public, in order.</figcaption></figure>
+
+<h2 id="how-many-bots-does-reddit-remove">How many bots does Reddit remove?</h2>
+
+<p>A lot. Reddit removes an average of <a href="https://techcrunch.com/2026/03/25/reddit-bots-new-human-verification-requirements" target="_blank" rel="noopener">100,000 accounts a day for bots and spam</a>, TechCrunch reported in March 2026.</p>
+
+<p>In July 2026, Reddit shared more numbers with <a href="https://www.socialmediatoday.com/news/reddit-reports-more-than-23-million-daily-spam-views/824541/" target="_blank" rel="noopener">Social Media Today</a>. Spam gets over 23 million views a day. Its AI tools stop about 25,000 spam posts and comments a day. And it removes almost 2 million fake post votes a day.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 704 190" role="img" aria-label="Reddit's daily bot and spam numbers"><g font-family="Inter" fill="#0d2a1f" text-anchor="middle"><path d="M10,10h195v140h-195zM222,10h196v140h-196zM435,10h195v140h-195z" fill="#f2f8f5" stroke="#c9d3ce"/><g font-size="16" fill="#1f8a5b" font-weight="700"><text x="107" y="70">100,000</text><text x="320" y="70">25,000</text><text x="532" y="70">2 million</text></g><g font-size="14"><text x="107" y="100">bot and spam</text><text x="107" y="120">accounts removed</text><text x="320" y="100">spam posts and</text><text x="320" y="120">comments stopped</text><text x="532" y="100">fake post votes</text><text x="532" y="120">removed</text></g><text x="320" y="178" font-size="12">Per day. Sources: TechCrunch and Social Media Today, 2026.</text></g></svg><figcaption>Reddit's own daily figures, as reported by the press.</figcaption></figure>
+
+<h2 id="what-happens-if-reddit-thinks-you-are-a-bot">What happens if Reddit thinks you are a bot?</h2>
+
+<p>You may be asked to prove you are human. Engadget reported that these checks are rare. They target accounts that show <a href="https://engadget.com/social-media/reddit-will-prompt-some-accounts-to-verify-humanness-in-latest-bot-crackdown-161000181.html" target="_blank" rel="noopener">signs of automated posting</a>, and they use Face ID and passkeys on your own device.</p>
+
+<p>Accounts that fail may be restricted. Reddit is also looking at World ID as another option. In some places, a government ID may be needed because of local age laws, TechCrunch reported.</p>
+
+<p>Reddit's CEO said the goal is to "confirm there is a person behind the account, not who that person is." The check is not for every user. It only starts when something suggests an account isn't human.</p>
+
+<figure class="post-figure"><svg viewBox="0 0 640 250" role="img" aria-label="What happens after a human check"><g font-family="Inter" font-size="16" fill="#0d2a1f" text-anchor="middle"><path d="M145,10h350v50h-350z" fill="#f2f8f5" stroke="#c9d3ce"/><text x="320" y="41">Account looks automated</text><path d="M320,60v20" stroke="#1f8a5b" stroke-width="3"/><path d="M145,80h350v50h-350z" fill="#1f8a5b"/><text x="320" y="111" fill="#f2f8f5">Prove you are human</text><path d="M320,130v20M320,150h-160v25M320,150h160v25" fill="none" stroke="#1f8a5b" stroke-width="3"/><path d="M40,175h240v60h-240z" fill="#f2f8f5" stroke="#c9d3ce"/><path d="M360,175h240v60h-240z" fill="#b23b2e"/><text x="160" y="211">Pass: keep posting</text><text x="480" y="211" fill="#f2f8f5">Fail: may be restricted</text></g></svg><figcaption>Real people can pass with Face ID or a passkey on their own device.</figcaption></figure>
+
+<h2 id="why-did-reddit-flag-me-if-i-am-human">Why did Reddit flag me if I am human?</h2>
+
+<p>Because no filter is perfect. Reddit says it cut false positives by <a href="https://www.socialmediatoday.com/news/reddit-reports-more-than-23-million-daily-spam-views/824541/" target="_blank" rel="noopener">more than 40%</a>, which also means some real people still get caught.</p>
+
+<p>Posting very fast, or the same link in many places, can look like a bot. If that sounds like you, slow down. Our guide to <a href="https://certifiedkarma.com/blog/flagged-signs" target="_blank" rel="noopener">signs your account may get flagged</a> lists the common triggers.</p>
+
+<p>If you get a check, pass it. If you get suspended, appeal through the steps in your notice. Our <a href="https://certifiedkarma.com/blog/reddit-account-suspended" target="_blank" rel="noopener">suspension guide</a> shows how. Do not make a new account to get around it.</p>
+
+<h2 id="is-it-ok-to-use-ai-to-write-reddit-posts">Is it OK to use AI to write Reddit posts?</h2>
+
+<p>Reddit's policies allow it. TechCrunch reported that using AI to write posts or comments is <a href="https://techcrunch.com/2026/03/25/reddit-bots-new-human-verification-requirements" target="_blank" rel="noopener">not against Reddit's policies</a>. But moderators can set their own rules, so a community may ban AI posts.</p>
+
+<p>Read each community's rules before you post. Breaking them can get your posts removed, as our post on <a href="https://certifiedkarma.com/blog/why-reddit-removing-posts" target="_blank" rel="noopener">why Reddit removes posts</a> explains.</p>
+
+<h2 id="can-i-run-a-bot-on-reddit">Can I run a bot on Reddit?</h2>
+
+<p>Yes, if it is honest about being a bot. Reddit lets developers of helpful bots apply for an [APP] label, TechCrunch reported. That label shows users the account is automated.</p>
+
+<p>Reddit's <a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">API rules on GitHub</a> say a bot must send a unique user-agent, the name it gives with each request, that includes your username. They say "NEVER lie about your user-agent," and that Reddit will "ban liars with extreme prejudice."</p>
+
+<p>Reddit's User Agreement also bans using Reddit through bots in ways that <a href="https://ag.ny.gov/sites/default/files/social-media-policy-report/2026-q1q2-reddit-inc-policy-1.pdf" target="_blank" rel="noopener">disrupt or overburden it</a>. It bans scraping without Reddit's written consent too. A bot that posts or votes while pretending to be a person breaks the rules.</p>
+
+<h2 id="why-is-reddit-getting-stricter-about-bots">Why is Reddit getting stricter about bots?</h2>
+
+<p>AI bots got harder to spot. Researchers set loose AI bots in the Change My View community. The bots <a href="https://dataconomy.com/2025/05/07/reddit-says-ai-bots-are-too-good-now-some-users-must-verify" target="_blank" rel="noopener">posted over 1,700 comments</a> under made-up personas, and Reddit called it "improper and highly unethical."</p>
+
+<p>In May 2025, Reddit's CEO said Reddit would work with outside services to check that users are human. He also said "anonymity is essential to Reddit," so it would not ask for names.</p>
+
+<h2 id="what-should-you-not-do">What should you not do?</h2>
+
+<ul><li>Do not run many accounts that post or vote for each other.</li><li>Do not hide that an account is automated.</li><li>Do not buy votes or join vote trading groups.</li><li>Do not post the same message across many communities in a short time.</li></ul>
+
+<p>Your next step: if Reddit asks you to prove you are human, do it right away, and then slow your posting down.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li>TechCrunch, <a href="https://techcrunch.com/2026/03/25/reddit-bots-new-human-verification-requirements" target="_blank" rel="noopener">Reddit's new human verification requirements for bots (March 2026)</a>.</li><li>Engadget, <a href="https://engadget.com/social-media/reddit-will-prompt-some-accounts-to-verify-humanness-in-latest-bot-crackdown-161000181.html" target="_blank" rel="noopener">Reddit will prompt some accounts to verify humanness (March 2026)</a>.</li><li>Social Media Today, <a href="https://www.socialmediatoday.com/news/reddit-reports-more-than-23-million-daily-spam-views/824541/" target="_blank" rel="noopener">Reddit reports more than 23M daily spam views (July 2026)</a>.</li><li>Dataconomy, <a href="https://dataconomy.com/2025/05/07/reddit-says-ai-bots-are-too-good-now-some-users-must-verify" target="_blank" rel="noopener">Reddit says AI bots are too good now, some users must verify (May 2025)</a>.</li><li>Reddit, <a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">API rules (reddit-archive wiki on GitHub)</a>.</li><li>Reddit, Inc., <a href="https://ag.ny.gov/sites/default/files/social-media-policy-report/2026-q1q2-reddit-inc-policy-1.pdf" target="_blank" rel="noopener">Terms of Service Report to New York, October 2026</a>: the full User Agreement, section 7.</li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-bot-detection">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://certifiedkarma.com/blog/reddit-bot-detection">certifiedkarma.com</a>. Read the original at <a href="https://certifiedkarma.com/blog/reddit-bot-detection">https://certifiedkarma.com/blog/reddit-bot-detection</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

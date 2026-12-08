@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Two-Factor Authentication: Setup Guide | RedCopilot guides</title>
+<meta name="description" content="Turn on Reddit two-factor authentication in a few minutes. Step-by-step setup with a code app, backup codes, and the mistakes that lock people out.">
+<link rel="canonical" href="https://certifiedkarma.com/blog/reddit-two-factor-auth">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Two-Factor Authentication: Setup Guide | RedCopilot guides">
+<meta property="og:description" content="Turn on Reddit two-factor authentication in a few minutes. Step-by-step setup with a code app, backup codes, and the mistakes that lock people out.">
+<meta property="og:url" content="https://certifiedkarma.com/blog/reddit-two-factor-auth">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-two-factor-auth&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Two-Factor Authentication: Setup Guide</h1>
+<p class="meta">By Certified Karma team · Updated <time datetime="2026-11-28">28 Nov 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Reddit two-factor authentication (2FA) asks for a six-digit code from an app on your phone when you log in on a new device. Turn it on in your Reddit settings, scan the QR code with an app like Google Authenticator, type the code, then save your backup codes somewhere offline.</p></section>
+<p class="lbl0">This guide answers</p><ul class="qs"><li>How do I reddit two-factor authentication: setup guide?</li><li>How does this work on Reddit?</li><li>What are the best practices for this on Reddit?</li><li>How do I get started with this approach?</li><li>What mistakes should I avoid?</li></ul>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-two-factor-auth">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Someone in a thread says their account got hacked overnight. Now you wonder about yours. Reddit two-factor authentication (2FA) makes a stolen password useless on its own. This guide shows how to turn it on, keep your backup codes safe, and avoid the mistakes that lock people out.</p>
+
+<h2 id="does-reddit-have-two-factor-authentication">Does Reddit have two-factor authentication?</h2>
+
+<p>Yes. Reddit opened 2FA to all users in January 2018, after testing it with moderators first (<a href="https://9to5google.com/2018/01/25/reddit-two-factor-authentication/" target="_blank" rel="noopener">9to5Google</a>). Once it is on, a new login needs your password plus a six-digit code from your phone.</p>
+
+<p>Reddit also asks you to use it. Its <a href="https://redditinc.com/policies/user-agreement" target="_blank" rel="noopener">User Agreement</a> says you must keep your account secure. It recommends "a strong password that is used only with your Account" and turning on two-factor authentication.</p>
+
+<p>Reddit's 2FA uses a code app, not text messages (<a href="https://www.howtogeek.com/657886/how-to-turn-on-two-factor-authentication-for-your-reddit-account/" target="_blank" rel="noopener">How-To Geek</a>). These apps make a new code every 30 seconds (<a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener">CISA</a>).</p>
+
+<figure class="post-figure">
+<svg viewBox="0 0 640 230" role="img" aria-label="How 2FA works. You type your password, then a code from your phone app, and you get in. A thief who only has your password reaches the code step and is stopped." font-family="Inter, sans-serif">
+<defs><marker id="tfaA1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f8a5b"/></marker><marker id="tfaR1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b23b2e"/></marker></defs>
+<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2a1f">What 2FA adds to your login</text>
+<text x="20" y="65" font-size="14" font-weight="700" fill="#1f8a5b">You</text>
+<rect x="90" y="40" width="150" height="40" rx="8" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<text x="165" y="65" text-anchor="middle" font-size="14" fill="#0d2a1f">Password</text>
+<rect x="280" y="40" width="150" height="40" rx="8" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<text x="355" y="65" text-anchor="middle" font-size="14" fill="#0d2a1f">Code from app</text>
+<rect x="470" y="40" width="150" height="40" rx="8" fill="#f2f8f5" stroke="#1f8a5b" stroke-width="2"/>
+<text x="545" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#1f8a5b">Logged in</text>
+<line x1="240" y1="60" x2="278" y2="60" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tfaA1)"/>
+<line x1="430" y1="60" x2="468" y2="60" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tfaA1)"/>
+<text x="20" y="145" font-size="14" font-weight="700" fill="#b23b2e">Thief</text>
+<rect x="90" y="120" width="150" height="40" rx="8" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<text x="165" y="145" text-anchor="middle" font-size="14" fill="#0d2a1f">Stolen password</text>
+<rect x="280" y="120" width="150" height="40" rx="8" fill="#ffffff" stroke="#b23b2e" stroke-width="2"/>
+<text x="355" y="145" text-anchor="middle" font-size="14" fill="#b23b2e">No code</text>
+<rect x="470" y="120" width="150" height="40" rx="8" fill="#ffffff" stroke="#b23b2e" stroke-width="2"/>
+<text x="545" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#b23b2e">Stopped</text>
+<line x1="240" y1="140" x2="278" y2="140" stroke="#b23b2e" stroke-width="2" marker-end="url(#tfaR1)"/>
+<line x1="430" y1="140" x2="468" y2="140" stroke="#b23b2e" stroke-width="2" marker-end="url(#tfaR1)"/>
+<text x="320" y="205" text-anchor="middle" font-size="13" fill="#0d2a1f">A leaked password is not enough. The code is on your phone.</text>
+</svg>
+<figcaption>With 2FA, a stolen password alone does not get anyone in.</figcaption>
+</figure>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need three things. Have them ready before you open your settings.</p>
+
+<ul><li><strong>Your Reddit password.</strong> Reddit asks for it again to confirm it is really you (<a href="https://www.howtogeek.com/657886/how-to-turn-on-two-factor-authentication-for-your-reddit-account/" target="_blank" rel="noopener">How-To Geek</a>).</li><li><strong>A code app on your phone.</strong> Any app that makes time-based codes (TOTP) works. How-To Geek names Google Authenticator and Microsoft Authenticator.</li><li><strong>A safe place for backup codes.</strong> How-To Geek says to keep them offline. Paper in a locked drawer works.</li></ul>
+
+<p>Check your email too. If it is old or not verified, fix that first. Our guide on <a href="https://certifiedkarma.com/blog/reddit-verified-email" target="_blank" rel="noopener">Reddit verified email</a> shows why it matters for getting back in.</p>
+
+<h2 id="how-do-i-turn-on-2fa-on-reddit">How do I turn on 2FA on Reddit?</h2>
+
+<p>Open your settings on a computer and follow these steps. How-To Geek tested them on desktop Reddit. Menu names can move over time, so look for "Privacy & Security" if a label looks different.</p>
+
+<ol><li>Log in on a computer. Open <strong>User Settings</strong> from the menu under your username.</li><li>Go to the <strong>Privacy & Security</strong> tab.</li><li>Find <strong>Use two-factor authentication</strong> and switch it on.</li><li>Type your password again and confirm.</li><li>Open your code app. Add a new account and scan the QR code on the screen.</li><li>Type the six-digit code from the app into Reddit. Finish the setup.</li><li>Save the backup codes Reddit offers. Do this before you close the page.</li></ol>
+
+<p>The whole thing takes a few minutes. When Reddit launched 2FA, it said the setting covers desktop, mobile and other apps you log in with (<a href="https://9to5google.com/2018/01/25/reddit-two-factor-authentication/" target="_blank" rel="noopener">9to5Google</a>).</p>
+
+<figure class="post-figure">
+<svg viewBox="0 0 640 200" role="img" aria-label="Setup in five steps: open Privacy and Security, switch on 2FA, enter your password, scan the QR code and type the code, then save your backup codes." font-family="Inter, sans-serif">
+<defs><marker id="tfaA2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f8a5b"/></marker></defs>
+<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2a1f">Turn on Reddit 2FA in five steps</text>
+<rect x="8" y="44" width="112" height="96" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<rect x="135" y="44" width="112" height="96" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<rect x="262" y="44" width="112" height="96" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<rect x="389" y="44" width="112" height="96" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<rect x="516" y="44" width="116" height="96" rx="10" fill="#f2f8f5" stroke="#1f8a5b" stroke-width="2"/>
+<text x="64" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a5b">1</text>
+<text x="64" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Open Privacy</text>
+<text x="64" y="114" text-anchor="middle" font-size="12" fill="#0d2a1f">&amp; Security</text>
+<text x="191" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a5b">2</text>
+<text x="191" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Switch on</text>
+<text x="191" y="114" text-anchor="middle" font-size="12" fill="#0d2a1f">2FA</text>
+<text x="318" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a5b">3</text>
+<text x="318" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Enter your</text>
+<text x="318" y="114" text-anchor="middle" font-size="12" fill="#0d2a1f">password</text>
+<text x="445" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a5b">4</text>
+<text x="445" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Scan QR code,</text>
+<text x="445" y="114" text-anchor="middle" font-size="12" fill="#0d2a1f">type the code</text>
+<text x="574" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1f8a5b">5</text>
+<text x="574" y="96" text-anchor="middle" font-size="12" fill="#0d2a1f">Save backup</text>
+<text x="574" y="114" text-anchor="middle" font-size="12" fill="#0d2a1f">codes offline</text>
+<line x1="120" y1="92" x2="133" y2="92" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tfaA2)"/>
+<line x1="247" y1="92" x2="260" y2="92" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tfaA2)"/>
+<line x1="374" y1="92" x2="387" y2="92" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tfaA2)"/>
+<line x1="501" y1="92" x2="514" y2="92" stroke="#1f8a5b" stroke-width="2" marker-end="url(#tfaA2)"/>
+<text x="320" y="176" text-anchor="middle" font-size="13" fill="#0d2a1f">Do not close the page until step 5 is done.</text>
+</svg>
+<figcaption>The setup flow on desktop Reddit, as How-To Geek tested it.</figcaption>
+</figure>
+
+<h2 id="why-should-i-save-the-backup-codes">Why should I save the backup codes?</h2>
+
+<p>They are your way back in if you lose your phone. Without the app or a backup code, you cannot finish a login. How-To Geek says to keep a copy "stored safely offline in case you lose your phone."</p>
+
+<p>Keep these rules in mind:</p>
+
+<ul><li>Store the codes away from the phone that has your code app.</li><li>Never give a code to someone who contacted you first. The <a href="https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts" target="_blank" rel="noopener">FTC</a> warns about this trick.</li><li>Treat the codes like a spare house key. Anyone who has one can get past 2FA.</li></ul>
+
+<h2 id="is-a-code-app-safer-than-text-messages">Is a code app safer than text messages?</h2>
+
+<p>Yes. A text code can be stolen by a SIM swap. That is when a thief moves your phone number to their own SIM card. The <a href="https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts" target="_blank" rel="noopener">FTC</a> says an app is safer because its code "isn't susceptible to a SIM card swap attack."</p>
+
+<p>Reddit learned this the hard way. In June 2018, attackers got into some staff accounts. Reddit said "the main attack was via SMS intercept" (<a href="https://krebsonsecurity.com/2018/08/reddit-breach-highlights-limits-of-sms-based-authentication/" target="_blank" rel="noopener">KrebsOnSecurity</a>). It then urged everyone to move to token-based 2FA.</p>
+
+<p>US security rules agree. NIST lists text and phone-call codes as "restricted" (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B</a>).</p>
+
+<div class="tbl"><table><thead><tr><th>Type of second step</th><th>How strong</th><th>Main weak spot</th></tr></thead><tbody><tr><td data-label="Type of second step">Text or email code</td><td data-label="How strong">Better than nothing</td><td data-label="Main weak spot">SIM swap or a hacked inbox</td></tr><tr><td data-label="Type of second step">Code app (what Reddit uses)</td><td data-label="How strong">Stronger</td><td data-label="Main weak spot">Fake login pages can still trick you</td></tr><tr><td data-label="Type of second step">Security key</td><td data-label="How strong">Strongest, per the FTC</td><td data-label="Main weak spot">You must keep the key safe</td></tr></tbody></table></div>
+
+<h2 id="does-2fa-stop-every-attack">Does 2FA stop every attack?</h2>
+
+<p>No. It stops a stolen password from working on its own. It does not stop you from typing a code into a fake page.</p>
+
+<p>That is how Reddit was hit in February 2023. A phishing campaign tried to steal staff passwords and 2FA codes. One employee fell for it (<a href="https://www.malwarebytes.com/blog/news/2023/02/reddit-systems-compromised-by-phish-attack-heres-what-you-need-to-do-next" target="_blank" rel="noopener">Malwarebytes</a>). Malwarebytes notes that app codes "can't protect you from phishing."</p>
+
+<p>So add one habit. Only type your code on a page you opened yourself, never from a link in a message. <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">CISA</a> says urgent, scary wording is a common sign of phishing.</p>
+
+<figure class="post-figure">
+<svg viewBox="0 0 640 230" role="img" aria-label="Checklist of five mistakes to avoid: no backup codes, backup codes on the same phone, sharing a code, a reused password, and an old email address. Each has a fix." font-family="Inter, sans-serif">
+<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0d2a1f">Five mistakes that cause lockouts or hacks</text>
+<rect x="20" y="40" width="600" height="175" rx="10" fill="#f2f8f5" stroke="#c9d3ce" stroke-width="2"/>
+<circle cx="50" cy="68" r="8" fill="#b23b2e"/><text x="70" y="73" font-size="14" fill="#0d2a1f">No backup codes saved</text><text x="400" y="73" font-size="13" fill="#1f8a5b">Save them at setup</text>
+<circle cx="50" cy="100" r="8" fill="#b23b2e"/><text x="70" y="105" font-size="14" fill="#0d2a1f">Codes kept only on the same phone</text><text x="400" y="105" font-size="13" fill="#1f8a5b">Keep a paper copy</text>
+<circle cx="50" cy="132" r="8" fill="#b23b2e"/><text x="70" y="137" font-size="14" fill="#0d2a1f">Giving a code to "support"</text><text x="400" y="137" font-size="13" fill="#1f8a5b">Never share codes</text>
+<circle cx="50" cy="164" r="8" fill="#b23b2e"/><text x="70" y="169" font-size="14" fill="#0d2a1f">Same password on other sites</text><text x="400" y="169" font-size="13" fill="#1f8a5b">One password per site</text>
+<circle cx="50" cy="196" r="8" fill="#b23b2e"/><text x="70" y="201" font-size="14" fill="#0d2a1f">Old or unchecked email address</text><text x="400" y="201" font-size="13" fill="#1f8a5b">Update and verify it</text>
+</svg>
+<figcaption>Each mistake on the left has a simple fix on the right.</figcaption>
+</figure>
+
+<h2 id="what-mistakes-should-i-avoid">What mistakes should I avoid?</h2>
+
+<p>Most of them happen around 2FA, not inside it. Each one is easy to fix.</p>
+
+<ul><li><strong>Skipping the backup codes.</strong> Save them during setup, not later.</li><li><strong>Reusing your password.</strong> CISA says to use "a different strong password for each account" with at least 16 characters (<a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener">CISA</a>). A password manager makes this easy.</li><li><strong>Ignoring your email.</strong> The FTC says to protect your email with a strong password and 2FA too. Email is often the key to resetting everything else.</li><li><strong>Logging in on shared computers.</strong> The FTC says to let accounts remember only your own devices.</li></ul>
+
+<p>For the full set of settings, read our <a href="https://certifiedkarma.com/blog/reddit-account-security" target="_blank" rel="noopener">Reddit account security guide</a>.</p>
+
+<h2 id="how-do-i-check-that-it-worked">How do I check that it worked?</h2>
+
+<p>Log out, then log back in. Reddit should ask for a six-digit code after your password. Type the code from your app. If you get in, 2FA is working.</p>
+
+<p>Then test one more thing. Find your backup codes right now, without using your phone. If you cannot, sort that out today, while you still have access.</p>
+
+<p>If you ever do lose access, our guide on a <a href="https://certifiedkarma.com/blog/reddit-account-hacked" target="_blank" rel="noopener">Reddit account hacked</a> walks through the recovery steps. Your next step: open Privacy & Security and switch 2FA on.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li>Reddit: <a href="https://redditinc.com/policies/user-agreement" target="_blank" rel="noopener">User Agreement, section 4: Your Reddit Account and Account Security</a></li><li>9to5Google (2018): <a href="https://9to5google.com/2018/01/25/reddit-two-factor-authentication/" target="_blank" rel="noopener">Reddit rolls out two-factor authentication to all users</a></li><li>How-To Geek (2020): <a href="https://www.howtogeek.com/657886/how-to-turn-on-two-factor-authentication-for-your-reddit-account/" target="_blank" rel="noopener">How to turn on two-factor authentication for your Reddit account</a></li><li>FTC: <a href="https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts" target="_blank" rel="noopener">Use two-factor authentication to protect your accounts</a></li><li>KrebsOnSecurity (2018): <a href="https://krebsonsecurity.com/2018/08/reddit-breach-highlights-limits-of-sms-based-authentication/" target="_blank" rel="noopener">Reddit breach highlights limits of SMS-based authentication</a></li><li>NIST: <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">SP 800-63B, Digital Identity Guidelines: Authentication</a></li><li>Malwarebytes (2023): <a href="https://www.malwarebytes.com/blog/news/2023/02/reddit-systems-compromised-by-phish-attack-heres-what-you-need-to-do-next" target="_blank" rel="noopener">Reddit breached, here's what you need to know</a></li><li>CISA: <a href="https://www.cisa.gov/secure-our-world/turn-mfa" target="_blank" rel="noopener">Turn on MFA</a></li><li>CISA: <a href="https://www.cisa.gov/secure-our-world/use-strong-passwords" target="_blank" rel="noopener">Use strong passwords</a></li><li>CISA: <a href="https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" target="_blank" rel="noopener">Recognize and report phishing</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-two-factor-auth">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://certifiedkarma.com/blog/reddit-two-factor-auth">certifiedkarma.com</a>. Read the original at <a href="https://certifiedkarma.com/blog/reddit-two-factor-auth">https://certifiedkarma.com/blog/reddit-two-factor-auth</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

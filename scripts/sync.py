@@ -5,7 +5,7 @@ Usage:
     python3 scripts/sync.py /path/to/certifiedkarma-web
 
 Sources:
-1. certifiedkarma.com blog: src/blog/content/<slug>.md that mention RedCopilot and are
+1. certifiedkarma.com blog: every src/blog/content/<slug>.md that is
    listed in src/blog/posts.json. Converted with the site's own src/blog/build.py.
    Canonical: https://certifiedkarma.com/blog/<slug>
 2. RedCopilot blog (if the folder exists): redcopilot/src/content/blog/*.md(x).
@@ -102,8 +102,8 @@ def ck_posts(src: Path, b) -> list[dict]:
     out = []
     for f in sorted((src / "src/blog/content").glob("*.md")):
         text = f.read_text()
-        if "redcopilot" not in text.lower() or f.stem not in meta:
-            continue  # only live posts (listed in posts.json) that mention RedCopilot
+        if f.stem not in meta:
+            continue  # only live posts (listed in posts.json); all Certified Karma posts, owner request 9 Dec 2026
         p = meta[f.stem]
         fm, md = b.parse_markdown(text)
         fm = {k: v.strip().strip('"') for k, v in fm.items()}
@@ -244,10 +244,11 @@ def index_page(posts) -> str:
         f'<li><a href="{esc(p["slug"])}/">{esc(p["title"])}</a><p>{esc(p["description"])}</p>'
         f'<small>{nice_date(p["updated"] or p["date"])} · <a href="{esc(p["canonical"])}">Original</a></small></li>'
         for p in posts)
-    out += f"""<h1>RedCopilot guides</h1>
+    out += f"""<h1>RedCopilot and Certified Karma guides</h1>
 <p><a href="{RC}/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=index">RedCopilot</a> is an AI chat and hosted MCP server for live Reddit marketing data, made by Certified Karma. Ask what people on Reddit are talking about, which subreddits fit your product, and what their rules say, right inside Claude, ChatGPT and Cursor.</p>
 {try_box("index")}
 <h2>All guides ({len(posts)})</h2>
+<p>Every guide from the <a href="https://certifiedkarma.com/blog/">Certified Karma blog</a>, with RedCopilot guides for Reddit research and marketing.</p>
 <ul class="list">{items}</ul>
 <footer>Each guide is a copy of the original. The original page is the main version. RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma. <a href="https://github.com/certifiedkarma/redcopilot">Source on GitHub</a>.</footer>
 </main>
