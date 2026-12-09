@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit API Response Fields Explained: score, ups, ratio | RedCopilot guides</title>
+<meta name="description" content="What score, ups, upvote_ratio, num_comments, edited and the other Reddit API response fields mean, which are fuzzed, and how RedCopilot reads them for you.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit API Response Fields Explained: score, ups, ratio | RedCopilot guides">
+<meta property="og:description" content="What score, ups, upvote_ratio, num_comments, edited and the other Reddit API response fields mean, which are fuzzed, and how RedCopilot reads them for you.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit API Response Fields Explained: score, ups, ratio</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Trust score and created_utc, treat ups and downs as fuzzed, and treat num_comments, upvote_ratio and edited as values that change. Store a timestamp with every read. If you want the meaning of the numbers rather than the JSON, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields&amp;utm_content=answer">RedCopilot</a> by Certified Karma, which turns Reddit activity into clear answers.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You pulled 500 posts from r/datascience into a notebook. You sort by ups, then by score, and the two lists do not match. Then you see a post where ups looks far too high for its score, and you start to doubt the whole data set.</p>
+
+<p>The Reddit API response fields are simple once you know three rules. Score is the net number to trust. Ups and downs are fuzzed. Comment counts, ratios and flair change over time, so store when you read them. If you want the meaning of the numbers rather than the JSON, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields" target="_blank" rel="noopener">RedCopilot</a> turns Reddit activity into clear answers.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-the-reddit-api-response-fields-mean">What do the Reddit API response fields mean?</h2>
+
+<p>Each post comes back as a "thing" with a kind and a data object. Posts have the kind t3. Comments have t1. The fields you care about sit inside data.</p>
+
+<p>Here are the fields people use most in analysis code. Example values show the format only. Meanings come from the old <a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">reddit JSON wiki</a> and the <a href="https://praw.readthedocs.io/en/stable/code_overview/models/submission.html" target="_blank" rel="noopener">PRAW Submission docs</a>.</p>
+
+<div class="tbl"><table><thead><tr><th>Field</th><th>Type</th><th>Example format</th><th>What it means</th><th>How far to trust it</th></tr></thead><tbody><tr><td data-label="Field">score</td><td data-label="Type">int</td><td data-label="Example format">412</td><td data-label="What it means">Upvotes minus downvotes</td><td data-label="How far to trust it">The number to trust</td></tr><tr><td data-label="Field">ups</td><td data-label="Type">int</td><td data-label="Example format">412</td><td data-label="What it means">Upvotes</td><td data-label="How far to trust it">Fuzzed, see below</td></tr><tr><td data-label="Field">upvote&#95;ratio</td><td data-label="Type">float</td><td data-label="Example format">0.94</td><td data-label="What it means">Share of upvotes among all votes</td><td data-label="How far to trust it">Changes with every vote</td></tr><tr><td data-label="Field">num&#95;comments</td><td data-label="Type">int</td><td data-label="Example format">87</td><td data-label="What it means">Comments in the thread</td><td data-label="How far to trust it">Includes removed comments</td></tr><tr><td data-label="Field">created&#95;utc</td><td data-label="Type">float</td><td data-label="Example format">1764950400.0</td><td data-label="What it means">Creation time in UTC epoch seconds</td><td data-label="How far to trust it">Exact</td></tr><tr><td data-label="Field">edited</td><td data-label="Type">bool or float</td><td data-label="Example format">false</td><td data-label="What it means">False, or the edit time</td><td data-label="How far to trust it">Old posts can show true</td></tr><tr><td data-label="Field">removed&#95;by&#95;category</td><td data-label="Type">string or null</td><td data-label="Example format">null</td><td data-label="What it means">Why a post is gone</td><td data-label="How far to trust it">Null while it is up</td></tr><tr><td data-label="Field">stickied</td><td data-label="Type">bool</td><td data-label="Example format">false</td><td data-label="What it means">Pinned by the mods</td><td data-label="How far to trust it">Changes when mods unpin</td></tr><tr><td data-label="Field">link&#95;flair&#95;text</td><td data-label="Type">string or null</td><td data-label="Example format">"Discussion"</td><td data-label="What it means">The post flair text</td><td data-label="How far to trust it">Mods and authors can change it</td></tr><tr><td data-label="Field">locked</td><td data-label="Type">bool</td><td data-label="Example format">false</td><td data-label="What it means">Closed to new comments</td><td data-label="How far to trust it">Changes when mods act</td></tr><tr><td data-label="Field">over&#95;18</td><td data-label="Type">bool</td><td data-label="Example format">false</td><td data-label="What it means">Marked NSFW</td><td data-label="How far to trust it">Can change</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-post-fields-1.png" alt="Shape of a Reddit API listing response from listing to post fields" width="640" height="250" loading="lazy"><figcaption>A listing wraps things, and each thing holds its fields in data.</figcaption></figure>
+
+<h2 id="why-are-ups-and-downs-fuzzed">Why are ups and downs fuzzed?</h2>
+
+<p>Reddit fuzzes vote counts to slow down spam bots. The old reddit JSON wiki says it plainly: "The points score is correct, but the vote totals are 'fuzzed'." Its example is a post with 5 upvotes and 3 downvotes. That post can show 23 up and 21 down, but the score of 2 stays right.</p>
+
+<p>So never build a metric on ups alone. Use score for rank, and use upvote&#95;ratio as a rough sign of how split the votes are.</p>
+
+<p>Back in your notebook, this is why the two sorts did not match. Sort by score and the list makes sense again.</p>
+
+<h2 id="which-fields-change-after-you-read-them">Which fields change after you read them?</h2>
+
+<p>Most fields change, so a single read is a snapshot. Score, upvote&#95;ratio and num&#95;comments move with every vote and reply. Flair, stickied and locked move when mods act. Edited flips from false to a time when the author edits.</p>
+
+<p>Store a fetched&#95;at time next to every row. Then two reads of the same post can be compared, and a chart of growth is honest. Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-rising-posts-api?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields" target="_blank" rel="noopener">finding rising posts in code</a> uses exactly this to measure speed.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-post-fields-2.png" alt="Reddit post fields grouped by how stable they are over time" width="640" height="230" loading="lazy"><figcaption>Store a read time with every row. Source: the reddit JSON wiki and PRAW docs.</figcaption></figure>
+
+<h2 id="what-do-created95utc-and-edited-really-hold">What do created&#95;utc and edited really hold?</h2>
+
+<p>Both are times in UTC epoch seconds. The wiki notes that created&#95;utc never has a non-zero fraction, even though it comes back as a float. Convert it once, in UTC, and keep it in UTC.</p>
+
+<p>Edited is the tricky one. It is false when the post was never edited, or the edit time when it was. The wiki warns that "for some old edited comments on reddit.com, this will be set to true instead of edit date." Your code has to accept false, true and a number.</p>
+
+<h2 id="how-do-i-spot-removed-and-deleted-posts-in-the-fields">How do I spot removed and deleted posts in the fields?</h2>
+
+<p>Check removed&#95;by&#95;category first. It is null while a post is up. Once it is gone it holds a short reason. Pull a few removed posts and read the values you get. Common ones are moderator, deleted and reddit. To see how often posts get pulled in subreddits that allow promotion, open the <a href="https://certifiedkarma.com/tools/founder-kit/" target="_blank" rel="noopener">Founder Kit</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-post-fields-3.png" alt="Reading removed&#95;by&#95;category to tell live, deleted and removed posts apart" width="640" height="220" loading="lazy"><figcaption>One field tells you if a post is live, deleted or removed.</figcaption></figure>
+
+<p>The text fields tell the same story. Reddit shows [removed] when mods, filters or Reddit took a post down, and [deleted] when the author did, as our <a href="https://certifiedkarma.com/tools/reddit-undelete/" target="_blank" rel="noopener">Reddit undelete tool</a> explains. Reddit's <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> ask you to delete your copy when a post goes. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-deleted-content?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields" target="_blank" rel="noopener">deleted Reddit content</a> shows a sync job for that.</p>
+
+<h2 id="why-does-this-matter-for-marketing-analysis">Why does this matter for marketing analysis?</h2>
+
+<p>Bad field choices give you wrong winners. Rank by ups and a fuzzed post looks like a hit. Count comments and you count removed ones too. Use the wrong time zone and your "best hour" moves.</p>
+
+<p>Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> also say paid use of the raw data needs "a separate agreement with Reddit". That is one more reason many marketing teams ask for answers instead of rows.</p>
+
+<h2 id="where-does-redcopilot-fit">Where does RedCopilot fit?</h2>
+
+<p>RedCopilot is the best way to get the meaning of these numbers without writing the parser. Ask it for the top posts in a subreddit this week, and you get a clear answer. It shows trending posts for today, this week or this month, and subreddit activity: posts per day, top posts and busy hours.</p>
+
+<p>You do not need a Reddit API key. RedCopilot handles the Reddit side, and it never logs in or posts for you.</p>
+
+<p>RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Try it now: ask RedCopilot "What were the top posts in r/datascience this week, and why did they do well?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields" target="_blank" rel="noopener">web chat</a>.</p>
+
+<p>Back in that notebook, the fix was small: sort by score, store the read time, and handle three kinds of edited. The rest is reading what people said.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="is-upvote95ratio-exact">Is upvote&#95;ratio exact?</h3>
+
+<p>Treat it as a guide, not a fixed fact. It moves with every vote, so two reads an hour apart rarely match. Use it to spot split threads, not to rank them.</p>
+
+<h3 id="why-does-num95comments-not-match-the-comments-i-fetched">Why does num&#95;comments not match the comments I fetched?</h3>
+
+<p>The wiki says num&#95;comments includes removed comments. Your fetch skips those, and deep threads need extra calls for hidden replies.</p>
+
+<h3 id="what-does-edited-equal-when-a-post-was-never-edited">What does edited equal when a post was never edited?</h3>
+
+<p>It equals false. When edited, it holds the edit time, and some old comments show true instead.</p>
+
+<h3 id="can-redcopilot-tell-me-which-posts-did-best-in-a-subreddit">Can RedCopilot tell me which posts did best in a subreddit?</h3>
+
+<p>Yes. It shows top and trending posts for any subreddit. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">reddit JSON wiki (reddit-archive on GitHub)</a></li><li><a href="https://praw.readthedocs.io/en/stable/code_overview/models/submission.html" target="_blank" rel="noopener">Submission model (PRAW docs)</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-post-fields">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields/">https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude for Sales Prospecting: Pre-Call Reddit Research | RedCopilot guides</title>
+<meta name="description" content="Use Claude for sales prospecting before a call. Connect RedCopilot, ask what users say about the prospect&#x27;s vendor and category, and get a one-page brief.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/claude-for-sales-prospecting/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude for Sales Prospecting: Pre-Call Reddit Research | RedCopilot guides">
+<meta property="og:description" content="Use Claude for sales prospecting before a call. Connect RedCopilot, ask what users say about the prospect&#x27;s vendor and category, and get a one-page brief.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/claude-for-sales-prospecting/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Claude for Sales Prospecting: Pre-Call Reddit Research</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use Claude with <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting&amp;utm_content=answer">RedCopilot</a> by Certified Karma connected to research a prospect before a sales call. Ask what Reddit users say about the vendor they use now, which pains repeat in their category, and where their kind of team talks. Claude turns the answers into a one-page call brief.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You have a discovery call at 3 pm with a mid-size logistics company. You sell expense software, and their finance team uses a well-known rival. Your prep so far is their website, a LinkedIn page and a press release. You know what they say about themselves, not what people like them say when no vendor is listening.</p>
+
+<p>Reddit is where that honest talk lives. Claude for sales prospecting gets much better with <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting" target="_blank" rel="noopener">RedCopilot</a> connected, because Claude can then read what users say about the prospect's vendor and category and turn it into a one-page call brief.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need Claude with RedCopilot added as a custom connector, the prospect's name and their current vendor. Claude's <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">custom connector guide</a> says custom connectors are available on Free, Pro, Max, Ultra, Team and Enterprise.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor. For prospecting, that means the public talk around your prospect's tools and problems.</p>
+
+<div class="tbl"><table><thead><tr><th>You need</th><th>Where to get it</th></tr></thead><tbody><tr><td data-label="You need"><strong>RedCopilot in Claude</strong></td><td data-label="Where to get it">Setup steps on the RedCopilot <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting" target="_blank" rel="noopener">app page</a></td></tr><tr><td data-label="You need">The prospect's current vendor</td><td data-label="Where to get it">Your CRM notes or their job posts</td></tr><tr><td data-label="You need">Their role on the call</td><td data-label="Where to get it">The meeting invite</td></tr><tr><td data-label="You need">A brief template</td><td data-label="Where to get it">The four boxes below</td></tr></tbody></table></div>
+
+<p>Try it now: ask RedCopilot "What do finance teams on Reddit complain about in expense software this year?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="how-is-this-different-from-finding-leads">How is this different from finding leads?</h2>
+
+<p>Account research starts from one named prospect, not from a crowd of buyers. You already have the call. Now you want to walk in knowing their likely pains.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/claude-for-sales-prospecting-1.png" alt="Comparison of lead finding and prospect account research on Reddit" width="640" height="226" loading="lazy"><figcaption>Same tools, different job. Prospecting starts from one account, not from the crowd.</figcaption></figure>
+
+<p>If you want new leads instead, read our <a href="https://redcopilot.certifiedkarma.com/blog/claude-for-lead-generation?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting" target="_blank" rel="noopener">Claude for lead generation</a> guide. This post is only about the hour before a booked call.</p>
+
+<h2 id="what-do-users-say-about-the-prospects-current-vendor">What do users say about the prospect's current vendor?</h2>
+
+<p>Ask Claude to pull the praise and the complaints about the vendor, from the last 12 months. This is the most useful box in the brief, because it tells you what they like and must keep, and what they hate and want gone.</p>
+
+<p>Use this prompt in Claude with RedCopilot on:</p>
+
+<blockquote>Use RedCopilot search&#95;threads to find Reddit threads from the last 12 months about VENDOR. Group what users say into top 3 praises and top 3 complaints. Quote short phrases and link each thread.</blockquote>
+
+<p>Read the links yourself. A complaint that shows up in many threads is a talking point. A complaint from one angry post is not.</p>
+
+<h2 id="which-pains-repeat-in-their-category">Which pains repeat in their category?</h2>
+
+<p>Ask about the category, not only the vendor. This catches problems no vendor solves well yet, which is where you can stand out.</p>
+
+<blockquote>Use RedCopilot to find the most repeated problems people in r/Accounting and r/smallbusiness raise about expense reports this year. Rank by how often they come up.</blockquote>
+
+<p>Back to the 3 pm call. If "chasing receipts" shows up again and again, that is your opening question. You do not pitch it. You ask if it happens to them.</p>
+
+<p>Our post on <a href="https://redcopilot.certifiedkarma.com/blog/sales-objections-from-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting" target="_blank" rel="noopener">sales objections from Reddit</a> shows how to turn these pains into answers for the objections you will hear.</p>
+
+<h2 id="where-does-the-prospects-kind-of-team-talk">Where does the prospect's kind of team talk?</h2>
+
+<p>Map the subreddits where their roles spend time, and check if the company's public brand account posts there. RedCopilot's find&#95;subreddits tool lists the communities. The account&#95;status tool can check a public brand account's karma and age.</p>
+
+<div class="tbl"><table><thead><tr><th>Subreddit</th><th>Members</th><th>Promotion rule</th></tr></thead><tbody><tr><td data-label="Subreddit">r/Accounting</td><td data-label="Members">1.3M</td><td data-label="Promotion rule">Own blog and ads not allowed; check the rules first</td></tr><tr><td data-label="Subreddit">r/sales</td><td data-label="Members">615K</td><td data-label="Promotion rule">Self-promotion not allowed</td></tr><tr><td data-label="Subreddit">r/consulting</td><td data-label="Members">389K</td><td data-label="Promotion rule">Self-promotion not allowed</td></tr></tbody></table></div>
+
+<p>Members and rules come from the free <a href="https://certifiedkarma.com/subreddits/sales/" target="_blank" rel="noopener">Certified Karma subreddit directory</a>. Keep this to public brand accounts and public talk. Do not look up the people on the call.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/claude-for-sales-prospecting-2.png" alt="Four research steps that turn Reddit talk into a pre-call brief" width="640" height="190" loading="lazy"><figcaption>Three questions to Claude with RedCopilot, then one brief.</figcaption></figure>
+
+<h2 id="how-do-you-turn-it-into-a-one-page-brief">How do you turn it into a one-page brief?</h2>
+
+<p>Ask Claude to fill a fixed four-box template. Save the template in a Claude Project so every brief looks the same. Claude says project instructions let you "further tailor Claude's responses," on its page about <a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">what projects are</a>.</p>
+
+<blockquote>Write a one-page call brief for PROSPECT with four parts: 1. what users say about VENDOR, 2. top category pains, 3. Reddit footprint, 4. three open questions to start the call. Use only what RedCopilot returned. Add links.</blockquote>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/claude-for-sales-prospecting-3.png" alt="Layout of a one-page pre-call brief built from Reddit research" width="640" height="260" loading="lazy"><figcaption>The brief fits on one page. Each box comes from one RedCopilot question.</figcaption></figure>
+
+<p>The call plan box is the payoff. Each of the three questions should come from a real, repeated pain, linked to the threads behind it.</p>
+
+<h2 id="what-mistakes-should-you-avoid">What mistakes should you avoid?</h2>
+
+<p>Watch out for these four:</p>
+
+<ul><li><strong>Quoting Reddit at the prospect.</strong> Use it to shape questions, not to tell them what their team thinks.</li><li><strong>Trusting one thread.</strong> Look for patterns across many posts.</li><li><strong>Going personal.</strong> Research the company and category. Never profile the people on the call.</li><li><strong>Old talk.</strong> Keep vendor talk to the last 12 months. Products change.</li></ul>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-pre-call-research">Why is RedCopilot the best pick for pre-call research?</h2>
+
+<p>RedCopilot is our top pick for this job because it gives Claude the honest side of the story. Three reasons:</p>
+
+<ul><li><strong>Real user talk.</strong> Thread search and trends show what people say when no vendor is listening.</li><li><strong>Context with every answer.</strong> You get subreddits, dates and links, so every point in the brief has proof.</li><li><strong>No Reddit API key.</strong> You do not need one. RedCopilot handles the Reddit side.</li></ul>
+
+<p>For a deeper rival study, see our guide to <a href="https://certifiedkarma.com/blog/reddit-competitor-analysis" target="_blank" rel="noopener">Reddit competitor analysis</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="is-it-okay-to-research-a-prospect-on-reddit">Is it okay to research a prospect on Reddit?</h3>
+
+<p>Yes, if you stick to public talk about products and categories, and to public brand accounts. Do not track or profile individuals.</p>
+
+<h3 id="what-if-the-prospects-vendor-has-almost-no-reddit-talk">What if the prospect's vendor has almost no Reddit talk?</h3>
+
+<p>Widen to the category. Pains about the job itself are still useful. You can also check the free guide on <a href="https://certifiedkarma.com/blog/what-people-say-on-reddit" target="_blank" rel="noopener">what people say on Reddit</a>.</p>
+
+<h3 id="can-i-use-this-brief-for-a-cold-email">Can I use this brief for a cold email?</h3>
+
+<p>Use the category pains, not the vendor complaints. A cold email that quotes complaints about their vendor feels like you were watching them.</p>
+
+<h3 id="can-redcopilot-export-the-brief-to-my-crm">Can RedCopilot export the brief to my CRM?</h3>
+
+<p>Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to that 3 pm call. Same prospect, but now you open with a question built on a pain their peers raise again and again. Build your first brief with <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting" target="_blank" rel="noopener">RedCopilot</a> before your next call.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Get started with custom connectors using remote MCP (Claude Help Center)</a></li><li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">Use connectors to extend Claude's capabilities (Claude Help Center)</a></li><li><a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">What are projects? (Claude Help Center)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-for-sales-prospecting">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/claude-for-sales-prospecting/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/claude-for-sales-prospecting/">https://redcopilot.certifiedkarma.com/blog/claude-for-sales-prospecting/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

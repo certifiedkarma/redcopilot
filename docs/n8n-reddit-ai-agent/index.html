@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n Reddit AI Agent: Read Subreddits Without a Key | RedCopilot guides</title>
+<meta name="description" content="Build an n8n Reddit AI agent with no Reddit API key. Connect RedCopilot through the MCP Client Tool node and ask about subreddits, threads and trends.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-ai-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="n8n Reddit AI Agent: Read Subreddits Without a Key | RedCopilot guides">
+<meta property="og:description" content="Build an n8n Reddit AI agent with no Reddit API key. Connect RedCopilot through the MCP Client Tool node and ask about subreddits, threads and trends.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-ai-agent/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>n8n Reddit AI Agent: Read Subreddits Without a Key</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent&amp;utm_content=answer">RedCopilot</a> by Certified Karma. Add n8n&#x27;s MCP Client Tool node to your AI agent, point it at RedCopilot with your key, and the agent can read subreddits, trends and rules. You need no Reddit API key. Keys come with Starter and Pro.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You open n8n on a Sunday and drop in an AI Agent node. The plan is simple: let the agent read Reddit and send you a short note each morning. Then you hit the wall. Reddit wants an app and credentials first, and the agent still has no idea what is hot.</p>
+
+<p>You can skip that wall. To build an n8n Reddit AI agent without a key, give the agent an MCP tool. Our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">RedCopilot</a>.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What are people asking for in r/n8n this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">web chat</a> to see the kind of answer your agent will get.</p>
+
+<h2 id="what-do-you-need-to-build-an-n8n-reddit-ai-agent">What do you need to build an n8n Reddit AI agent?</h2>
+
+<p>You need an n8n workflow with an AI Agent node, a chat model and a RedCopilot key. You do not need a Reddit API key, because RedCopilot handles the Reddit side.</p>
+
+<div class="tbl"><table><thead><tr><th>Piece</th><th>What to know</th></tr></thead><tbody><tr><td data-label="Piece"><strong>RedCopilot key</strong></td><td data-label="What to know"><strong>Comes with Starter ($19 a month) and Pro ($49 a month)</strong></td></tr><tr><td data-label="Piece">n8n AI Agent node</td><td data-label="What to know">Holds the chat model and the tools</td></tr><tr><td data-label="Piece">MCP Client Tool node</td><td data-label="What to know">Connects the agent to an MCP server</td></tr><tr><td data-label="Piece">Reddit account</td><td data-label="What to know">Not needed. RedCopilot never asks for your password</td></tr></tbody></table></div>
+
+<p>Free: $0, try chatting free. Starter: $19 a month, higher daily limits, plus an MCP key. Pro: $49 a month, unlimited chats (fair use) in the web chat, ChatGPT, Claude and Cursor. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent#pricing" target="_blank" rel="noopener">plans</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/n8n-reddit-ai-agent-1.png" alt="Four parts of an n8n Reddit agent" width="640" height="148" loading="lazy"><figcaption>Trigger, agent, MCP node, then your note. Source: n8n docs.</figcaption></figure>
+
+<h2 id="how-does-the-n8n-agent-talk-to-an-mcp-server">How does the n8n agent talk to an MCP server?</h2>
+
+<p>Through the MCP Client Tool node. The <a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/" target="_blank" rel="noopener">n8n docs</a> say it lets n8n agents use tools from an external MCP server. You connect it to the agent, and the model calls the tools it needs.</p>
+
+<p>The node asks for an SSE endpoint, a sign-in option and which tools to include. Sign-in choices include bearer, header, OAuth2 or none. MCP itself is "an open-source standard for connecting AI applications to external systems," says the <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP introduction</a>.</p>
+
+<h2 id="how-do-you-connect-redcopilot-to-the-node">How do you connect RedCopilot to the node?</h2>
+
+<p>Follow the setup steps on the RedCopilot <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">app page</a>, then enter what it gives you in the node. Pick the sign-in option that matches your key, and keep the address out of any shared workflow screenshots.</p>
+
+<p>The n8n page calls the endpoint field the SSE endpoint. Use the address and sign-in method that the app page lists for n8n. If you want a quick test before you wire anything, ask the same question in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="which-tools-should-the-agent-get">Which tools should the agent get?</h2>
+
+<p>Start with all seven. RedCopilot has 7 tools: account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. The node has a Selected option if you want fewer later.</p>
+
+<div class="tbl"><table><thead><tr><th>Tool</th><th>Good agent job</th></tr></thead><tbody><tr><td data-label="Tool"><strong>trending&#95;posts</strong></td><td data-label="Good agent job"><strong>Morning note: what is hot in r/n8n today</strong></td></tr><tr><td data-label="Tool">find&#95;subreddits</td><td data-label="Good agent job">Pick communities for a new workflow product</td></tr><tr><td data-label="Tool">subreddit&#95;rules</td><td data-label="Good agent job">Check the rules before the agent drafts a reply for you</td></tr><tr><td data-label="Tool">subreddit&#95;activity</td><td data-label="Good agent job">Pick the best hours to post</td></tr><tr><td data-label="Tool">search&#95;threads</td><td data-label="Good agent job">Find threads about your topic</td></tr></tbody></table></div>
+
+<p>The <a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank" rel="noopener">MCP server concepts page</a> calls tools "model-controlled": the AI finds and calls them. That is why a clear system prompt helps. Tell the agent which subreddits to watch and what a good thread looks like.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/n8n-reddit-ai-agent-2.png" alt="Which tool fits which agent job" width="640" height="212" loading="lazy"><figcaption>Match each agent job to one RedCopilot tool.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-an-n8n-reddit-agent">Why is RedCopilot the best pick for an n8n Reddit agent?</h2>
+
+<p>RedCopilot is the one to use because the agent gets answers, not raw pages. Your workflow stays short, since there is no OAuth app to build and no parsing step.</p>
+
+<ul><li>You need no Reddit API key. RedCopilot handles the Reddit side.</li><li>It never logs in to your Reddit account and never posts for you, so your account stays safe.</li><li>Account checks, rules and subreddit search are live. Thread search, history and activity use a public archive and can be a few hours behind.</li></ul>
+
+<p>Want the data in your own pipeline? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="which-subreddits-should-the-agent-watch">Which subreddits should the agent watch?</h2>
+
+<p>Start with the places where builders already talk. Our directory shows r/n8n with 264K members, r/automation with 243K, r/selfhosted with 875K and r/saas with 852K.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/n8n-reddit-ai-agent-3.png" alt="Members of four subreddits for n8n builders" width="640" height="190" loading="lazy"><figcaption>Members per subreddit. Source: Certified Karma subreddit directory.</figcaption></figure>
+
+<p>Check the rules first. The <a href="https://certifiedkarma.com/subreddits/automation/" target="_blank" rel="noopener">r/automation page</a> shows a limited self-promotion policy, and its rules ask for a 9:1 balance and no referral links. The <a href="https://certifiedkarma.com/subreddits/selfhosted/" target="_blank" rel="noopener">r/selfhosted page</a> lists a rule to follow Reddit's self-promotion rules and be honest about your own products. For a wider list, try the free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a>.</p>
+
+<h2 id="what-should-the-agent-never-do">What should the agent never do?</h2>
+
+<p>Keep a human in the loop for anything public. Reddit asks you to "participate authentically in communities where you have a personal interest" in the <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a>. Let the agent find threads and draft notes for you, then you write and post yourself.</p>
+
+<p>Back to your Sunday project: the agent now sends you three threads a morning, with the rules attached. For a related build, read <a href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-mention-monitor?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">n8n Reddit mention monitor</a>, and for the bigger picture see <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-vs-mcp?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">Reddit API or MCP</a>.</p>
+
+<p>Try it now: ask RedCopilot "Which subreddits fit my workflow template shop?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="does-an-n8n-reddit-ai-agent-need-a-reddit-api-key">Does an n8n Reddit AI agent need a Reddit API key?</h3>
+
+<p>No. With RedCopilot you need a RedCopilot key for the MCP tool, but no Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<h3 id="which-n8n-node-connects-the-agent-to-an-mcp-server">Which n8n node connects the agent to an MCP server?</h3>
+
+<p>The MCP Client Tool node. It takes an endpoint, a sign-in option and a choice of tools to include, per the n8n docs.</p>
+
+<h3 id="can-the-agent-decide-which-redcopilot-tools-to-call">Can the agent decide which RedCopilot tools to call?</h3>
+
+<p>Yes. MCP tools are model-controlled, so the agent picks them from your prompt. Write a clear system prompt and test with the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent" target="_blank" rel="noopener">web chat</a> first.</p>
+
+<h3 id="which-subreddits-should-i-follow-for-n8n-help">Which subreddits should I follow for n8n help?</h3>
+
+<p>Start with r/n8n and r/automation, then add r/selfhosted. Read each rule list before you post.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/" target="_blank" rel="noopener">MCP Client Tool node (n8n docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank" rel="noopener">Understand MCP: server concepts (official docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-ai-agent">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-ai-agent/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-ai-agent/">https://redcopilot.certifiedkarma.com/blog/n8n-reddit-ai-agent/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

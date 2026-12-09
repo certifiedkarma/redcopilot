@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit API CORS Error in the Browser: Why and Fix | RedCopilot guides</title>
+<meta name="description" content="Reddit API CORS errors happen because browsers block calls Reddit does not allow. Fix it with a small Cloudflare Worker or Vercel function, or ask RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-cors-error/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit API CORS Error in the Browser: Why and Fix | RedCopilot guides">
+<meta property="og:description" content="Reddit API CORS errors happen because browsers block calls Reddit does not allow. Fix it with a small Cloudflare Worker or Vercel function, or ask RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-cors-error/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit API CORS Error in the Browser: Why and Fix</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>The browser blocks your fetch because Reddit does not send the CORS header your page needs, and your secret must never sit in frontend code. Move the call to a small server function on Cloudflare Workers or Vercel that holds the token. For Reddit marketing answers with no backend, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error&amp;utm_content=answer">RedCopilot</a> by Certified Karma.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You built a nice React widget that shows the newest posts from a subreddit. It worked in your head. In the browser, the console turned red: "blocked by CORS policy". You tried `mode: "no-cors"` and got an empty response instead.</p>
+
+<p>The Reddit API CORS error happens because the browser will not hand your page a reply that Reddit did not allow for your site. The fix is a small server function that calls Reddit for you and keeps your secret off the page.</p>
+
+<p>If you only wanted to know what people in a niche are saying, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">RedCopilot</a> gives you that, with no backend at all.</p>
+
+<h2 id="why-does-fetch-to-reddit-fail-in-the-browser">Why does fetch to Reddit fail in the browser?</h2>
+
+<p>Because the browser enforces CORS, and Reddit does not opt your site in. MDN's <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">CORS guide</a> says "browsers restrict cross-origin HTTP requests initiated from scripts." It also says "the server still must opt-in using `Access-Control-Allow-Origin`" to share the reply.</p>
+
+<p>Your page lives on your domain. Reddit lives on its own. Without that header for your origin, the browser hides the reply from your code.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-cors-error-1.png" alt="How a browser blocks a direct fetch to the Reddit API because of CORS" width="640" height="210" loading="lazy"><figcaption>Why the direct call fails: the browser, not your code, stops the response.</figcaption></figure>
+
+<p>`mode: "no-cors"` does not fix this. It gives you an opaque response your code cannot read.</p>
+
+<p>The RedCopilot way: there is no fetch to write. Ask your question in the web chat.</p>
+
+<h2 id="why-is-putting-the-secret-in-frontend-code-wrong">Why is putting the secret in frontend code wrong?</h2>
+
+<p>Anyone can read it. Every line of frontend code ships to every visitor. Reddit's <a href="https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example" target="_blank" rel="noopener">OAuth2 quick start</a> says to "NEVER post your client secret (or your reddit password) in public." A bundle on the web is public.</p>
+
+<p>With your secret, anyone can get tokens as your app and burn your rate limit. They can also break Reddit's rules in your app's name. Reddit's <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> apply to everything your app does.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-cors-error-2.png" alt="Where each Reddit credential belongs, browser or server" width="640" height="242" loading="lazy"><figcaption>Keep anything that can get a token on the server. Reddit's wiki: never post your secret in public.</figcaption></figure>
+
+<h2 id="what-do-you-need-for-the-fix">What do you need for the fix?</h2>
+
+<p>You need four things:</p>
+
+<ul><li><strong>A registered Reddit app</strong> with a client id and secret. Certified Karma covers this in <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API Key in 2026</a>.</li><li><strong>A Cloudflare or Vercel account.</strong> Either one runs the function below.</li><li><strong>A user agent string</strong> in Reddit's format. See our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-user-agent?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">Reddit API user agent guide</a>.</li><li><strong>Your site's origin</strong>, such as your production domain.</li></ul>
+
+<h2 id="how-do-i-build-it-as-a-cloudflare-worker">How do I build it as a Cloudflare Worker?</h2>
+
+<p>Store the secret with Wrangler, then read it from `env`. Cloudflare's <a href="https://developers.cloudflare.com/workers/configuration/secrets/" target="_blank" rel="noopener">secrets docs</a> show `npx wrangler secret put <KEY>` and `env.KEY` in code.</p>
+
+<p>```bash npx wrangler secret put REDDIT&#95;ID npx wrangler secret put REDDIT&#95;SECRET ```</p>
+
+<p>Then the Worker:</p>
+
+<p>```javascript let cache = { token: "", until: 0 }; async function getToken(env) { if (cache.token && Date.now() < cache.until) return cache.token; const res = await fetch("https://www.reddit.com/api/v1/access&#95;token", { method: "POST", headers: { Authorization: "Basic " + btoa(`${env.REDDIT&#95;ID}:${env.REDDIT&#95;SECRET}`), "User-Agent": env.REDDIT&#95;UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "grant&#95;type=client&#95;credentials", }); const d = await res.json(); cache = { token: d.access&#95;token, until: Date.now() + (d.expires&#95;in - 300) * 1000 }; return cache.token; } async fetch(request, env) { const sub = new URL(request.url).searchParams.get("sub") || "reactjs"; if (!/^[A-Za-z0-9_]{2,21}$/.test(sub)) return new Response("bad name", { status: 400 }); const r = await fetch(`https://oauth.reddit.com/r/${sub}/new?limit=10`, { headers: { Authorization: `bearer ${await getToken(env)}`, "User-Agent": env.REDDIT&#95;UA }, }); return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": env.ALLOWED&#95;ORIGIN } }); }, }; ```</p>
+
+<p>The token is cached for just under its one hour life. The subreddit name is checked before it goes into the URL. Only your own origin gets the CORS header.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-cors-error-3.png" alt="Request path through a server function that keeps the Reddit token on the server" width="640" height="210" loading="lazy"><figcaption>The fix: your page talks to your own function, and only the function talks to Reddit.</figcaption></figure>
+
+<h2 id="how-do-i-build-it-as-a-vercel-function">How do I build it as a Vercel function?</h2>
+
+<p>Same logic, with `process.env`. Vercel's <a href="https://vercel.com/docs/functions" target="_blank" rel="noopener">functions docs</a> show a file at `api/hello.js` that exports a `fetch` handler. Put this in `api/reddit.js` and add the same variables in your project settings:</p>
+
+<p>```javascript const E = process.env; let cache = { token: "", until: 0 }; async function getToken() { if (cache.token && Date.now() < cache.until) return cache.token; const res = await fetch("https://www.reddit.com/api/v1/access&#95;token", { method: "POST", headers: { Authorization: "Basic " + btoa(`${E.REDDIT&#95;ID}:${E.REDDIT&#95;SECRET}`), "User-Agent": E.REDDIT&#95;UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "grant&#95;type=client&#95;credentials", }); const d = await res.json(); cache = { token: d.access&#95;token, until: Date.now() + (d.expires&#95;in - 300) * 1000 }; return cache.token; } async fetch(request) { const sub = new URL(request.url).searchParams.get("sub") || "reactjs"; if (!/^[A-Za-z0-9_]{2,21}$/.test(sub)) return new Response("bad name", { status: 400 }); const r = await fetch(`https://oauth.reddit.com/r/${sub}/new?limit=10`, { headers: { Authorization: `bearer ${await getToken()}`, "User-Agent": E.REDDIT&#95;UA }, }); return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } }); }, }; ```</p>
+
+<p>If your page and the function share a domain on Vercel, you do not need a CORS header at all. Your frontend now calls its own path:</p>
+
+<p>```javascript const posts = await fetch("/api/reddit?sub=reactjs").then((r) => r.json()); ```</p>
+
+<div class="tbl"><table><thead><tr><th>Option</th><th>Secret stays safe?</th><th>CORS fixed?</th></tr></thead><tbody><tr><td data-label="Option">Direct fetch from React</td><td data-label="Secret stays safe?">No</td><td data-label="CORS fixed?">No</td></tr><tr><td data-label="Option">`mode: "no-cors"`</td><td data-label="Secret stays safe?">No</td><td data-label="CORS fixed?">No, reply is unreadable</td></tr><tr><td data-label="Option">Cloudflare Worker</td><td data-label="Secret stays safe?">Yes, as a Worker secret</td><td data-label="CORS fixed?">Yes, with your origin</td></tr><tr><td data-label="Option">Vercel function</td><td data-label="Secret stays safe?">Yes, as an env variable</td><td data-label="CORS fixed?">Yes, same domain</td></tr></tbody></table></div>
+
+<h2 id="how-do-i-test-the-function-before-i-ship-it">How do I test the function before I ship it?</h2>
+
+<p>Test it in three short steps, from the outside in.</p>
+
+<ol><li><strong>Call the function directly.</strong> Open `/api/reddit?sub=reactjs` in a new tab. You should see JSON with a `data` field. If you see an error, read the status code first.</li><li><strong>Call it from your page.</strong> Open the browser console on your site and run the `fetch` line above. The red CORS message should be gone.</li><li><strong>Try a bad name.</strong> Pass `sub=hello world`. The function should answer 400 and never reach Reddit.</li></ol>
+
+<p>Then watch your logs for a day. Each cold start fetches a new token, and warm ones reuse it. If you see many token calls in a row, your cache is not working.</p>
+
+<p>Keep the token request count low, since every call counts toward your rate limit. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-javascript?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">Reddit API in JavaScript post</a> covers paging and fields once the basics work.</p>
+
+<h2 id="what-can-still-go-wrong-after-the-fix">What can still go wrong after the fix?</h2>
+
+<p>Two things. First, a 401 means the token call failed; our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-401-unauthorized?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">Reddit API 401 guide</a> covers the five usual causes. Second, Reddit can refuse calls from cloud hosts. That case has its own post: <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-blocked-from-server?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">why Reddit blocks server requests</a>.</p>
+
+<p>Also check your app is registered. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says unregistered apps start losing access on January 12, 2027.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-if-you-only-want-the-answers">Why is RedCopilot the best pick if you only want the answers?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>You do not need a Reddit API key. RedCopilot handles the Reddit side, so there is no secret to hide and no function to deploy. Try it now: ask "What are people in r/reactjs asking about state libraries this week?" Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. The <a href="https://certifiedkarma.com/subreddits/reactjs/" target="_blank" rel="noopener">r/reactjs page</a> has the community's posting rules.</p>
+
+<p>Want it inside your own agent? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Ask for anything more at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-just-turn-off-cors-in-my-browser">Can I just turn off CORS in my browser?</h3>
+
+<p>Only on your own machine, and your visitors cannot. It also leaves your secret in the page. Use a server function.</p>
+
+<h3 id="is-it-safe-to-put-my-reddit-client-id-in-frontend-code">Is it safe to put my Reddit client id in frontend code?</h3>
+
+<p>The id alone is less risky than the secret, but keep both on the server. With the code above, the page never needs either one.</p>
+
+<h3 id="will-reddit-accept-calls-from-cloudflare-or-vercel">Will Reddit accept calls from Cloudflare or Vercel?</h3>
+
+<p>Test it before launch. Reddit can treat cloud traffic differently from home traffic. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-blocked-from-server?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">server blocks post</a> shows how to check.</p>
+
+<p>Back to that red console and your React widget: move the call into a function and the widget fills up. If the widget only showed what people talk about, try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> and skip the backend.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">MDN: Cross-Origin Resource Sharing (CORS)</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example" target="_blank" rel="noopener">Reddit OAuth2 quick start example (archived GitHub repo)</a></li><li><a href="https://developers.cloudflare.com/workers/configuration/secrets/" target="_blank" rel="noopener">Cloudflare Workers: secrets</a></li><li><a href="https://vercel.com/docs/functions" target="_blank" rel="noopener">Vercel Functions</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Reddit Developer Terms</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration and API access timeline</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-cors-error">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-cors-error/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-cors-error/">https://redcopilot.certifiedkarma.com/blog/reddit-api-cors-error/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic Shift Reddit Archive: How to Search and Download | RedCopilot guides</title>
+<meta name="description" content="Arctic Shift Reddit guide: use its search page, download tool and monthly dumps, then read the files in Python. For live buyer answers, ask RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/arctic-shift-reddit-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arctic Shift Reddit Archive: How to Search and Download | RedCopilot guides">
+<meta property="og:description" content="Arctic Shift Reddit guide: use its search page, download tool and monthly dumps, then read the files in Python. For live buyer answers, ask RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/arctic-shift-reddit-guide/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Arctic Shift Reddit Archive: How to Search and Download</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use the Arctic Shift search page for a quick look, its download tool for one subreddit and its torrents for bulk files. Read them with Python and zstandard. To see what buyers say on Reddit this week without files, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide&amp;utm_content=answer">RedCopilot</a> by Certified Karma.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>A thread in r/datasets asks for "every comment from one small subreddit, 2022 to now". Someone replies with one word: "Arctic Shift". You open the site and find a few links and no instructions. You cannot tell which link gives a file and which gives a search box.</p>
+
+<p>This guide sorts that out. Arctic Shift has a search page, a download tool, dump torrents and a limited API. If your real goal is to learn what buyers say, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide" target="_blank" rel="noopener">RedCopilot</a> answers that with no files.</p>
+
+<h2 id="what-is-arctic-shift">What is Arctic Shift?</h2>
+
+<p>Arctic Shift is a project that makes Reddit data available to researchers, moderators and others. Its <a href="https://github.com/ArthurHeitmann/arctic_shift" target="_blank" rel="noopener">GitHub README</a> says it is "making Reddit data accessible to researchers, moderators and everyone else", through large dumps, an API or a web interface.</p>
+
+<p>The README also points to a download tool and a search page. It says the data comes from the official Reddit API, and that private and quarantined subreddits are left out.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/arctic-shift-reddit-guide-1.png" alt="The four parts of Arctic Shift: search, download tool, dumps and API" width="640" height="190" loading="lazy"><figcaption>The ways to reach the data, from the Arctic Shift README.</figcaption></figure>
+
+<p>Try it now: ask RedCopilot "What are people asking for in r/datasets this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide" target="_blank" rel="noopener">web chat</a>. r/datasets has 225K members on our <a href="https://certifiedkarma.com/subreddits/datasets/" target="_blank" rel="noopener">subreddit page</a>.</p>
+
+<h2 id="what-do-i-need-before-i-start">What do I need before I start?</h2>
+
+<p>You need Python 3.10 or newer, the `zstandard` library and disk space. The README lists those two software needs, and it recommends working with the compressed files and not unpacking them.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Why</th></tr></thead><tbody><tr><td data-label="Need">Python 3.10+</td><td data-label="Why">Required by the Arctic Shift scripts</td></tr><tr><td data-label="Need">`zstandard` library</td><td data-label="Why">Reads `.zst` files</td></tr><tr><td data-label="Need">A torrent client</td><td data-label="Why">For the dumps</td></tr><tr><td data-label="Need">Disk space</td><td data-label="Why">The full combined set is about 3.8 TB</td></tr></tbody></table></div>
+
+<p>The 3.8 TB figure comes from the size in the combined 2005-06 to 2025-12 magnet link listed on the <a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/download_links.md" target="_blank" rel="noopener">download links page</a>. A single month is far smaller. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-dumps?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide" target="_blank" rel="noopener">dump guide</a> covers sizes.</p>
+
+<h2 id="how-do-i-use-the-search-page">How do I use the search page?</h2>
+
+<p>Open the search page and type your query. It is meant for manual queries, so use it for a quick check, not for thousands of rows. The README also says you can check whether a username is in the dataset with the search tool.</p>
+
+<p>Use it to test an idea first. If five minutes of manual searching shows nothing useful, skip the download.</p>
+
+<p><strong>The RedCopilot way:</strong> ask what people say about your topic. RedCopilot reads public Reddit and lists the threads worth a look.</p>
+
+<h2 id="how-do-i-use-the-download-tool">How do I use the download tool?</h2>
+
+<p>Use the download tool for one user or one smaller subreddit. The README says it is made for those cases, and that dumps are for larger jobs. Pick your target, set a date range if the form offers one, and save the file.</p>
+
+<p>Then read the file with the repo's `scripts/processFiles.py`, which the README says handles `.zst`, `.zst&#95;blocks`, `.jsonl`, `ndjson` and `.json` files. The README also says new dumps are posted on its releases page.</p>
+
+<h2 id="how-do-i-get-the-dump-torrents">How do I get the dump torrents?</h2>
+
+<p>Open `download&#95;links.md` in the repo and pick the file you want. As of 9 Dec 2026 the page lists a combined `zst` set from 2005-06 to 2024-12, and monthly `zst` files from 2024-04 through 2026-10. It says that from 2024-04 it only releases `zst` files, and asks you to seed the torrents for as long as possible.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/arctic-shift-reddit-guide-2.png" alt="Which Arctic Shift dump files are active" width="640" height="214" loading="lazy"><figcaption>Active dump files as listed on the Arctic Shift download links page, opened 9 Dec 2026.</figcaption></figure>
+
+<p>It also notes that for 2026-10 there might be small differences in the JSON schema because of changes in the Reddit API and archiving methods. Check a few rows before you run a big job.</p>
+
+<h2 id="what-is-inside-the-files">What is inside the files?</h2>
+
+<p>Each file holds JSON objects, one per post or comment, sorted by `created&#95;utc`. The <a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/file_content_explanations.md" target="_blank" rel="noopener">file content notes</a> describe the later changes.</p>
+
+<ul><li>The `body&#95;html` field is removed, and a `retrieved&#95;on` field is added.</li><li>From 2023-11, content was fetched a second time after a 36 hour delay, and `score` and `num&#95;comments` take the newer values.</li><li>`_meta.was&#95;deleted&#95;later` is `true` when an item was deleted later.</li><li>`_meta.removal&#95;type` gives more detail on a removal.</li></ul>
+
+<p>Clean the rows before you count them. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-cleaning?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide" target="_blank" rel="noopener">cleaning guide</a> shows how.</p>
+
+<h2 id="what-are-the-rules-for-using-the-data">What are the rules for using the data?</h2>
+
+<p>You are responsible for how you use it. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs a separate agreement with Reddit, and the <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> say you may not train AI models on Reddit data without permission.</p>
+
+<p>If you want your own content out of the set, the README says removal requests go through a Google Form. In r/datasets, the rules on our subreddit page ask you to link the original dataset source and to label synthetic data and paid data, so apply the same care to what you share.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/arctic-shift-reddit-guide-3.png" alt="Which route fits which size of job" width="640" height="214" loading="lazy"><figcaption>Match the size of your job to the Arctic Shift route.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-buyer-research">Why is RedCopilot the best pick for buyer research?</h2>
+
+<p>RedCopilot is the one to use when you need answers this week and not a copy of Reddit. It is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>You do not need a Reddit API key, and RedCopilot never logs in to your Reddit account or posts for you. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Back in r/datasets: you can still link the dumps for the person asking, and use RedCopilot for your own market question.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="is-arctic-shift-free-to-use">Is Arctic Shift free to use?</h3>
+
+<p>Its README does not list a price. Check the project's own pages for current terms. For a free first look at where buyers talk, try the free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a>.</p>
+
+<h3 id="how-big-are-the-arctic-shift-dumps">How big are the Arctic Shift dumps?</h3>
+
+<p>The combined 2005-06 to 2025-12 magnet link shows about 3.8 TB. Monthly files are smaller, and the page lists no per month sizes.</p>
+
+<h3 id="can-i-remove-my-username-from-arctic-shift">Can I remove my username from Arctic Shift?</h3>
+
+<p>The README says removal and support requests go through a Google Form. You can check if a username is in the data with the search tool.</p>
+
+<h3 id="what-is-faster-than-an-archive-for-market-research">What is faster than an archive for market research?</h3>
+
+<p>Ask RedCopilot in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide" target="_blank" rel="noopener">web chat</a>. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/ArthurHeitmann/arctic_shift" target="_blank" rel="noopener">Arctic Shift README (GitHub)</a></li><li><a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/download_links.md" target="_blank" rel="noopener">Arctic Shift download links (GitHub)</a></li><li><a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/file_content_explanations.md" target="_blank" rel="noopener">Arctic Shift file content notes (GitHub)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Reddit Developer Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=arctic-shift-reddit-guide">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/arctic-shift-reddit-guide/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/arctic-shift-reddit-guide/">https://redcopilot.certifiedkarma.com/blog/arctic-shift-reddit-guide/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit AMA Monitoring: Track Questions as They Land | RedCopilot guides</title>
+<meta name="description" content="Reddit AMA monitoring for the backstage team: a sort by new routine, an open question tracker, a legal triage sheet and a 24 hour sweep, with RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-ama-backstage-monitoring/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit AMA Monitoring: Track Questions as They Land | RedCopilot guides">
+<meta property="og:description" content="Reddit AMA monitoring for the backstage team: a sort by new routine, an open question tracker, a legal triage sheet and a 24 hour sweep, with RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-ama-backstage-monitoring/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit AMA Monitoring: Track Questions as They Land</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>For Reddit AMA monitoring, run a small backstage team: one person sorts by new and logs every question, one triages hard ones with legal, and one checks nothing is left open. Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring&amp;utm_content=answer">RedCopilot</a> by Certified Karma before the AMA to find likely questions and the best hour, and after it to see where the AMA got discussed.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your founder is 20 minutes into a Reddit AMA. The thread has 300 comments, the host is typing slowly, and the best question of the day sits at the bottom with no answer. Meanwhile someone in your Slack asks whether the host can talk about the lawsuit.</p>
+
+<p>Reddit AMA monitoring is a backstage job, separate from hosting. One person logs every question, one triages hard ones with legal, and one makes sure nothing is left open. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring" target="_blank" rel="noopener">RedCopilot</a> helps before and after: it finds likely questions and the best hour, then shows where the AMA got talked about.</p>
+
+<h2 id="what-do-you-need-before-the-ama-starts">What do you need before the AMA starts?</h2>
+
+<p>You need three people, one shared sheet and a short rule list from legal. Set them up the day before, not in the first minutes.</p>
+
+<div class="tbl"><table><thead><tr><th>Item</th><th>What it is</th></tr></thead><tbody><tr><td data-label="Item"><strong>RedCopilot</strong></td><td data-label="What it is"><strong>Finds likely questions and the busiest hour before you start</strong></td></tr><tr><td data-label="Item">Spotter</td><td data-label="What it is">Sorts by new, logs each top-level question</td></tr><tr><td data-label="Item">Triage lead</td><td data-label="What it is">Sorts questions into answer now, needs legal, skip politely</td></tr><tr><td data-label="Item">Closer</td><td data-label="What it is">Tracks open questions and runs the 24-hour sweep</td></tr><tr><td data-label="Item">Question sheet</td><td data-label="What it is">Link, asker, question, lane, owner, status</td></tr><tr><td data-label="Item">Legal list</td><td data-label="What it is">Topics the host will not discuss, with a kind reply for each</td></tr></tbody></table></div>
+
+<p>Check the subreddit's rules first. <a href="https://certifiedkarma.com/subreddits/iama/" target="_blank" rel="noopener">r/IAmA</a> has about 22.5 million members, per its Certified Karma page. Its rules ask for proof, an uncommon and provable topic, and no repeat topic within 3 months. Top-level comments there must ask a question, which makes logging easier.</p>
+
+<p>Mods set and explain these rules under Reddit's <a href="https://redditinc.com/policies/moderator-code-of-conduct" target="_blank" rel="noopener">Moderator Code of Conduct</a>, so read them closely. For a smaller, informal one, <a href="https://certifiedkarma.com/subreddits/casualiama/" target="_blank" rel="noopener">r/casualiama</a> asks hosts to stay and answer.</p>
+
+<h2 id="how-do-you-find-the-likely-questions-before-the-ama">How do you find the likely questions before the AMA?</h2>
+
+<p>Read what people already ask about your topic, then prepare answers for the top ten. The RedCopilot way: ask "What do people on Reddit ask about remote work software, and what makes them angry?" You get the themes and the threads behind them.</p>
+
+<p>Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-ama-question-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring" target="_blank" rel="noopener">researching AMA questions</a> goes deeper. RedCopilot also shows the busiest hours for any subreddit, so you can start when the most readers are online.</p>
+
+<p>Try it now: ask RedCopilot "When is r/IAmA most busy, and what are the rules for hosts?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="how-does-the-sort-by-new-routine-work">How does the sort-by-new routine work?</h2>
+
+<p>The spotter keeps the thread sorted by new and logs every top-level question within a minute or two. Sorting by top hides new questions under popular ones, which is how the best question ends up at the bottom.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-ama-backstage-monitoring-1.png" alt="Backstage loop during an AMA: sort by new, log the question, triage it, host answers, mark it done" width="640" height="210" loading="lazy"><figcaption>Five steps, three people. The host only ever sees the "host answers" box.</figcaption></figure>
+
+<p>Each row in the sheet gets a link to the comment, so the host can jump straight to it. Mark repeats: if ten people ask about pricing, one good answer covers all ten. Link the other nine to it.</p>
+
+<h2 id="how-do-you-track-unanswered-questions">How do you track unanswered questions?</h2>
+
+<p>Use a status column with three values: open, answered and skipped. The closer sorts the sheet by status every 15 minutes and pushes the oldest open questions to the host.</p>
+
+<div class="tbl"><table><thead><tr><th>Status</th><th>Meaning</th><th>Who moves it</th></tr></thead><tbody><tr><td data-label="Status">Open</td><td data-label="Meaning">Logged, not answered yet</td><td data-label="Who moves it">Spotter adds it</td></tr><tr><td data-label="Status">Answered</td><td data-label="Meaning">Host replied in the thread</td><td data-label="Who moves it">Closer checks the reply is live</td></tr><tr><td data-label="Status">Skipped</td><td data-label="Meaning">Repeat, off-topic or declined with a kind reply</td><td data-label="Who moves it">Triage lead decides</td></tr></tbody></table></div>
+
+<p>Watch for questions with many upvotes and no answer. They are what readers see first when they sort by top later. One unanswered popular question can become the headline of the whole AMA.</p>
+
+<h2 id="how-do-you-triage-legal-sensitive-questions">How do you triage legal-sensitive questions?</h2>
+
+<p>Sort every hard question into one of three lanes, and agree the lanes with legal before you start. That way nobody waits on a lawyer in the middle of the thread.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-ama-backstage-monitoring-2.png" alt="Three triage lanes for AMA questions: answer now, check with legal, decline kindly, with examples" width="640" height="220" loading="lazy"><figcaption>Agree the three lanes with legal the day before. Most questions land in the green one.</figcaption></figure>
+
+<div class="tbl"><table><thead><tr><th>Question type</th><th>Lane</th><th>Reply shape</th></tr></thead><tbody><tr><td data-label="Question type">How the product works, founder story</td><td data-label="Lane">Answer now</td><td data-label="Reply shape">Host's own words</td></tr><tr><td data-label="Question type">Revenue, user numbers, unreleased plans</td><td data-label="Lane">Check with legal</td><td data-label="Reply shape">Pre-approved line, or "we will share when we can"</td></tr><tr><td data-label="Question type">Active lawsuits, named staff, rumors</td><td data-label="Lane">Decline kindly</td><td data-label="Reply shape">"I cannot talk about that, but here is what I can say"</td></tr></tbody></table></div>
+
+<p>Never delete or hide a hard question. Answer it, or decline in the open. Reddit's <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Rules</a> ask people to "be authentic" and not mislead others, and readers notice dodges fast. Never ask staff or friends to post easy questions either: that is content manipulation, which the same rules ban.</p>
+
+<h2 id="what-does-the-24-hour-follow-up-sweep-include">What does the 24-hour follow-up sweep include?</h2>
+
+<p>The sweep closes the loop the day after. The closer does three things.</p>
+
+<ol><li><strong>Answer the late questions.</strong> Many arrive after the host signs off. A short reply the next day shows respect.</li><li><strong>Check replies to replies.</strong> Some answers start new questions underneath.</li><li><strong>Look beyond the thread.</strong> Ask RedCopilot "Find threads from the last day that mention our founder's AMA." Good AMA answers often get shared in other subreddits, such as <a href="https://certifiedkarma.com/subreddits/bestof/" target="_blank" rel="noopener">r/bestof</a>, which collects strong comments.</li></ol>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-ama-backstage-monitoring-3.png" alt="AMA timeline: research a week before, live hours with the backstage loop, and the 24-hour sweep after" width="640" height="170" loading="lazy"><figcaption>RedCopilot does the work at both ends. The backstage team owns the middle.</figcaption></figure>
+
+<p>Then write a short recap: questions logged, answered, skipped, and the three themes people cared about most. That recap is the input for your next AMA. If the AMA raised support issues, our guide to an <a href="https://redcopilot.certifiedkarma.com/blog/official-brand-account-reddit-support?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring" target="_blank" rel="noopener">official brand account for Reddit support</a> shows how to keep helping after the thread goes quiet.</p>
+
+<h2 id="where-does-redcopilot-fit-in-ama-prep-and-follow-up">Where does RedCopilot fit in AMA prep and follow-up?</h2>
+
+<p>RedCopilot is the one to use for the two ends of the AMA that people skip. RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Before the AMA, it shows the rules, the busy hours and the questions people already ask. After it, it finds where the AMA got talked about. RedCopilot never logs in to your Reddit account and never posts for you, so the host's account stays safe. Want a live question feed from the AMA thread itself? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Plans: Free: $0, try chatting free. Starter: $19 a month, higher daily limits, plus an MCP key. Pro: $49 a month, unlimited chats (fair use) in the web chat, ChatGPT, Claude and Cursor.</p>
+
+<p>Back to minute 20. With a spotter on new, the best question goes to the host in two minutes, and the lawsuit question already has a kind, approved reply. Plan yours now: try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-many-people-should-be-backstage-during-a-reddit-ama">How many people should be backstage during a Reddit AMA?</h3>
+
+<p>Three is enough for most AMAs: a spotter, a triage lead and a closer. Add a second spotter if the thread passes a few hundred comments in the first hour.</p>
+
+<h3 id="should-the-host-answer-every-question">Should the host answer every question?</h3>
+
+<p>No. Answer the best ones and the repeats with one strong reply. Decline hard ones in the open. Mark the rest skipped in your sheet.</p>
+
+<h3 id="what-if-a-question-is-about-a-lawsuit-or-an-earnings-number">What if a question is about a lawsuit or an earnings number?</h3>
+
+<p>Use the lane you agreed with legal. Decline lawsuits kindly. Give earnings only as already-public numbers. The Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-self-promotion-rules" target="_blank" rel="noopener">Reddit self-promotion rules</a> covers what brand hosts can share.</p>
+
+<h3 id="can-redcopilot-watch-the-ama-thread-for-us">Can RedCopilot watch the AMA thread for us?</h3>
+
+<p>RedCopilot finds threads about your AMA and your brand whenever you ask. For a live feed of new questions in one thread, ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/moderator-code-of-conduct" target="_blank" rel="noopener">Moderator Code of Conduct (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-ama-backstage-monitoring">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-ama-backstage-monitoring/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-ama-backstage-monitoring/">https://redcopilot.certifiedkarma.com/blog/reddit-ama-backstage-monitoring/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

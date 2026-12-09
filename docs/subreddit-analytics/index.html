@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subreddit Analytics: Score a Community Before a Campaign | RedCopilot guides</title>
+<meta name="description" content="Use subreddit analytics to score a community before a campaign: 6 metrics, clear weights and a worked example for 5 founder subreddits, with RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/subreddit-analytics/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Subreddit Analytics: Score a Community Before a Campaign | RedCopilot guides">
+<meta property="og:description" content="Use subreddit analytics to score a community before a campaign: 6 metrics, clear weights and a worked example for 5 founder subreddits, with RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/subreddit-analytics/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Subreddit Analytics: Score a Community Before a Campaign</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Score each subreddit on six metrics before you spend a week there: members, posts a day, comments per post, removal rate, the self-promotion rule and how people react to brands. Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics&amp;utm_content=answer">RedCopilot</a> by Certified Karma to pull activity, rules and brand threads for each one, then run your campaign where the score is highest.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You planned a two week launch campaign for a pitch deck tool. You picked the subreddit with the most members, wrote a careful post and hit submit. It was removed within the hour, and the second subreddit on your list said no promotion at all.</p>
+
+<p>Subreddit analytics fixes this before it happens. Instead of picking by size, you score each community on six metrics that predict whether a campaign can work there. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics" target="_blank" rel="noopener">RedCopilot</a> gives you most of the inputs in one chat: activity, rules and what people say about brands like yours.</p>
+
+<h2 id="what-do-you-need-before-you-score-a-subreddit">What do you need before you score a subreddit?</h2>
+
+<p>You need a shortlist of 3 to 8 subreddits, a simple sheet, and about 15 minutes per community.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<p>If you have no shortlist yet, start with our <a href="https://redcopilot.certifiedkarma.com/blog/subreddit-finder-for-your-product?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics" target="_blank" rel="noopener">subreddit finder comparison</a>.</p>
+
+<p>Try it now: ask RedCopilot "How many posts a day does r/SaaS get, and when is it busiest?" at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="which-6-metrics-make-a-campaign-fit-score">Which 6 metrics make a campaign fit score?</h2>
+
+<p>Six metrics, weighted to add up to 100. Activity and rules carry the most weight, because they decide whether anyone sees your post.</p>
+
+<div class="tbl"><table><thead><tr><th>Metric</th><th>Weight</th><th>What it tells you</th><th>Where to get it</th></tr></thead><tbody><tr><td data-label="Metric">Members</td><td data-label="Weight">10</td><td data-label="What it tells you">Reach ceiling</td><td data-label="Where to get it">Subreddit page, or RedCopilot</td></tr><tr><td data-label="Metric">Posts a day</td><td data-label="Weight">20</td><td data-label="What it tells you">How long your post stays visible</td><td data-label="Where to get it">RedCopilot subreddit activity</td></tr><tr><td data-label="Metric">Comments per post</td><td data-label="Weight">20</td><td data-label="What it tells you">Whether people talk or scroll</td><td data-label="Where to get it">RedCopilot, or count 20 posts</td></tr><tr><td data-label="Metric">Removal rate</td><td data-label="Weight">20</td><td data-label="What it tells you">How strict the filters and mods are</td><td data-label="Where to get it">Your own sample, or published checks</td></tr><tr><td data-label="Metric">Self-promotion rule</td><td data-label="Weight">15</td><td data-label="What it tells you">Whether a product mention is allowed</td><td data-label="Where to get it">RedCopilot rules check</td></tr><tr><td data-label="Metric">Brand reactions</td><td data-label="Weight">15</td><td data-label="What it tells you">How people treat companies there</td><td data-label="Where to get it">RedCopilot thread search</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/subreddit-analytics-1.png" alt="Stacked bar showing the weight of each of the six campaign fit metrics" width="640" height="200" loading="lazy"><figcaption>Members count least. Activity, talk and strictness decide most of the score.</figcaption></figure>
+
+<h2 id="how-do-you-score-each-metric">How do you score each metric?</h2>
+
+<p>Turn each raw number into points with fixed bands, so every subreddit is judged the same way.</p>
+
+<div class="tbl"><table><thead><tr><th>Metric</th><th>Full points</th><th>Middle</th><th>Low</th></tr></thead><tbody><tr><td data-label="Metric">Members (10)</td><td data-label="Full points">2M or more: 10</td><td data-label="Middle">500K to 2M: 7</td><td data-label="Low">Under 500K: 4</td></tr><tr><td data-label="Metric">Posts a day (20)</td><td data-label="Full points">10 to 50: 20</td><td data-label="Middle">50 to 150: 14</td><td data-label="Low">Under 10 or over 150: 8</td></tr><tr><td data-label="Metric">Comments per post (20)</td><td data-label="Full points">8 or more: 20</td><td data-label="Middle">5 to 8: 14</td><td data-label="Low">Under 5: 6</td></tr><tr><td data-label="Metric">Removal rate (20)</td><td data-label="Full points">Under 50%: 20</td><td data-label="Middle">50% to 60%: 14</td><td data-label="Low">60% to 70%: 8, over 70%: 4</td></tr><tr><td data-label="Metric">Self-promo rule (15)</td><td data-label="Full points">Allowed or limited: 15</td><td data-label="Middle">Weekly or monthly thread: 9</td><td data-label="Low">Not allowed: 3</td></tr><tr><td data-label="Metric">Brand reactions (15)</td><td data-label="Full points">Warm: 15</td><td data-label="Middle">Mixed: 8</td><td data-label="Low">Hostile: 0</td></tr></tbody></table></div>
+
+<p>Posts a day has a sweet spot. Too few posts means few readers. Too many means your post falls off the New page in minutes.</p>
+
+<p><strong>The RedCopilot way:</strong> ask "Show posts per day, top posts and busy hours for r/startups" and fill three rows at once.</p>
+
+<h2 id="what-does-a-worked-example-look-like">What does a worked example look like?</h2>
+
+<p>Here is the score for 5 founder subreddits, for a pitch deck tool campaign. Every number is real.</p>
+
+<div class="tbl"><table><thead><tr><th>Subreddit</th><th>Members</th><th>Posts a day</th><th>Comments per post</th><th>Removal rate</th><th>Self-promo</th><th>Score (of 85)</th></tr></thead><tbody><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/smallbusiness/" target="_blank" rel="noopener">r/smallbusiness</a></td><td data-label="Members">2.6M (10)</td><td data-label="Posts a day">119 (14)</td><td data-label="Comments per post">9.7 (20)</td><td data-label="Removal rate">49.7% (20)</td><td data-label="Self-promo">Weekly thread (9)</td><td data-label="Score (of 85)"><strong>73</strong></td></tr><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/saas/" target="_blank" rel="noopener">r/SaaS</a></td><td data-label="Members">852K (7)</td><td data-label="Posts a day">157 (8)</td><td data-label="Comments per post">6.2 (14)</td><td data-label="Removal rate">52.8% (14)</td><td data-label="Self-promo">Limited (15)</td><td data-label="Score (of 85)"><strong>58</strong></td></tr><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/startups/" target="_blank" rel="noopener">r/startups</a></td><td data-label="Members">2.2M (10)</td><td data-label="Posts a day">29 (20)</td><td data-label="Comments per post">6.3 (14)</td><td data-label="Removal rate">70.6% (4)</td><td data-label="Self-promo">Monthly thread (9)</td><td data-label="Score (of 85)"><strong>57</strong></td></tr><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/entrepreneur/" target="_blank" rel="noopener">r/Entrepreneur</a></td><td data-label="Members">5.3M (10)</td><td data-label="Posts a day">7 (8)</td><td data-label="Comments per post">6.9 (14)</td><td data-label="Removal rate">59.9% (14)</td><td data-label="Self-promo">Thursday thread (9)</td><td data-label="Score (of 85)"><strong>55</strong></td></tr><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/sideproject/" target="_blank" rel="noopener">r/SideProject</a></td><td data-label="Members">914K (7)</td><td data-label="Posts a day">1,222 (8)</td><td data-label="Comments per post">2.2 (6)</td><td data-label="Removal rate">62.2% (8)</td><td data-label="Self-promo">Allowed (15)</td><td data-label="Score (of 85)"><strong>44</strong></td></tr></tbody></table></div>
+
+<p>Points for each metric are in brackets. Brand reactions (15 points) come next, after you read the threads.</p>
+
+<p>Members and the self-promo rule come from the Certified Karma directory (November 2026). Posts a day are all new posts in November 2026, counted from a public Reddit archive. Comments per post is the all-time average in the directory data. Removal rates come from the Certified Karma check of new posts from 27 October to 26 November 2026.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/subreddit-analytics-2.png" alt="Bar chart of campaign fit scores out of 85 for five founder subreddits, before brand reactions" width="640" height="260" loading="lazy"><figcaption>Scores from the table above. Data: Certified Karma directory, removal check and a public Reddit archive, November 2026.</figcaption></figure>
+
+<p>r/smallbusiness wins before brand reactions, with 73 of 85 points. It has the most comments per post and the lowest removal rate of the five. Promotion lives in its weekly thread, so a campaign there means helpful answers, plus one mention in that thread.</p>
+
+<p>r/Entrepreneur has the most members, at 5.3M, yet it scores 55. Only about 7 new posts a day showed up in November, and about 60% of new posts were removed. Size did not save it.</p>
+
+<p>r/SideProject scores lowest, at 44. Sharing is allowed, but posts get about 2 comments each, on average, so a launch post there tends to sink without a reply. It still works for a quick feedback request.</p>
+
+<p>Back in that pitch deck launch, this table would have put a different room first. The member count pointed one way, and the other five numbers pointed another.</p>
+
+<h2 id="how-do-you-rate-brand-reactions">How do you rate brand reactions?</h2>
+
+<p>Read 10 recent threads where someone mentions a product, and note how the replies treat it. Warm means people ask questions and share their own tools. Hostile means downvotes and "nice ad" replies.</p>
+
+<p><strong>The RedCopilot way:</strong> ask "How do people in r/SaaS react when someone mentions their own product?" and read the threads it returns. Add 0, 8 or 15 points to each score.</p>
+
+<h2 id="what-do-you-do-with-the-final-score">What do you do with the final score?</h2>
+
+<p>Run the campaign in your top one or two subreddits, test with comments in the middle band, and skip the rest.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/subreddit-analytics-3.png" alt="Decision flow from campaign fit score to the action to take" width="640" height="230" loading="lazy"><figcaption>Three bands, three actions. Most subreddits land in the middle.</figcaption></figure>
+
+<p>Whatever the score, follow the rules of the room. Reddit asks users to "participate authentically in communities where you have a personal interest" in the <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a>. A high score means the room is open to good posts, not to spam.</p>
+
+<h2 id="what-mistakes-make-subreddit-analytics-wrong">What mistakes make subreddit analytics wrong?</h2>
+
+<p>Four mistakes skew the score.</p>
+
+<ul><li><strong>Scoring by members.</strong> Size is 10 points out of 100 for a reason.</li><li><strong>One day of data.</strong> Activity swings by weekday. Use a week or a month.</li><li><strong>Ignoring removed posts.</strong> A busy New page full of removed posts is not a busy room.</li><li><strong>Skipping the rules page.</strong> The Certified Karma guide to <a href="https://certifiedkarma.com/blog/subreddit-rules" target="_blank" rel="noopener">subreddit rules</a> shows where mods hide limits.</li></ul>
+
+<p>Back to that pitch deck launch: with scores in hand, the removed post never happens, because the room with the most members was never first on the list.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="is-a-bigger-subreddit-always-better-for-a-campaign">Is a bigger subreddit always better for a campaign?</h3>
+
+<p>No. In the example, the subreddit with the most members did not score highest. Activity, talk and strictness matter more.</p>
+
+<h3 id="what-is-a-good-removal-rate-for-a-subreddit">What is a good removal rate for a subreddit?</h3>
+
+<p>Under 50% is friendly for a big community. Many popular founder subreddits remove well over half of new posts.</p>
+
+<h3 id="how-often-should-i-rescore-a-subreddit">How often should I rescore a subreddit?</h3>
+
+<p>Every quarter, or when its rules change. Our <a href="https://redcopilot.certifiedkarma.com/blog/subreddit-tracker?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics" target="_blank" rel="noopener">subreddit tracker</a> guide shows a monthly sheet that makes rescoring fast.</p>
+
+<h3 id="can-i-get-these-numbers-without-a-reddit-api-key">Can I get these numbers without a Reddit API key?</h3>
+
+<p>Yes. RedCopilot handles the Reddit side, and Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says public API access for unregistered apps starts ending on January 12, 2027. Get your activity numbers at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>, and members from the <a href="https://certifiedkarma.com/subreddits/" target="_blank" rel="noopener">Certified Karma subreddit directory</a>.</p>
+
+<p>Score your own shortlist today: ask RedCopilot "Compare r/SaaS and r/startups for a product launch" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit Developer Platform: app registration</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=subreddit-analytics">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/subreddit-analytics/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/subreddit-analytics/">https://redcopilot.certifiedkarma.com/blog/subreddit-analytics/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

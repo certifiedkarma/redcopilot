@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT for Sentiment Analysis: A Reddit Comment Test | RedCopilot guides</title>
+<meta name="description" content="How to test ChatGPT for sentiment analysis on 50 Reddit comments, catch sarcasm and mixed-opinion misses, and use RedCopilot to pull the right comments first.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/chatgpt-sentiment-analysis-test/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ChatGPT for Sentiment Analysis: A Reddit Comment Test | RedCopilot guides">
+<meta property="og:description" content="How to test ChatGPT for sentiment analysis on 50 Reddit comments, catch sarcasm and mixed-opinion misses, and use RedCopilot to pull the right comments first.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/chatgpt-sentiment-analysis-test/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>ChatGPT for Sentiment Analysis: A Reddit Comment Test</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test&amp;utm_content=answer">RedCopilot</a> by Certified Karma to pull the Reddit comments about your product, then paste 50 of them into ChatGPT with a fixed label prompt. Check its labels against your own hand labels, look hard at sarcasm and mixed opinions, and switch to the fix prompt in this guide before you trust the score.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You pasted a thread about your new espresso grinder into ChatGPT and asked, "Is this positive or negative?" It said "mostly positive." Then you read the thread yourself. Half the replies were jokes about how loud the grinder is, and the praise came with a "but" in every line.</p>
+
+<p>ChatGPT for sentiment analysis works, but only after you test it on your own comments. Start with <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test" target="_blank" rel="noopener">RedCopilot</a> to pull the right Reddit comments, then run the 50-comment test below. You get a label for each comment and a clear view of where ChatGPT gets it wrong.</p>
+
+<h2 id="what-do-you-need-before-you-test-chatgpt-for-sentiment-analysis">What do you need before you test ChatGPT for sentiment analysis?</h2>
+
+<p>You need 50 real comments, a sheet with five columns and one fixed prompt. That is all. Most of the time goes to your own hand labeling.</p>
+
+<div class="tbl"><table><thead><tr><th>Item</th><th>Why it matters</th><th>Where to get it</th></tr></thead><tbody><tr><td data-label="Item"><strong>50 Reddit comments about your product</strong></td><td data-label="Why it matters"><strong>The test must use your own topic and slang</strong></td><td data-label="Where to get it"><strong>Ask RedCopilot for posts about your brand or rivals</strong></td></tr><tr><td data-label="Item">A sheet</td><td data-label="Why it matters">One row per comment, with your label and ChatGPT's</td><td data-label="Where to get it">Any spreadsheet</td></tr><tr><td data-label="Item">Two people</td><td data-label="Why it matters">Two hand labels catch your own blind spots</td><td data-label="Where to get it">You and a teammate</td></tr><tr><td data-label="Item">A fixed prompt</td><td data-label="Why it matters">Same words every run, so results compare</td><td data-label="Where to get it">The prompt below</td></tr></tbody></table></div>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/chatgpt-sentiment-analysis-test-1.png" alt="Five steps of the 50-comment ChatGPT sentiment test" width="640" height="200" loading="lazy"><figcaption>Five steps: collect, label, prompt, score, then fix the hard rows.</figcaption></figure>
+
+<p>Try it now: ask RedCopilot "What are people in r/espresso saying about grinder noise this month?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test" target="_blank" rel="noopener">web chat</a> and copy the comments into your sheet.</p>
+
+<h2 id="how-do-you-collect-the-right-reddit-comments">How do you collect the right Reddit comments?</h2>
+
+<p>Pull comments from 2 or 3 subreddits where your buyers talk, not from one giant thread. One thread tends to share one mood, and that hides the mistakes you want to find.</p>
+
+<p>The RedCopilot way: ask "Find recent posts about home espresso grinders in r/espresso and r/Coffee." Then copy 50 comments, mixing short and long ones. The <a href="https://certifiedkarma.com/subreddits/espresso/" target="_blank" rel="noopener">r/espresso directory page</a> shows that community has about 1.1 million members and asks people to check its wiki first, so the replies there tend to be detailed.</p>
+
+<p>Keep the comment text exactly as written. Do not fix typos or slang. The slang is part of the test.</p>
+
+<h2 id="how-do-you-label-the-comments-by-hand">How do you label the comments by hand?</h2>
+
+<p>Give each comment one of four labels: positive, negative, neutral or mixed. Two people label alone, then compare and settle the rows where they disagree.</p>
+
+<p>Mixed means the comment praises and complains at once, such as "grinds great, wakes the whole house." Some tools have this label and some do not. <a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html" target="_blank" rel="noopener">Amazon Comprehend</a> returns Mixed when the text has both, so it is a fair label to use.</p>
+
+<p>Then add one more column: hard row, yes or no. Mark every comment with sarcasm, slang or a mixed opinion.</p>
+
+<h2 id="what-prompt-should-you-give-chatgpt">What prompt should you give ChatGPT?</h2>
+
+<p>Use one fixed prompt with clear rules and a few examples. OpenAI's own <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener">prompt engineering guide</a> says to "show a diverse range of possible inputs with the desired outputs" when you give examples.</p>
+
+<p>Here is the base prompt:</p>
+
+<blockquote>Label each Reddit comment as positive, negative, neutral or mixed about the product named. Reply as a table: comment number, label, one short reason. Do not skip any comment.</blockquote>
+
+<p>Paste the comments as a numbered list under it. Run all 50 in one chat, then start a new chat and run them again. If the two runs disagree on a row, mark it. That row is unstable.</p>
+
+<h2 id="how-do-you-score-chatgpt-against-your-labels">How do you score ChatGPT against your labels?</h2>
+
+<p>Count how many of ChatGPT's labels match yours, out of 50. Then count matches on the hard rows only. The second number is the one to watch.</p>
+
+<div class="tbl"><table><thead><tr><th>Column</th><th>What goes in it</th></tr></thead><tbody><tr><td data-label="Column"><strong>Comment</strong></td><td data-label="What goes in it"><strong>The exact text from Reddit</strong></td></tr><tr><td data-label="Column">Your label</td><td data-label="What goes in it">Positive, negative, neutral or mixed</td></tr><tr><td data-label="Column">Hard row</td><td data-label="What goes in it">Yes if sarcasm, slang or mixed</td></tr><tr><td data-label="Column">ChatGPT run 1</td><td data-label="What goes in it">Its label</td></tr><tr><td data-label="Column">ChatGPT run 2</td><td data-label="What goes in it">Its label in a fresh chat</td></tr><tr><td data-label="Column">Match</td><td data-label="What goes in it">Yes if run 1 equals your label</td></tr></tbody></table></div>
+
+<p>A good overall score with a poor hard-row score is the most common trap. Plain comments are easy for every tool. The hard rows are where your story changes.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/chatgpt-sentiment-analysis-test-2.png" alt="Where ChatGPT labels tend to slip on Reddit comments: sarcasm, mixed and slang" width="640" height="240" loading="lazy"><figcaption>Example lines written for this guide. Tag each kind in your sheet so you see where the misses cluster.</figcaption></figure>
+
+<h2 id="where-does-chatgpt-tend-to-fail-on-reddit-comments">Where does ChatGPT tend to fail on Reddit comments?</h2>
+
+<p>It slips most on sarcasm, mixed opinions and replies that only make sense with the parent comment. Those are the rows a human reads in a second and a model reads word by word.</p>
+
+<p>Sarcasm turns praise words into a complaint. Mixed comments get pushed to one side unless you allow a mixed label. And a reply like "same, returned mine" means nothing without the comment above it.</p>
+
+<p>Researchers have looked at this too. A study titled <a href="https://arxiv.org/abs/2304.04339" target="_blank" rel="noopener">Is ChatGPT a Good Sentiment Analyzer?</a> tested it across 7 sentiment tasks and 17 benchmark datasets, including a "polarity shift" setting for text where the meaning flips. Your own 50 rows still matter more, since they use your topic.</p>
+
+<h2 id="what-is-the-fix-prompt-for-sarcasm-and-mixed-opinions">What is the fix prompt for sarcasm and mixed opinions?</h2>
+
+<p>Give ChatGPT the parent comment, name the traps and ask for a reason before the label. This version fixes the three common misses:</p>
+
+<blockquote>You read Reddit comments about [product]. For each one: 1) read the parent comment if given, 2) check for sarcasm, where praise words mean a complaint, 3) use mixed when the comment praises and complains, 4) write a 5-word reason, then the label. Labels: positive, negative, neutral, mixed.</blockquote>
+
+<p>Add 4 examples from your own sheet: one sarcastic, one mixed, one slang, one plain. Then rerun the same 50 comments and compare the hard-row score with your first run.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/chatgpt-sentiment-analysis-test-3.png" alt="Decision flow after scoring: keep the prompt, use the fix prompt, or read by hand" width="640" height="230" loading="lazy"><figcaption>Decide on your pass mark before you run the test, not after you see the score.</figcaption></figure>
+
+<h2 id="what-mistakes-ruin-the-test">What mistakes ruin the test?</h2>
+
+<p>Most bad tests fail before ChatGPT sees a single comment. Watch for these:</p>
+
+<ul><li><strong>Labeling after you see ChatGPT's answer.</strong> You will agree with it more. Label first.</li><li><strong>Cleaning the text.</strong> Fixing slang and typos removes the hard part.</li><li><strong>One thread only.</strong> One mood, so no real test.</li><li><strong>Changing the prompt mid-run.</strong> Then the scores do not compare.</li><li><strong>Reporting one number.</strong> Always show the hard-row score next to the total.</li></ul>
+
+<p>Reddit data use has rules as well. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs a separate agreement with Reddit. RedCopilot is not affiliated with Reddit and reads public Reddit data for you, so you skip the API work.</p>
+
+<p>Back to the grinder thread: with sarcasm and mixed labels in play, "love waking the whole house" lands as a complaint, and the real story shows up. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>: ask "What do people complain about with home espresso grinders?" and build your 50 rows today.</p>
+
+<p>For more on picking a scoring tool, read our <a href="https://redcopilot.certifiedkarma.com/blog/ai-sentiment-analysis-tools-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test" target="_blank" rel="noopener">comparison of AI sentiment analysis tools</a>. For the sarcasm problem in depth, see <a href="https://redcopilot.certifiedkarma.com/blog/sentiment-tools-reddit-sarcasm?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test" target="_blank" rel="noopener">sentiment tools and Reddit sarcasm</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="is-chatgpt-accurate-for-sentiment-analysis-of-reddit-comments">Is ChatGPT accurate for sentiment analysis of Reddit comments?</h3>
+
+<p>It is good on plain comments and weaker on sarcasm, mixed opinions and replies without context. The only accuracy number worth using is the one from your own 50-comment test.</p>
+
+<h3 id="how-many-comments-should-i-paste-into-chatgpt-at-once">How many comments should I paste into ChatGPT at once?</h3>
+
+<p>Start with 50 in one chat. That is enough to check every row by eye. Ask for a numbered table so you can see if it skipped any.</p>
+
+<h3 id="can-chatgpt-read-reddit-comments-by-itself">Can ChatGPT read Reddit comments by itself?</h3>
+
+<p>ChatGPT can <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">search the web</a> and cite pages, but that is not the same as pulling every comment from a subreddit. RedCopilot works inside ChatGPT as a custom MCP server; the steps are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test" target="_blank" rel="noopener">app page</a>. Need the comments in a file? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="should-i-use-a-mixed-label-or-force-a-choice">Should I use a mixed label or force a choice?</h3>
+
+<p>Use mixed. Reddit comments often praise and complain in one line, and forcing a side hides that. The Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-sentiment-analysis" target="_blank" rel="noopener">Reddit sentiment analysis</a> covers the basics of reading tone.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" target="_blank" rel="noopener">Prompt engineering (OpenAI docs)</a></li><li><a href="https://arxiv.org/abs/2304.04339" target="_blank" rel="noopener">Is ChatGPT a Good Sentiment Analyzer? A Preliminary Study (arXiv)</a></li><li><a href="https://docs.aws.amazon.com/comprehend/latest/dg/how-sentiment.html" target="_blank" rel="noopener">Sentiment (Amazon Comprehend docs)</a></li><li><a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">Searching the web with ChatGPT (OpenAI Help Center)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=chatgpt-sentiment-analysis-test">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/chatgpt-sentiment-analysis-test/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/chatgpt-sentiment-analysis-test/">https://redcopilot.certifiedkarma.com/blog/chatgpt-sentiment-analysis-test/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

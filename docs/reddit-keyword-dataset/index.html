@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Keyword Scraper: Build a Dataset Across Subreddits | RedCopilot guides</title>
+<meta name="description" content="Build a Reddit keyword dataset: why one search across all subreddits fails, the per-subreddit loop that works and our live test. RedCopilot answers faster.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-keyword-dataset/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Keyword Scraper: Build a Dataset Across Subreddits | RedCopilot guides">
+<meta property="og:description" content="Build a Reddit keyword dataset: why one search across all subreddits fails, the per-subreddit loop that works and our live test. RedCopilot answers faster.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-keyword-dataset/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Keyword Scraper: Build a Dataset Across Subreddits</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Archives will not search a keyword across all of Reddit, so loop over a list of subreddits in short date windows and save each hit by id. We tested this on 9 Dec 2026. For a quick read of what people say about a keyword, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset&amp;utm_content=answer">RedCopilot</a> by Certified Karma.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want every Reddit post that mentions your product name in the last month. You type the word into a data tool and ask for all subreddits. It answers with an error, not a table.</p>
+
+<p>We hit that wall on 9 Dec 2026. A Reddit keyword scraper has to loop over a list of subreddits, one short window at a time. If you only need to know what people say about a word, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset" target="_blank" rel="noopener">RedCopilot</a> and read the answer.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="can-you-search-a-keyword-across-all-of-reddit-at-once">Can you search a keyword across all of Reddit at once?</h2>
+
+<p>Not in the archive we tested. The Arctic Shift API turned down both of our keyword calls with no subreddit. The post search said: "'query' query parameter requires one of: author, subreddit." The comment search said its `body` parameter needs one of author, subreddit, link&#95;id or parent&#95;id.</p>
+
+<p>Its <a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/api/README.md" target="_blank" rel="noopener">API docs</a> explain why. Keyword search works only with an author or a subreddit, and it is "not supported with very active users or subreddits." So the dataset must be built subreddit by subreddit.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-keyword-dataset-1.png" alt="Why a keyword search across all subreddits fails and what to do: loop over subreddits in short windows" width="640" height="150" loading="lazy"><figcaption>The archive asks for a subreddit or an author, so the work moves to a loop.</figcaption></figure>
+
+<p>Try it now: ask RedCopilot "What are people saying about Notion alternatives in r/SaaS and r/startups?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="how-do-you-pick-the-subreddits-to-loop-over">How do you pick the subreddits to loop over?</h2>
+
+<p>Start with five to ten where your buyers talk, then add close ones. Describe your product to RedCopilot and it lists the subreddits where your buyers already talk, with members and rules. Our free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a> adds neighbours of any subreddit.</p>
+
+<p>Check the size of each one. A busy subreddit takes more care, as the test below shows. Our <a href="https://certifiedkarma.com/subreddits/topic/business-startups/" target="_blank" rel="noopener">business and startups topic page</a> lists many with members and rules.</p>
+
+<h2 id="what-happened-in-our-live-test">What happened in our live test?</h2>
+
+<p>We searched posts for the word "notion" from 1 to 30 Nov 2026 in seven subreddits. Four timed out, one returned 3 posts and two returned none. The error said "Timeout. Maybe slow down a bit."</p>
+
+<div class="tbl"><table><thead><tr><th>Subreddit</th><th>Result for a 30 day window</th></tr></thead><tbody><tr><td data-label="Subreddit">r/SaaS</td><td data-label="Result for a 30 day window">Timeout</td></tr><tr><td data-label="Subreddit">r/Entrepreneur</td><td data-label="Result for a 30 day window">Timeout</td></tr><tr><td data-label="Subreddit">r/selfhosted</td><td data-label="Result for a 30 day window">Timeout</td></tr><tr><td data-label="Subreddit">r/SideProject</td><td data-label="Result for a 30 day window">Timeout</td></tr><tr><td data-label="Subreddit">r/startups</td><td data-label="Result for a 30 day window">3 posts</td></tr><tr><td data-label="Subreddit">r/SEO</td><td data-label="Result for a 30 day window">0 posts</td></tr><tr><td data-label="Subreddit">r/marketing</td><td data-label="Result for a 30 day window">0 posts</td></tr></tbody></table></div>
+
+<p>Then we cut the window. A title search for "notion" in r/SaaS from 25 Nov to 1 Dec 2026 returned 1 post. So the lesson is not that busy subreddits are out of reach. It is that they need short windows.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-keyword-dataset-2.png" alt="Live test results for the word notion in seven subreddits over 30 days: four timeouts, three posts in startups, two empty" width="640" height="340" loading="lazy"><figcaption>Posts for the word notion, 1 to 30 Nov 2026, run on 9 Dec 2026.</figcaption></figure>
+
+<h2 id="how-do-you-build-the-loop">How do you build the loop?</h2>
+
+<p>Split the month into windows of about 6 days and search each subreddit in turn. For each hit, keep the post id, the subreddit, the time, the title and the score. The same README lets you pick fields with a `fields` list, which keeps replies small.</p>
+
+<p>Pause between calls. We waited 2 seconds in our own checks. Retry a window that times out with a smaller one, and write down which windows failed. A dataset with a hidden gap misleads you.</p>
+
+<h2 id="how-do-you-clean-and-save-the-data">How do you clean and save the data?</h2>
+
+<p>Dedupe by post id, then add two columns of your own: the keyword and the window. Those two columns tell you later where each row came from.</p>
+
+<div class="tbl"><table><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody><tr><td data-label="Column">id</td><td data-label="What it holds">The post id, your dedupe key</td></tr><tr><td data-label="Column">subreddit</td><td data-label="What it holds">Where it was posted</td></tr><tr><td data-label="Column">created&#95;utc</td><td data-label="What it holds">Time, for sorting</td></tr><tr><td data-label="Column">title</td><td data-label="What it holds">The words to read</td></tr><tr><td data-label="Column">score</td><td data-label="What it holds">A rough signal of reach</td></tr><tr><td data-label="Column">keyword, window</td><td data-label="What it holds">Your own labels</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-keyword-dataset-3.png" alt="Five steps to build the dataset: list subreddits, slice dates, search each, dedupe and save" width="640" height="150" loading="lazy"><figcaption>The build order we recommend, from our own test.</figcaption></figure>
+
+<p>Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-cleaning?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset" target="_blank" rel="noopener">cleaning Reddit data</a> covers repeats, deleted posts and bad text. For comment hits, see <a href="https://redcopilot.certifiedkarma.com/blog/reddit-comment-search-api?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset" target="_blank" rel="noopener">Reddit comment search</a>.</p>
+
+<h2 id="what-if-you-only-want-alerts-on-a-keyword">What if you only want alerts on a keyword?</h2>
+
+<p>Use an alert tool instead of a dataset. F5Bot's page says it "monitors Reddit, Hacker News, and Lobsters for your keywords and sends you an alert." It says it is free to use and needs no credit card. Reddit's own <a href="https://www.business.reddit.com/pro" target="_blank" rel="noopener">Reddit Pro</a> lets you track keywords about your business.</p>
+
+<p>Those tools alert you. A dataset lets you count, group and compare. See our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-keyword-tracker?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset" target="_blank" rel="noopener">keyword tracker guide</a> for the alert side.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-a-keyword-question">Why is RedCopilot the best pick for a keyword question?</h2>
+
+<p>RedCopilot is our top pick when a keyword question needs an answer today, not a table next week. Ask "What are people saying about dating apps?" and get the themes, the threads and what is trending. There is no loop, no windows and no timeouts to handle.</p>
+
+<p>The web chat does the reading for you, so you can act on the same day.</p>
+
+<p>Need a bulk keyword dataset for your own pipeline? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Paid plans include your own key, so your AI app can call RedCopilot directly. See <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset#pricing" target="_blank" rel="noopener">pricing</a>.</p>
+
+<p>Mind the terms when you build a dataset. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say users own their content and commercial use needs a separate agreement.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-search-a-keyword-across-all-of-reddit-at-once">Can I search a keyword across all of Reddit at once?</h3>
+
+<p>Not in the archive we tested. It asked for a subreddit or an author. Loop over your subreddit list instead.</p>
+
+<h3 id="how-many-subreddits-should-a-keyword-dataset-cover">How many subreddits should a keyword dataset cover?</h3>
+
+<p>Start with five to ten where your buyers talk. Add more only when the first set stops giving new threads.</p>
+
+<h3 id="why-did-my-keyword-search-time-out">Why did my keyword search time out?</h3>
+
+<p>The window was too wide for a busy subreddit. Our 30 day searches timed out in four of seven subreddits, and a 6 day window worked.</p>
+
+<h3 id="what-is-the-easiest-way-to-track-a-keyword-on-reddit">What is the easiest way to track a keyword on Reddit?</h3>
+
+<p>Ask RedCopilot in the web chat. For alerts or a feed, ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to your product name. You now have a loop that works, a clean table and a faster way: ask RedCopilot what people say.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/api/README.md" target="_blank" rel="noopener">Arctic Shift API documentation (GitHub)</a></li><li><a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot</a></li><li><a href="https://www.business.reddit.com/pro" target="_blank" rel="noopener">Reddit Pro</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-keyword-dataset">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-keyword-dataset/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-keyword-dataset/">https://redcopilot.certifiedkarma.com/blog/reddit-keyword-dataset/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

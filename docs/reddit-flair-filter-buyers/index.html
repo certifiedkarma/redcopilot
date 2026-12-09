@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Flair Search: Filter Subreddits for Buyers | RedCopilot guides</title>
+<meta name="description" content="Reddit flair search pulls only the posts a subreddit tags as Hiring, unsolved or a weekly thread. Learn the syntax and use RedCopilot to read the rules.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-flair-filter-buyers/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Flair Search: Filter Subreddits for Buyers | RedCopilot guides">
+<meta property="og:description" content="Reddit flair search pulls only the posts a subreddit tags as Hiring, unsolved or a weekly thread. Learn the syntax and use RedCopilot to read the rules.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-flair-filter-buyers/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Flair Search: Filter Subreddits for Buyers</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use Reddit flair search to pull only the posts a subreddit tags as requests. Type subreddit:excel flair:unsolved, or put quotes around a flair with spaces, then sort by New. Flair names differ in every room, so read them first. <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers&amp;utm_content=answer">RedCopilot</a> by Certified Karma shows each subreddit&#x27;s rules and finds the request threads.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You sell a spreadsheet add-in. You search r/excel for your feature and get years of tips, showcases and solved puzzles. Somewhere in that pile are people stuck on a problem right now. You cannot tell them apart from the rest.</p>
+
+<p>The subreddit already sorted them for you. Many rooms make every post carry a flair, a small label like "unsolved" or "Hiring". A Reddit flair search pulls only the posts with the label you want. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers" target="_blank" rel="noopener">RedCopilot</a> helps with the next part: it reads each room's rules and finds the request threads.</p>
+
+<h2 id="what-do-you-need-for-a-reddit-flair-search">What do you need for a Reddit flair search?</h2>
+
+<p>You need the subreddit, the exact flair name and a keyword. The flair name is the part people get wrong. Names like "unsolved" in this post are examples, so copy the exact label from the room you search.</p>
+
+<div class="tbl"><table><thead><tr><th>You need</th><th>Example</th></tr></thead><tbody><tr><td data-label="You need"><strong>The subreddit</strong></td><td data-label="Example"><strong>subreddit:excel</strong></td></tr><tr><td data-label="You need">The exact flair, as the room spells it</td><td data-label="Example">flair:unsolved</td></tr><tr><td data-label="You need">Quotes if the flair has spaces</td><td data-label="Example">flair:"Your Flair Name"</td></tr><tr><td data-label="You need">A keyword, if you want one</td><td data-label="Example">"power query"</td></tr></tbody></table></div>
+
+<h2 id="how-does-the-flair-search-syntax-work">How does the flair search syntax work?</h2>
+
+<p>Type flair: and the label, with no space after the colon. How-To Geek's <a href="https://www.howtogeek.com/808156/how-to-search-reddit-more-effectively/" target="_blank" rel="noopener">guide to searching Reddit</a> uses flair:Biology as its example. It says flair is set by each subreddit's moderators, and that the operator is most useful inside one subreddit.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-flair-filter-buyers-1.png" alt="Anatomy of a Reddit flair search with subreddit, flair and keyword parts" width="640" height="210" loading="lazy"><figcaption>Flair narrows the room to one kind of post. The keyword narrows it to your topic.</figcaption></figure>
+
+<p>Two rules from the <a href="https://www.howtogeek.com/reddits-search-is-not-good-but-these-tricks-will-help/" target="_blank" rel="noopener">How-To Geek guides</a> keep it working:</p>
+
+<ol><li><strong>Spell the flair the way the room does.</strong> Every room picks its own labels.</li><li><strong>Use quotes for flairs with spaces.</strong> The same guide says to enclose multiple words in quotation marks.</li></ol>
+
+<p>The RedCopilot way: ask "Which posts in r/excel this week ask about Power Query?" and read the newest asks first.</p>
+
+<h2 id="which-flairs-mark-buyers-in-real-subreddits">Which flairs mark buyers in real subreddits?</h2>
+
+<p>The tags and flair rules below come from each subreddit's own rules, as shown in the Certified Karma subreddit directory (checked 28 November 2026). Members are rounded from the same directory.</p>
+
+<div class="tbl"><table><thead><tr><th>Subreddit</th><th>Members</th><th>What its rules say</th><th>Who uses it</th></tr></thead><tbody><tr><td data-label="Subreddit"><strong>r/excel</strong></td><td data-label="Members"><strong>904K</strong></td><td data-label="What its rules say"><strong>"Use the correct flair for your post"; reply "Solution Verified" to close a post</strong></td><td data-label="Who uses it"><strong>People stuck on a problem now</strong></td></tr><tr><td data-label="Subreddit">r/hiring</td><td data-label="Members">241K</td><td data-label="What its rules say">Posts must include a [HIRING] or [FOR HIRE] tag</td><td data-label="Who uses it">Companies with a paid job</td></tr><tr><td data-label="Subreddit">r/forhire</td><td data-label="Members">706K</td><td data-label="What its rules say">Title must include [Hiring] or [For Hire]; post once every 7 days</td><td data-label="Who uses it">Clients and freelancers</td></tr><tr><td data-label="Subreddit">r/developersIndia</td><td data-label="Members">1.6M</td><td data-label="What its rules say">"Use the correct flair for your post"</td><td data-label="Who uses it">Developers asking questions</td></tr><tr><td data-label="Subreddit">r/socialmedia</td><td data-label="Members">2.1M</td><td data-label="What its rules say">"All posts need a flair"</td><td data-label="Who uses it">Marketers asking for help</td></tr><tr><td data-label="Subreddit">r/MechanicalKeyboards</td><td data-label="Members">1.4M</td><td data-label="What its rules say">"Use Promotional flair for commercial posts"</td><td data-label="Who uses it">Sellers, your rivals</td></tr><tr><td data-label="Subreddit">r/msp</td><td data-label="Members">254K</td><td data-label="What its rules say">Vendor promotions go in the weekly thread</td><td data-label="Who uses it">Sellers, your rivals</td></tr></tbody></table></div>
+
+<p>Read the <a href="https://certifiedkarma.com/subreddits/excel/" target="_blank" rel="noopener">r/excel rules page</a> and the <a href="https://certifiedkarma.com/subreddits/hiring/" target="_blank" rel="noopener">r/hiring rules page</a> for short summaries of the rules.</p>
+
+<h2 id="how-do-you-tell-buyer-flairs-from-seller-flairs">How do you tell buyer flairs from seller flairs?</h2>
+
+<p>Ask who wrote the post. A buyer flair marks someone who needs help or wants to pay. A seller flair marks someone offering something, like you.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-flair-filter-buyers-2.png" alt="Two columns sorting real subreddit flairs into buyer flairs and seller flairs" width="640" height="250" loading="lazy"><figcaption>Search the green column for leads. Read the red one to see your rivals.</figcaption></figure>
+
+<p>Seller flairs still have a use. They show how rivals pitch in that room, and what the room lets them say. If you sell to freelancers, the [For Hire] posts are your buyers, so flip the columns.</p>
+
+<p>Some flairs look like buyers but are not. A flair that marks a closed question, such as a solved tag, is a finished thread. Skip it.</p>
+
+<h2 id="how-do-you-find-the-flair-names-a-room-uses">How do you find the flair names a room uses?</h2>
+
+<p>Open the subreddit and read the labels on the newest posts. Most rooms also name their flairs in the rules. Many rooms ask for flair: r/socialmedia's rules say "All posts need a flair", and r/digital&#95;marketing asks members to use a flair that matches the post topic.</p>
+
+<p>Watch for flairs that rules tie to sellers. In our rules data, r/MechanicalKeyboards asks for a Promotional flair on commercial posts, and r/Python asks project posts to use a showcase flair. Search those flairs to study rivals, and leave them out when you hunt for buyers.</p>
+
+<p>The <a href="https://redditinc.com/policies/moderator-code-of-conduct" target="_blank" rel="noopener">Moderator Code of Conduct</a> asks mods to "Set Appropriate and Reasonable Expectations". Flair rules are one way they do that, so they are worth reading before you post.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-finding-request-threads">Why is RedCopilot the best pick for finding request threads?</h2>
+
+<p>RedCopilot is our top pick because it reads the room's rules and its posts in one chat. RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<ul><li><strong>Rules first.</strong> Ask "What are the rules in r/excel?" and see the flair rules before you search.</li><li><strong>Everyday words.</strong> "Posts asking about Power Query this week" works without typing any operator.</li><li><strong>No key.</strong> You do not need a Reddit API key. RedCopilot handles the Reddit side.</li></ul>
+
+<p>Try it now: ask RedCopilot "Can I mention my add-in in r/excel? What are the rules?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers" target="_blank" rel="noopener">web chat</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-flair-filter-buyers-3.png" alt="Four step flow from reading flair names to replying to a flaired request" width="640" height="200" loading="lazy"><figcaption>Four steps from a noisy room to one open question you can answer.</figcaption></figure>
+
+<h2 id="what-mistakes-break-a-flair-search">What mistakes break a flair search?</h2>
+
+<p>Three mistakes return empty or wrong lists.</p>
+
+<ol><li><strong>Guessing the label.</strong> "Unsolved" and "Unanswered" are different flairs. Copy the exact name.</li><li><strong>Searching all of Reddit.</strong> Flairs mean different things in different rooms. Add subreddit: every time.</li><li><strong>Pitching under a help flair.</strong> An "unsolved" post wants a fix. Give the fix first. The <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a> ask you to "participate authentically" and not to spam.</li></ol>
+
+<p>For more operators, see our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-search-recipes-for-leads?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers" target="_blank" rel="noopener">Reddit search recipes for leads</a>. Some rooms pool all requests into one weekly post instead of flairs. Our list of <a href="https://redcopilot.certifiedkarma.com/blog/reddit-recommendation-megathreads?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers" target="_blank" rel="noopener">Reddit recommendation megathreads</a> covers those.</p>
+
+<p>Back to your spreadsheet add-in. With subreddit:excel flair:unsolved and your feature name, the pile of tips is gone. What is left is people stuck right now.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-do-i-find-the-flair-names-a-subreddit-uses">How do I find the flair names a subreddit uses?</h3>
+
+<p>Open the subreddit and read the labels on the newest posts, then read its rules. The Certified Karma <a href="https://certifiedkarma.com/blog/reddit-advanced-search" target="_blank" rel="noopener">Reddit advanced search guide</a> covers flair: with the other operators.</p>
+
+<h3 id="does-flair-search-work-across-all-of-reddit">Does flair search work across all of Reddit?</h3>
+
+<p>It runs, but the results mix rooms that use the same word for different things. Add subreddit: to keep the meaning clear.</p>
+
+<h3 id="can-redcopilot-filter-threads-by-flair">Can RedCopilot filter threads by flair?</h3>
+
+<p>Ask RedCopilot for request or hiring posts in a subreddit, and it finds the threads that match, with each room's rules. For a strict filter by flair label, ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://www.howtogeek.com/808156/how-to-search-reddit-more-effectively/" target="_blank" rel="noopener">How-To Geek: How to search Reddit more effectively (flair:)</a></li><li><a href="https://www.howtogeek.com/reddits-search-is-not-good-but-these-tricks-will-help/" target="_blank" rel="noopener">How-To Geek: Reddit search tricks</a></li><li><a href="https://redditinc.com/policies/moderator-code-of-conduct" target="_blank" rel="noopener">Reddit Moderator Code of Conduct</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-flair-filter-buyers">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-flair-filter-buyers/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-flair-filter-buyers/">https://redcopilot.certifiedkarma.com/blog/reddit-flair-filter-buyers/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

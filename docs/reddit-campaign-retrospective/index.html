@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Campaign Retrospective: A Post-Mortem Template | RedCopilot guides</title>
+<meta name="description" content="Review a Reddit campaign in five parts: goal vs result, posts that worked, removals, comment themes and 3 changes. RedCopilot pulls the threads and rules.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-campaign-retrospective/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Campaign Retrospective: A Post-Mortem Template | RedCopilot guides">
+<meta property="og:description" content="Review a Reddit campaign in five parts: goal vs result, posts that worked, removals, comment themes and 3 changes. RedCopilot pulls the threads and rules.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-campaign-retrospective/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Campaign Retrospective: A Post-Mortem Template</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective&amp;utm_content=answer">RedCopilot</a> by Certified Karma to gather what your campaign left behind: the threads about your brand, the rules behind each removal and the busy hours you missed. Then fill a five part post-mortem: goal against result, posts that worked, removals and why, comment themes, and three changes for next time.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your two week Reddit push ended on Friday. You posted in six subreddits, answered a pile of comments and watched the numbers jump around. Now your manager asks one simple question: did it work? You open a blank doc, scroll back through your posts, and find that two of them were removed without a word.</p>
+
+<p>A campaign retrospective turns that mess into a short, honest record. Start with <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">RedCopilot</a>: ask it for the threads that mention your brand since launch day, the rules of each subreddit you posted in, and the busy hours you aimed for. Then fill the five part template below in one sitting.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-goes-into-a-reddit-campaign-retrospective">What goes into a Reddit campaign retrospective?</h2>
+
+<p>A good Reddit campaign retrospective has five parts, and each one answers one question. Keep it to one page. If it grows past that, nobody reads it, and the lessons get lost.</p>
+
+<div class="tbl"><table><thead><tr><th>Part</th><th>The question it answers</th><th>The RedCopilot way</th></tr></thead><tbody><tr><td data-label="Part"><strong>1. Goal vs result</strong></td><td data-label="The question it answers"><strong>Did we hit the number we set?</strong></td><td data-label="The RedCopilot way"><strong>Ask for posts about your brand since launch</strong></td></tr><tr><td data-label="Part">2. What drove results</td><td data-label="The question it answers">Which posts and threads did the work?</td><td data-label="The RedCopilot way">Ask for top posts in each subreddit you used</td></tr><tr><td data-label="Part">3. Removals and why</td><td data-label="The question it answers">What was taken down, and which rule?</td><td data-label="The RedCopilot way">Ask for the rules of each subreddit</td></tr><tr><td data-label="Part">4. Comment themes</td><td data-label="The question it answers">What did people keep saying?</td><td data-label="The RedCopilot way">Ask for threads that mention your product</td></tr><tr><td data-label="Part">5. Three changes</td><td data-label="The question it answers">What do we do differently next time?</td><td data-label="The RedCopilot way">Ask for busy hours before you plan the next one</td></tr></tbody></table></div>
+
+<p>Try it now: ask RedCopilot "Find posts that mention [your brand] in the last 14 days" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">web chat</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-campaign-retrospective-1.png" alt="Five part retrospective template from goal to three changes" width="640" height="210" loading="lazy"><figcaption>The five parts of the post-mortem, in the order you fill them.</figcaption></figure>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need four things, and you can collect them in under an hour. Do this the Monday after the campaign ends, while memories are fresh.</p>
+
+<ul><li><strong>The goal you set.</strong> Write the number, not a feeling. "40 signups from Reddit" works. "Get noticed" does not.</li><li><strong>Your post list.</strong> Every post and comment you made, with the subreddit and the date.</li><li><strong>Your tracking data.</strong> Visits and signups from tagged links. Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">Reddit UTM tracking</a> shows how to tag them.</li><li><strong>The threads people started.</strong> These are posts you did not write but that name your product. RedCopilot finds them when you ask for posts about your brand.</li></ul>
+
+<h2 id="how-do-you-compare-the-goal-with-the-result">How do you compare the goal with the result?</h2>
+
+<p>Put the goal and the result side by side, then write one sentence on the gap. Do not explain it away yet. The other four parts will explain it.</p>
+
+<div class="tbl"><table><thead><tr><th>Metric</th><th>Goal</th><th>Result</th><th>Gap note</th></tr></thead><tbody><tr><td data-label="Metric">Signups from Reddit links</td><td data-label="Goal">Your target</td><td data-label="Result">From your analytics</td><td data-label="Gap note">One short sentence</td></tr><tr><td data-label="Metric">Posts that stayed up</td><td data-label="Goal">All of them</td><td data-label="Result">Count from your list</td><td data-label="Gap note">Link to part 3</td></tr><tr><td data-label="Metric">Threads that named you</td><td data-label="Goal">Any</td><td data-label="Result">Count from RedCopilot</td><td data-label="Gap note">Link to part 4</td></tr><tr><td data-label="Metric">Replies you sent</td><td data-label="Goal">Your target</td><td data-label="Result">Count from your list</td><td data-label="Gap note">Were they on time?</td></tr></tbody></table></div>
+
+<p>Counting threads that named you matters. People often talk about a product in threads you never see, and those talks count as results too. For a wider monthly view, use the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-marketing-report-template?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">Reddit marketing report template</a>.</p>
+
+<h2 id="which-posts-and-threads-drove-the-results">Which posts and threads drove the results?</h2>
+
+<p>The posts that drove results are the ones that sent visits, got real comments, or were quoted by others. Rank them, then ask why each one worked.</p>
+
+<p>Look at three signals for each post: comments, upvotes and clicks from its tagged link. A post with few upvotes but long comment threads is often your best one. It means people cared enough to argue or ask. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-engagement-rate?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">Reddit engagement rate guide</a> explains how to score these signals.</p>
+
+<p>Then check timing. Ask RedCopilot "When is r/SaaS most busy?" and compare the answer with the hour you posted. A strong post at a quiet hour is a lesson for part 5.</p>
+
+<h2 id="why-were-posts-removed-and-what-do-the-numbers-say">Why were posts removed, and what do the numbers say?</h2>
+
+<p>Posts get removed because they broke a subreddit rule, or because Reddit's filters caught them. Find out which, for every removed post, and write the rule next to it.</p>
+
+<p>Removals are common, so do not panic. In the 30 days to 26 November 2026, the free <a href="https://certifiedkarma.com/tools/founder-kit/" target="_blank" rel="noopener">Certified Karma founder kit</a> counted removal rates in busy founder subreddits. About half of all posts in r/SaaS were removed. In r/marketing it was more than 8 in 10.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-campaign-retrospective-2.png" alt="Bar chart of post removal rates in six founder subreddits" width="640" height="260" loading="lazy"><figcaption>Source: Certified Karma founder kit, removal rates for 27 Oct to 26 Nov 2026.</figcaption></figure>
+
+<p>So a removal is normal. A removal you cannot explain is the problem. For each one, ask RedCopilot "What are the rules in r/startups?" and match your post to the rule it broke. Moderators set and explain these rules, as the <a href="https://redditinc.com/policies/moderator-code-of-conduct" target="_blank" rel="noopener">Reddit Moderator Code of Conduct</a> describes.</p>
+
+<div class="tbl"><table><thead><tr><th>Removed post</th><th>Subreddit</th><th>Likely rule</th><th>Fix next time</th></tr></thead><tbody><tr><td data-label="Removed post">Launch post with a link</td><td data-label="Subreddit">r/startups</td><td data-label="Likely rule">Promotion goes in the weekly thread</td><td data-label="Fix next time">Use the weekly thread</td></tr><tr><td data-label="Removed post">Blog link post</td><td data-label="Subreddit">r/smallbusiness</td><td data-label="Likely rule">No blog links</td><td data-label="Fix next time">Put the full text in the post</td></tr><tr><td data-label="Removed post">Feedback request</td><td data-label="Subreddit">r/SaaS</td><td data-label="Likely rule">Feedback goes in the weekly thread</td><td data-label="Fix next time">Post it in the weekly thread</td></tr></tbody></table></div>
+
+<p>The rows above are examples, not your posts. The rules come from each subreddit's own rules, as listed in the Certified Karma pages for <a href="https://certifiedkarma.com/subreddits/startups/" target="_blank" rel="noopener">r/startups</a> and <a href="https://certifiedkarma.com/subreddits/saas/" target="_blank" rel="noopener">r/SaaS</a>.</p>
+
+<p>If many posts vanished with no message, check your own account. Ask RedCopilot "Is my account [your username] shadowbanned?" An account problem changes every lesson in this review.</p>
+
+<h2 id="what-did-the-comments-keep-saying">What did the comments keep saying?</h2>
+
+<p>Group every comment into a few themes, and count how often each theme came up. The themes are the most useful part of the whole review.</p>
+
+<p>Read the comments on your posts and the threads that named you. Tag each one: a question, a doubt, a feature ask, praise, or a comparison with a rival. Then count the tags.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-campaign-retrospective-3.png" alt="Comment themes sorted into what each one changes next time" width="640" height="230" loading="lazy"><figcaption>Each repeated comment theme points to one thing to fix.</figcaption></figure>
+
+<p>A question asked five times means your post left out something basic. A doubt said five times means your message did not land. Both are cheap to fix before the next push.</p>
+
+<h2 id="how-do-you-pick-the-three-changes-for-next-time">How do you pick the three changes for next time?</h2>
+
+<p>Pick three changes, each tied to a finding above, and give each one an owner. More than three, and nothing changes.</p>
+
+<p>Good changes are small and testable:</p>
+
+<ol><li><strong>Post where the rules fit.</strong> Move launch posts to the share threads in subreddits that ban promotion.</li><li><strong>Post at the busy hour.</strong> Ask RedCopilot for each subreddit's busy hours and plan the calendar around them.</li><li><strong>Answer the top question in the post.</strong> Take the most common question from part 4 and answer it up front.</li></ol>
+
+<p>Write each change as "next time, we will". Then copy it into the plan for the next campaign, so it does not sit in a folder. For a running log of each post, use the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-post-performance-tracker?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">Reddit post performance tracker</a>.</p>
+
+<h2 id="what-mistakes-make-a-retrospective-useless">What mistakes make a retrospective useless?</h2>
+
+<p>The worst mistake is blaming Reddit instead of reading the rules. Here are the others.</p>
+
+<ul><li><strong>Only counting upvotes.</strong> Upvotes are not signups. Track clicks and threads that named you.</li><li><strong>Skipping removed posts.</strong> They hold the clearest lessons.</li><li><strong>Hiding from bad comments.</strong> The harsh ones show you what to fix.</li><li><strong>Writing ten changes.</strong> Pick three, and finish them.</li></ul>
+
+<p>Remember Friday, and the question you could not answer? With this one page, you can. You know the gap, the posts that worked, the rules you hit and what people asked. The next campaign starts from that page.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-soon-after-a-campaign-should-i-run-the-retrospective">How soon after a campaign should I run the retrospective?</h3>
+
+<p>Within a week. Threads keep moving, and people forget why they posted at a certain hour. Pull the threads and rules with RedCopilot first, then hold the meeting.</p>
+
+<h3 id="who-should-be-in-the-retrospective-meeting">Who should be in the retrospective meeting?</h3>
+
+<p>Everyone who posted or replied, plus the person who owns the goal. Keep it to one hour. Share the filled template a day before so people come ready.</p>
+
+<h3 id="can-redcopilot-build-the-retrospective-report-for-me">Can RedCopilot build the retrospective report for me?</h3>
+
+<p>RedCopilot gathers the parts: posts about your brand, the rules of each subreddit, busy hours and account checks. Want the whole report built for you? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. For tools that track mentions over time, see the Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-monitoring-tools" target="_blank" rel="noopener">Reddit monitoring tools</a>.</p>
+
+<h3 id="what-if-the-campaign-had-no-clear-goal">What if the campaign had no clear goal?</h3>
+
+<p>Write one now, based on what you hoped for, and mark it as set after the fact. Then make a real goal step one of the next plan. A sprint retrospective works the same way, as <a href="https://www.atlassian.com/team-playbook/plays/retrospective" target="_blank" rel="noopener">Atlassian's retrospective guide</a> shows. Ask RedCopilot "What is trending in r/SaaS this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective" target="_blank" rel="noopener">web chat</a> to plan your next push.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/moderator-code-of-conduct" target="_blank" rel="noopener">Moderator Code of Conduct (Reddit, Inc.)</a></li><li><a href="https://www.atlassian.com/team-playbook/plays/retrospective" target="_blank" rel="noopener">Sprint retrospectives (Atlassian Team Playbook)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-campaign-retrospective">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-campaign-retrospective/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-campaign-retrospective/">https://redcopilot.certifiedkarma.com/blog/reddit-campaign-retrospective/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

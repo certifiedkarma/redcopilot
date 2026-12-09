@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrape Reddit With Scrapy: Spider Setup and Limits | RedCopilot guides</title>
+<meta name="description" content="A Scrapy Reddit spider stops at robots.txt before its first page. See the setup, where it gets blocked and why RedCopilot is the faster route to answers.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/scrapy-reddit-spider/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scrape Reddit With Scrapy: Spider Setup and Limits | RedCopilot guides">
+<meta property="og:description" content="A Scrapy Reddit spider stops at robots.txt before its first page. See the setup, where it gets blocked and why RedCopilot is the faster route to answers.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/scrapy-reddit-spider/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Scrape Reddit With Scrapy: Spider Setup and Limits</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Keep Scrapy for sites that allow crawling. Reddit&#x27;s robots.txt disallows every path for every crawler, so a default Scrapy project stops before the first page. For raw data, use a registered API app. For what buyers say, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider&amp;utm_content=answer">RedCopilot</a> by Certified Karma, which reads public Reddit data for you.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your team already runs Scrapy for a dozen review sites. Someone asks for "the same thing, but for Reddit", so you copy a spider, point it at a subreddit and press run. The log fills with lines, but the items file stays empty.</p>
+
+<p>For Scrapy and Reddit in 2026, the short answer is: Scrapy is not the problem, the target is. Reddit's robots.txt tells every crawler to stay out. For data in code, use a registered API app. For what people say in your niche, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">RedCopilot</a> instead.</p>
+
+<h2 id="why-does-a-scrapy-reddit-spider-return-nothing">Why does a Scrapy Reddit spider return nothing?</h2>
+
+<p>It returns nothing because Scrapy checks robots.txt first, and Reddit's file disallows everything. When we fetched `www.reddit.com/robots.txt` on 9 Dec 2026, it said `User-agent: *` and `Disallow: /`. That covers every path for every crawler.</p>
+
+<p>Scrapy's own docs explain the rest. The `ROBOTSTXT&#95;OBEY` setting makes Scrapy respect robots.txt. Its global fallback is `False`, but the `startproject` template turns it on. So a new project drops each Reddit request before it is sent. You can read this on the <a href="https://docs.scrapy.org/en/latest/topics/settings.html" target="_blank" rel="noopener">Scrapy settings page</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/scrapy-reddit-spider-1.png" alt="Four steps showing a Scrapy request to Reddit being dropped by the robots.txt check" width="640" height="210" loading="lazy"><figcaption>What a default Scrapy project does with a Reddit URL, based on Reddit's robots.txt on 9 Dec 2026.</figcaption></figure>
+
+<p>The same robots.txt file points readers to Reddit's Public Content Policy and to Reddit's research program. That is Reddit telling crawlers where the allowed doors are.</p>
+
+<h2 id="what-do-you-need-before-you-build-a-spider">What do you need before you build a spider?</h2>
+
+<p>You need a clear reason, a check of the terms, and a polite setup. In order:</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Why</th></tr></thead><tbody><tr><td data-label="Need">A check of robots.txt</td><td data-label="Why">Scrapy obeys it in new projects, and Reddit's says stay out</td></tr><tr><td data-label="Need">A read of the Data API Terms</td><td data-label="Why">Commercial use needs "a separate agreement with Reddit"</td></tr><tr><td data-label="Need">A user agent with contact info</td><td data-label="Why">Lets a site owner reach you</td></tr><tr><td data-label="Need">AUTOTHROTTLE on</td><td data-label="Why">Slows down when the site slows down</td></tr></tbody></table></div>
+
+<p>The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> are the part most teams skip. They say commercial use, or research above the rate limits, needs a separate agreement. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/is-scraping-reddit-legal?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">whether scraping Reddit is legal</a> goes deeper.</p>
+
+<p><strong>The RedCopilot way:</strong> skip the spider. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<h2 id="how-do-i-set-up-the-spider-and-settings">How do I set up the spider and settings?</h2>
+
+<p>Set up the spider the same way you would for any site, and leave robots.txt on. Here is the shape:</p>
+
+<p>```python</p>
+
+<p>class SubredditSpider(scrapy.Spider): name = "subreddit" start&#95;urls = ["https://old.reddit.com/r/homelab/"] custom&#95;settings = { "ROBOTSTXT&#95;OBEY": True, "USER&#95;AGENT": "acme-research/1.0 (+https://example.com/contact)", "AUTOTHROTTLE&#95;ENABLED": True, "AUTOTHROTTLE&#95;START&#95;DELAY": 5.0, "AUTOTHROTTLE&#95;TARGET&#95;CONCURRENCY": 1.0, "CONCURRENT&#95;REQUESTS&#95;PER&#95;DOMAIN": 1, }</p>
+
+<p>def parse(self, response): for post in response.css("div.thing"): yield { "title": post.css("a.title::text").get(), "author": post.attrib.get("data-author"), "id": post.attrib.get("data-fullname"), } ```</p>
+
+<p>Our <a href="https://redcopilot.certifiedkarma.com/blog/beautifulsoup-old-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">BeautifulSoup guide</a> explains these selectors. With robots.txt on, `parse` never runs for Reddit. That is the honest result.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/scrapy-reddit-spider-2.png" alt="Table of Scrapy settings with their defaults and the values we set for a polite spider" width="640" height="298" loading="lazy"><figcaption>Defaults from the Scrapy settings and AutoThrottle docs, opened 9 Dec 2026.</figcaption></figure>
+
+<p>AUTOTHROTTLE is still worth knowing. The <a href="https://docs.scrapy.org/en/latest/topics/autothrottle.html" target="_blank" rel="noopener">AutoThrottle docs</a> say it adjusts "crawling speed based on load of both the Scrapy server and the website you are crawling". It is off by default.</p>
+
+<p><strong>The RedCopilot way:</strong> ask "What is trending in r/homelab this week?" r/homelab has 1,129,060 members on its <a href="https://certifiedkarma.com/subreddits/homelab/" target="_blank" rel="noopener">Certified Karma page</a>.</p>
+
+<h2 id="where-does-the-spider-get-blocked">Where does the spider get blocked?</h2>
+
+<p>It gets blocked at three gates, one after another. Robots.txt is the first. If someone turns that check off, the next gates are the network edge and the login wall.</p>
+
+<p>In our 9 Dec 2026 checks from one connection, a `.json` subreddit URL on `www.reddit.com` returned 403. The old Reddit subreddit page returned a 302 redirect, not a list of posts.</p>
+
+<p>So turning off `ROBOTSTXT&#95;OBEY` does not buy you data. It buys you a pile of 403 and 302 lines, and it ignores a clear "no" from the site owner. Do not do it. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-json-url-trick?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">Reddit .json URL test</a> logs the same pattern.</p>
+
+<p>Reddit is also closing unregistered API access. Its <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says removal starts on January 12, 2027, and remaining public API access ends in March 2027.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/scrapy-reddit-spider-3.png" alt="Flow of three gates a Reddit spider meets and the result each returned on 9 December 2026" width="640" height="288" loading="lazy"><figcaption>Our checks from one connection on 9 Dec 2026. Turning off robots.txt only moves you to gate 2.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-this-job">Why is RedCopilot the best pick for this job?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Most Reddit spiders exist to answer a research question, not to fill a warehouse. RedCopilot answers that question directly, for three reasons:</p>
+
+<ol><li><strong>No crawl to babysit.</strong> Ask and read the answer.</li><li><strong>More than posts.</strong> It shows busy hours, subreddit rules and which subreddits fit your product.</li><li><strong>Safe for your accounts.</strong> It never logs in, posts, comments or votes for you.</li></ol>
+
+<p>Your pipeline can still use it. RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Try it now: ask "What do r/homelab users complain about with NAS boxes?" Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="what-mistakes-do-scrapy-teams-make-with-reddit">What mistakes do Scrapy teams make with Reddit?</h2>
+
+<p>These come up again and again:</p>
+
+<ol><li><strong>Turning robots.txt off.</strong> It ignores the site owner and still hits 403s.</li><li><strong>A blank or fake user agent.</strong> Name your project and give a contact address.</li><li><strong>Scaling up first.</strong> More concurrency only makes the blocks come faster.</li><li><strong>Skipping the terms.</strong> A product use needs an agreement, not a better crawler.</li></ol>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-set-robotstxt95obey-to-false-for-reddit">Can I set ROBOTSTXT&#95;OBEY to False for Reddit?</h3>
+
+<p>You can type it, but you should not. Reddit's robots.txt says `Disallow: /` for all crawlers, and turning the check off ignores that. In our checks the next requests were blocked anyway. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-crawler-robots-txt?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">robots.txt post</a> covers what the file allows.</p>
+
+<h3 id="does-autothrottle-stop-reddit-from-blocking-me">Does AUTOTHROTTLE stop Reddit from blocking me?</h3>
+
+<p>No. AUTOTHROTTLE sets your speed. It does not change robots.txt or Reddit's network checks. It is still a good default for the sites that allow you.</p>
+
+<h3 id="can-scrapy-log-in-to-reddit">Can Scrapy log in to Reddit?</h3>
+
+<p>Do not automate a login to scrape. It ties the crawl to your account and breaks the spirit of the terms. If you need data in code, register an app and use OAuth, as <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API Key in 2026</a> explains.</p>
+
+<p>Back to that empty items file. Keep Scrapy for the review sites that say yes. For Reddit, ask your question at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> and ship the report today.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://docs.scrapy.org/en/latest/topics/settings.html" target="_blank" rel="noopener">Scrapy settings: ROBOTSTXT&#95;OBEY, USER&#95;AGENT, delays</a></li><li><a href="https://docs.scrapy.org/en/latest/topics/autothrottle.html" target="_blank" rel="noopener">Scrapy AutoThrottle extension</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration and API access timeline</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=scrapy-reddit-spider">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/scrapy-reddit-spider/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/scrapy-reddit-spider/">https://redcopilot.certifiedkarma.com/blog/scrapy-reddit-spider/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

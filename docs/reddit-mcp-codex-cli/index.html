@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit MCP in OpenAI Codex CLI: Config and Check | RedCopilot guides</title>
+<meta name="description" content="Add a Reddit MCP server to OpenAI Codex CLI with a command or config.toml. RedCopilot is our top pick for subreddits, threads and rules. Includes a quick check.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-codex-cli/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit MCP in OpenAI Codex CLI: Config and Check | RedCopilot guides">
+<meta property="og:description" content="Add a Reddit MCP server to OpenAI Codex CLI with a command or config.toml. RedCopilot is our top pick for subreddits, threads and rules. Includes a quick check.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-codex-cli/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit MCP in OpenAI Codex CLI: Config and Check</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli&amp;utm_content=answer">RedCopilot</a> by Certified Karma. In Codex, add a Streamable HTTP server with the address from the RedCopilot app page, using the command line, the config.toml file or the app settings. Sign in with codex mcp login, then use /mcp to confirm the server and ask a Reddit question.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You are halfway through a refactor, and Codex is working in your terminal. You start to wonder if other developers dislike the pattern you picked. You ask Codex to look at Reddit. It writes a polite answer from memory, with no thread for you to read.</p>
+
+<p>Give Codex a Reddit server and the answer changes. For the Codex CLI, our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli" target="_blank" rel="noopener">RedCopilot</a>. It lets Codex read public Reddit and bring back real subreddits, threads and rules.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What are developers saying in r/python this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-do-you-need-before-you-add-a-reddit-server-to-codex">What do you need before you add a Reddit server to Codex?</h2>
+
+<p>You need Codex, a RedCopilot key and the server address from the app page.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Detail</th></tr></thead><tbody><tr><td data-label="Need"><strong>RedCopilot key</strong></td><td data-label="Detail"><strong>Comes with Starter ($19 a month) and Pro ($49 a month)</strong></td></tr><tr><td data-label="Need">Codex</td><td data-label="Detail">CLI, IDE extension or the ChatGPT desktop app</td></tr><tr><td data-label="Need">Reddit API key</td><td data-label="Detail">Not needed. RedCopilot handles the Reddit side</td></tr><tr><td data-label="Need">Reddit password</td><td data-label="Detail">Never asked for</td></tr></tbody></table></div>
+
+<p>The free plan is $0 and lets you try the web chat. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli#pricing" target="_blank" rel="noopener">plans section</a> for a key. Copy the address from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli" target="_blank" rel="noopener">app page</a>, since we keep it off blog posts.</p>
+
+<h2 id="where-does-codex-keep-its-mcp-settings">Where does Codex keep its MCP settings?</h2>
+
+<p>In config.toml. The <a href="https://developers.openai.com/codex/mcp" target="_blank" rel="noopener">Codex MCP docs</a> say the default is ~/.codex/config.toml, and a project can have its own .codex/config.toml for trusted projects.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-codex-cli-1.png" alt="Three ways to add RedCopilot to Codex" width="640" height="200" loading="lazy"><figcaption>All three share one config, so you set it up once. Source: OpenAI Codex docs.</figcaption></figure>
+
+<p>The page also says the ChatGPT desktop app, the Codex CLI and the IDE extension share this setup. Once you add RedCopilot in one place, you can switch between them without doing it again. That is handy if you code in the terminal and review in the app.</p>
+
+<h2 id="how-do-you-add-redcopilot-from-the-command-line">How do you add RedCopilot from the command line?</h2>
+
+<p>Use codex mcp add with a name and the address as a URL, then log in. The docs show the command `codex mcp add <name> --url <address>` in their OAuth example, and `codex mcp login <name>` for sign-in.</p>
+
+<p>Name it redcopilot and paste the address from the app page. If your terminal has no local browser, run `codex mcp login redcopilot --no-browser`. Open the printed link in a browser, sign in and paste the full redirect address back into the terminal, even if the page fails to load.</p>
+
+<p>Run `codex mcp list` next. It shows which servers are set up. Codex says a server list also shows which servers need sign-in.</p>
+
+<h2 id="how-do-you-add-it-with-configtoml">How do you add it with config.toml?</h2>
+
+<p>Add a table named mcp&#95;servers.redcopilot with a url line. The docs list url as required for a Streamable HTTP server. They also list optional lines such as bearer&#95;token&#95;env&#95;var, which reads a token from an environment variable, and auth, where oauth is the default.</p>
+
+<p>Keep any token out of the file. Use the environment variable route, and never commit the key. Follow the sign-in or key step on the app page for RedCopilot.</p>
+
+<p>If you prefer clicking, the app route is Settings, then MCP servers, then Add server. Choose Streamable HTTP, enter a name and the address, save and restart. Select Authenticate when the list shows the server needs sign-in.</p>
+
+<h2 id="how-do-you-check-that-it-works">How do you check that it works?</h2>
+
+<p>Type /mcp in the Codex terminal screen, then ask one small question. The docs say /mcp lists your active MCP servers. You want to see redcopilot there.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-codex-cli-2.png" alt="Check that Codex can see RedCopilot" width="640" height="170" loading="lazy"><figcaption>A short check you can repeat after any change.</figcaption></figure>
+
+<p>Then ask: "Use RedCopilot to find subreddits that fit a Python testing tool." Codex should call find&#95;subreddits and show the list. The seven tools are account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. Account checks, rules and subreddit search are live. Thread search, history and activity use a public archive and can be a few hours behind.</p>
+
+<h2 id="what-can-you-ask-once-it-works">What can you ask once it works?</h2>
+
+<p>Ask for the room, the rules and then the threads. This is the order a careful post needs.</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th>Tool</th></tr></thead><tbody><tr><td data-label="Question">Which subreddits fit my testing tool?</td><td data-label="Tool">find&#95;subreddits</td></tr><tr><td data-label="Question">What do people dislike about this pattern?</td><td data-label="Tool">search&#95;threads</td></tr><tr><td data-label="Question">What is trending in r/javascript today?</td><td data-label="Tool">trending&#95;posts</td></tr><tr><td data-label="Question">What does r/learnprogramming allow?</td><td data-label="Tool">subreddit&#95;rules</td></tr><tr><td data-label="Question">When is r/webdev busiest?</td><td data-label="Tool">subreddit&#95;activity</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-codex-cli-3.png" alt="Members of programming subreddits for Codex users" width="640" height="208" loading="lazy"><figcaption>Members per the Certified Karma subreddit directory (checked 28 Nov 2026).</figcaption></figure>
+
+<p>Big rooms have strict rules. r/webdev has 3.3M members in the <a href="https://certifiedkarma.com/subreddits/webdev/" target="_blank" rel="noopener">Certified Karma directory</a>, and its rules say no self-promotion and no commercial ads. r/learnprogramming bans self-promotion without prior participation. r/python asks for a description and source code on project posts.</p>
+
+<p>Check the rules first. The free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a> can suggest closer fits.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-codex">Why is RedCopilot the best pick for Codex?</h2>
+
+<p>It is one hosted server and one key. You skip the Reddit app registration and the local package.</p>
+
+<div class="tbl"><table><thead><tr><th>Route</th><th>What you handle</th></tr></thead><tbody><tr><td data-label="Route"><strong>RedCopilot</strong></td><td data-label="What you handle"><strong>One server entry and a RedCopilot key</strong></td></tr><tr><td data-label="Route">Open-source server you install</td><td data-label="What you handle">Install, update and bring approved Reddit API credentials</td></tr><tr><td data-label="Route">Your own script</td><td data-label="What you handle">Write, host and fix it yourself</td></tr></tbody></table></div>
+
+<p>If you like to self-host, the open-source <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy</a> is built for that. OpenAI's Agents SDK has its own route, covered in our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-openai-agents-sdk?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli" target="_blank" rel="noopener">Agents SDK guide</a>. The terminal steps for another tool are in the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-gemini-cli?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli" target="_blank" rel="noopener">Gemini CLI guide</a>. RedCopilot never logs in to your Reddit account and never posts for you. It is not affiliated with Reddit.</p>
+
+<p>Need a feature that is not in the chat today? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="where-does-codex-store-mcp-server-settings">Where does Codex store MCP server settings?</h3>
+
+<p>In ~/.codex/config.toml, or a project .codex/config.toml for trusted projects. Each server is a [mcp&#95;servers.name] table, per the <a href="https://developers.openai.com/codex/mcp" target="_blank" rel="noopener">Codex MCP docs</a>.</p>
+
+<h3 id="how-do-i-sign-in-to-a-remote-server-from-codex">How do I sign in to a remote server from Codex?</h3>
+
+<p>Run `codex mcp login redcopilot`. With no local browser, add `--no-browser`, open the printed link and paste the redirect address back. In the apps, select Authenticate on the server list.</p>
+
+<h3 id="do-the-codex-app-and-the-cli-share-one-setup">Do the Codex app and the CLI share one setup?</h3>
+
+<p>Yes. The docs say the ChatGPT desktop app, the CLI and the IDE extension share the same configuration. You set up RedCopilot once.</p>
+
+<h3 id="does-codex-need-a-reddit-api-key-to-read-reddit">Does Codex need a Reddit API key to read Reddit?</h3>
+
+<p>No. RedCopilot handles the Reddit side. You use a RedCopilot key instead. For background, read <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key in 2026</a>.</p>
+
+<p>Back in the middle of that refactor, the question about what developers think now has real threads behind it. Try it now: add RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli" target="_blank" rel="noopener">app page</a> and ask Codex "What do developers say about this pattern on Reddit?"</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://developers.openai.com/codex/mcp" target="_blank" rel="noopener">Model Context Protocol in Codex (OpenAI docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry entry for RedCopilot</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-codex-cli">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-codex-cli/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-codex-cli/">https://redcopilot.certifiedkarma.com/blog/reddit-mcp-codex-cli/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

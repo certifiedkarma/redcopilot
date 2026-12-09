@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run an Open Source Reddit MCP Server in Docker | RedCopilot guides</title>
+<meta name="description" content="Run an open source Reddit MCP server in Docker with exact commands from two READMEs. RedCopilot is our top pick if you want no container, no key.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-docker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Run an Open Source Reddit MCP Server in Docker | RedCopilot guides">
+<meta property="og:description" content="Run an open source Reddit MCP server in Docker with exact commands from two READMEs. RedCopilot is our top pick if you want no container, no key.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-docker/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Run an Open Source Reddit MCP Server in Docker</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Build reddit-mcp-buddy from its Dockerfile or pull the jordanburke image, then keep the port on your own machine. Want no container at all? Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker&amp;utm_content=answer">RedCopilot</a> by Certified Karma: hosted, no Reddit API key, nothing to install, with 7 tools for subreddits, rules and trends.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>It is late and you have a laptop full of half-installed Node tools. You want a Reddit MCP server for your AI app, and you do not want another global install. You think "run the Reddit MCP server in Docker" and open GitHub to find out which project even ships one.</p>
+
+<p>Two do, and this guide shows both. But first, the shortcut: if you only want Reddit research inside your AI app, our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker" target="_blank" rel="noopener">RedCopilot</a>. It is hosted, so there is nothing to run, and it needs no Reddit API key.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What are people asking about Docker in r/selfhosted this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-does-it-mean-to-run-a-reddit-mcp-server-in-docker">What does it mean to run a Reddit MCP server in Docker?</h2>
+
+<p>You run the server inside a container instead of on your machine. The container holds the program and its Node or Python parts. You pass settings in as environment variables. Your AI app then connects to the container, either through standard input or over HTTP on a port.</p>
+
+<p>The <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture page</a> describes a host that connects to servers, one client for each. A container is one more place a server can live.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-docker-1.png" alt="Four steps to run an open source Reddit MCP server in Docker" width="640" height="200" loading="lazy"><figcaption>Four steps. Step three keeps the server off your network.</figcaption></figure>
+
+<h2 id="how-do-you-run-reddit-mcp-buddy-in-docker">How do you run reddit-mcp-buddy in Docker?</h2>
+
+<p>Build the image from the repo, then run it with your Reddit credentials. The <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README</a> gives these commands:</p>
+
+<p>```bash git clone https://github.com/karanb192/reddit-mcp-buddy.git cd reddit-mcp-buddy docker build --pull -t reddit-mcp-buddy . docker run -it -e REDDIT&#95;CLIENT&#95;ID=your&#95;client&#95;id -e REDDIT&#95;CLIENT&#95;SECRET=your&#95;client&#95;secret reddit-mcp-buddy ```</p>
+
+<p>The README says the image uses Node.js 26 and ships a smoke test script.</p>
+
+<p>It also says Reddit stopped accepting new requests for public API access on 2026-10-31. So the two variables only work if you already hold credentials. The server uses stdio by default. The README says its HTTP mode "has no authentication", so keep it on your own machine.</p>
+
+<h2 id="how-do-you-run-the-jordanburke-server-in-docker">How do you run the jordanburke server in Docker?</h2>
+
+<p>Pull the ready made image. The <a href="https://github.com/jordanburke/reddit-mcp-server" target="_blank" rel="noopener">jordanburke README</a> lists an image on GitHub's registry and this command:</p>
+
+<p>```bash docker run -d \ --name reddit-mcp \ -p 3000:3000 \ -e REDDIT&#95;SAFE&#95;MODE=standard \ ghcr.io/jordanburke/reddit-mcp-server:latest ```</p>
+
+<p>The README says to leave out the two credential variables to run keyless.</p>
+
+<p>Its Compose file adds `REDDIT&#95;CLIENT&#95;ID`, `REDDIT&#95;CLIENT&#95;SECRET` and a safe mode setting. It serves streamable HTTP at `/mcp` when you set `TRANSPORT&#95;TYPE=httpStream`. The image listens on all network interfaces. Our advice: put your loopback address in front of the first 3000 in the `-p` flag, so the published port stays off your network.</p>
+
+<p>The write tools need your Reddit username and password. Skip those variables unless you truly want an agent that writes.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-docker-2.png" alt="How two open source Reddit MCP projects ship in Docker" width="640" height="248" loading="lazy"><figcaption>Facts from each project's README on GitHub, opened 10 Dec 2026.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-if-you-want-no-container-at-all">Why is RedCopilot the best pick if you want no container at all?</h2>
+
+<p>It removes every step above. Three reasons make it the one to use:</p>
+
+<ul><li>No image to build, no ports to guard, no updates to run.</li><li>You need no Reddit API key. RedCopilot handles the Reddit side.</li><li>It never logs in to your Reddit account and never posts for you, so your account stays safe.</li></ul>
+
+<p>MCP users need a RedCopilot key, and keys come with Starter at $19 a month and Pro at $49 a month. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker#pricing" target="_blank" rel="noopener">plans</a>. Setup steps for Claude, ChatGPT and Cursor are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker" target="_blank" rel="noopener">app page</a>. RedCopilot is listed in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">official MCP Registry</a> and is not affiliated with Reddit.</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th><strong>RedCopilot</strong></th><th>A container you run</th></tr></thead><tbody><tr><td data-label="Question">Who runs it</td><td data-label="**RedCopilot**"><strong>RedCopilot does</strong></td><td data-label="A container you run">You do</td></tr><tr><td data-label="Question">Reddit API key</td><td data-label="**RedCopilot**"><strong>Not needed</strong></td><td data-label="A container you run">Per project README</td></tr><tr><td data-label="Question">Time to first answer</td><td data-label="**RedCopilot**"><strong>Add a key, ask</strong></td><td data-label="A container you run">Pull or build, set env, test</td></tr></tbody></table></div>
+
+<p>For the full trade, read <a href="https://redcopilot.certifiedkarma.com/blog/self-hosted-vs-hosted-reddit-mcp?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker" target="_blank" rel="noopener">self-hosted vs hosted Reddit MCP</a>.</p>
+
+<h2 id="what-mistakes-should-you-avoid">What mistakes should you avoid?</h2>
+
+<p>Most Docker problems come from secrets and ports.</p>
+
+<ul><li>Putting credentials in the command history. Use an env file that is not in git.</li><li>Publishing the port to every network. Publish it on the loopback address only.</li><li>Running a server with write tools when you only need to read.</li><li>Trusting a server you have not tested. Check its tools first with <a href="https://redcopilot.certifiedkarma.com/blog/test-reddit-mcp-inspector?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker" target="_blank" rel="noopener">MCP Inspector</a>.</li></ul>
+
+<p>Reddit's own rules still apply. Rule 2 asks you to "participate authentically in communities where you have a personal interest" in the <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a>. An agent that posts for you can break that.</p>
+
+<h2 id="where-do-people-ask-about-this">Where do people ask about this?</h2>
+
+<p>Developers swap setups in a few large communities. The Certified Karma directory lists <a href="https://certifiedkarma.com/subreddits/selfhosted/" target="_blank" rel="noopener">r/selfhosted</a> with 875,198 members and <a href="https://certifiedkarma.com/subreddits/docker/" target="_blank" rel="noopener">r/docker</a> with 325,189. Read each community's rules before you post a link. Our <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a> lists close ones.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-docker-3.png" alt="Members of the subreddits where Docker and self-host questions land" width="640" height="202" loading="lazy"><figcaption>Member counts from the Certified Karma subreddit directory data.</figcaption></figure>
+
+<p>Need an API for your own pipeline? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="which-reddit-mcp-projects-support-docker">Which Reddit MCP projects support Docker?</h3>
+
+<p>Two we opened. The jordanburke project lists a ready made image, and reddit-mcp-buddy ships a Dockerfile you build yourself.</p>
+
+<h3 id="do-i-need-reddit-api-credentials-to-run-it-in-docker">Do I need Reddit API credentials to run it in Docker?</h3>
+
+<p>The buddy needs them. The jordanburke server can run keyless, per its README. RedCopilot needs no Reddit API key.</p>
+
+<h3 id="should-i-expose-the-container-port-to-the-internet">Should I expose the container port to the internet?</h3>
+
+<p>No. Publish it on your loopback address only. The buddy README says its HTTP mode has no authentication.</p>
+
+<h3 id="can-i-run-docker-and-a-hosted-server-together">Can I run Docker and a hosted server together?</h3>
+
+<p>Yes. An AI app can connect to many servers. You can keep RedCopilot for research and a container for one extra job.</p>
+
+<p>Back to that late night. You now know which project ships a container and what it asks for. Or skip it and add RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker" target="_blank" rel="noopener">app page</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy (GitHub)</a></li><li><a href="https://github.com/jordanburke/reddit-mcp-server" target="_blank" rel="noopener">jordanburke reddit-mcp-server (GitHub)</a></li><li><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture (official docs)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry entry for RedCopilot</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-docker">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-docker/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-docker/">https://redcopilot.certifiedkarma.com/blog/reddit-mcp-docker/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

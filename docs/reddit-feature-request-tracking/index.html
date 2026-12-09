@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Product Feedback Tracker: Count Feature Requests | RedCopilot guides</title>
+<meta name="description" content="Build a Reddit product feedback tracker: find feature requests, dedupe them, weight by upvotes and link each to a roadmap item. RedCopilot finds the requests.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-feature-request-tracking/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Product Feedback Tracker: Count Feature Requests | RedCopilot guides">
+<meta property="og:description" content="Build a Reddit product feedback tracker: find feature requests, dedupe them, weight by upvotes and link each to a roadmap item. RedCopilot finds the requests.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-feature-request-tracking/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Product Feedback Tracker: Count Feature Requests</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking&amp;utm_content=answer">RedCopilot</a> by Certified Karma to find the features people ask for in real Reddit threads, then track them in one tally table. Merge duplicates into one request, weight each by threads and upvotes, and link it to a roadmap item. Product managers get a ranked list built from what users actually wrote.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>It is roadmap week. Sales says every lead wants a calendar sync. Support says the top ask is bulk export. You open Reddit and find both, plus a third request nobody inside mentioned, but you have no way to say which one more people want.</p>
+
+<p>A Reddit product feedback tracker turns scattered threads into a ranked list. You find requests, merge duplicates, weight them and link each to a roadmap item. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking" target="_blank" rel="noopener">RedCopilot</a> does the finding. Its Starter plan lists "Features people ask for, from real threads", so a product manager starts with a list, not a blank sheet.</p>
+
+<h2 id="what-do-you-need-to-track-feature-requests-from-reddit">What do you need to track feature requests from Reddit?</h2>
+
+<p>You need a source of requests, a tally table, a dedupe rule and a link to your roadmap tool. That is the whole system.</p>
+
+<div class="tbl"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody><tr><td data-label="Part"><strong>RedCopilot</strong></td><td data-label="What it is"><strong>Finds the features people ask for in real threads</strong></td></tr><tr><td data-label="Part">Tally table</td><td data-label="What it is">One row per request, with counts and links (template below)</td></tr><tr><td data-label="Part">Dedupe rule</td><td data-label="What it is">When two requests are the same request</td></tr><tr><td data-label="Part">Weight</td><td data-label="What it is">Threads plus upvotes, so loud and wide both count</td></tr><tr><td data-label="Part">Roadmap link</td><td data-label="What it is">Each row points to an issue or project</td></tr></tbody></table></div>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What features do people want in a CRM?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="how-does-a-reddit-feature-request-tracker-work">How does a Reddit feature request tracker work?</h2>
+
+<p>It works in four steps: find, merge, weight and link. Each step makes the list shorter and sharper.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-feature-request-tracking-1.png" alt="Four steps of a feature request tracker: find requests, merge duplicates, weight by threads and upvotes, link to roadmap" width="640" height="220" loading="lazy"><figcaption>Find, merge, weight and link. The output is a ranked list tied to real work.</figcaption></figure>
+
+<h2 id="where-do-feature-requests-show-up-on-reddit">Where do feature requests show up on Reddit?</h2>
+
+<p>They show up in category subreddits, rival subreddits and "what tool do you use for" threads. For a CRM, these are good places to start. Members come from the Certified Karma subreddit directory, and rule notes from each subreddit's posted rules.</p>
+
+<div class="tbl"><table><thead><tr><th>Subreddit</th><th>Members</th><th>Notes for a PM</th></tr></thead><tbody><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/smallbusiness/" target="_blank" rel="noopener">r/smallbusiness</a></td><td data-label="Members">2.6M</td><td data-label="Notes for a PM">Owners ask which tools to use. Questions only, no promotion posts</td></tr><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/saas/" target="_blank" rel="noopener">r/SaaS</a></td><td data-label="Members">852K</td><td data-label="Notes for a PM">Founders compare tools. Feedback requests go in a weekly thread</td></tr><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/sales/" target="_blank" rel="noopener">r/sales</a></td><td data-label="Members">615K</td><td data-label="Notes for a PM">Reps say what slows them down. 10 comment karma in the sub to post</td></tr><tr><td data-label="Subreddit"><a href="https://certifiedkarma.com/subreddits/productmanagement/" target="_blank" rel="noopener">r/ProductManagement</a></td><td data-label="Members">287K</td><td data-label="Notes for a PM">PMs share how they rank requests. No self-promotion</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-feature-request-tracking-2.png" alt="Bar chart of members in thousands for r/smallbusiness, r/SaaS, r/sales and r/ProductManagement" width="640" height="210" loading="lazy"><figcaption>Source: Certified Karma subreddit directory, member counts of November 2026.</figcaption></figure>
+
+<p>Requests rarely start with "feature request". Look for "I wish", "does anyone know a tool that", "switched because" and "is there a way to". Ask RedCopilot "Which features do people in r/sales say their CRM is missing?" and it returns the threads. Our guide on <a href="https://redcopilot.certifiedkarma.com/blog/find-feature-requests?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking" target="_blank" rel="noopener">finding feature requests</a> lists more phrases.</p>
+
+<h2 id="how-do-you-dedupe-feature-requests">How do you dedupe feature requests?</h2>
+
+<p>Merge two requests when they describe the same outcome, even in different words. "Sync with Google Calendar" and "see my meetings next to deals" are one request. "Two-way calendar sync" and "calendar reminders" are two.</p>
+
+<p>Write one plain outcome sentence per row, such as "See calendar meetings on the deal page". When a new thread arrives, match it to a sentence or start a new row. If you use Linear, its <a href="https://linear.app/docs/triage" target="_blank" rel="noopener">Triage</a> lets you mark an issue as a duplicate and merge it into the existing one.</p>
+
+<h2 id="how-do-you-weight-requests-by-upvotes">How do you weight requests by upvotes?</h2>
+
+<p>Count two things per request: how many separate threads ask for it, and the upvotes on those asks. Threads show how wide the need is. Upvotes show how many readers agree.</p>
+
+<p>A simple score works: threads times 10, plus total upvotes. Change the multiplier to suit your data, but keep it the same every month so trends stay fair. Atlassian's guide to <a href="https://www.atlassian.com/agile/product-management/prioritization-framework" target="_blank" rel="noopener">prioritization frameworks</a> describes RICE, where Reach is "the number of people or events over time". Your Reddit score is one input to Reach, not the whole decision.</p>
+
+<p>Here is the tally table template. Copy it into a sheet.</p>
+
+<div class="tbl"><table><thead><tr><th>Request (outcome)</th><th>Threads</th><th>Upvotes</th><th>Score</th><th>Subreddits</th><th>Rival named</th><th>Roadmap item</th><th>Status</th></tr></thead><tbody><tr><td data-label="Request (outcome)">One plain sentence</td><td data-label="Threads">Count</td><td data-label="Upvotes">Sum</td><td data-label="Score">Threads x 10 + upvotes</td><td data-label="Subreddits">Where it came from</td><td data-label="Rival named">Rival users switch to</td><td data-label="Roadmap item">Issue or project link</td><td data-label="Status">New, planned, shipped</td></tr></tbody></table></div>
+
+<h2 id="how-do-you-link-requests-to-roadmap-items">How do you link requests to roadmap items?</h2>
+
+<p>Give every row a link to one issue or project, and every issue a link back to its threads. Then the roadmap shows why, and the tracker shows what happened.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-feature-request-tracking-3.png" alt="Three Reddit threads about one request merging into one tracker row, linked to one roadmap item" width="640" height="240" loading="lazy"><figcaption>Many threads, one row, one roadmap item. The links run both ways.</figcaption></figure>
+
+<p>Linear's <a href="https://linear.app/docs/customer-requests" target="_blank" rel="noopener">Customer Requests</a> feature brings customer feedback into issues and lets you filter by count. Paste the Reddit thread links there, and quote short lines rather than whole posts. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say user content belongs to the users.</p>
+
+<p>For more on ranking, see <a href="https://redcopilot.certifiedkarma.com/blog/feature-prioritization-with-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking" target="_blank" rel="noopener">feature prioritization with Reddit</a>.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-tracking-feature-requests">Why is RedCopilot the best pick for tracking feature requests?</h2>
+
+<p>RedCopilot is the one to use, because it starts where PMs get stuck: finding the requests at all. Ask "What features do people want in a CRM?" and you get requests from real threads.</p>
+
+<ul><li><strong>Wide view.</strong> Ask about a category or a rival and see what people in many subreddits want.</li><li><strong>Built for this job.</strong> The Starter plan card says "Features people ask for, from real threads".</li><li><strong>Works where you work.</strong> Use the web chat, or Claude Code and Cursor with a Starter key.</li><li><strong>No Reddit key.</strong> RedCopilot handles the Reddit side.</li></ul>
+
+<p>Plans: Free: $0, try chatting free. Starter: $19 a month, higher daily limits, plus an MCP key. Pro: $49 a month, unlimited chats (fair use) in the web chat, ChatGPT, Claude and Cursor.</p>
+
+<h2 id="what-mistakes-skew-a-feature-request-tracker">What mistakes skew a feature request tracker?</h2>
+
+<p>The main mistakes are counting one loud thread as many, changing the score formula and never closing rows. Merge before you count. Keep the formula fixed for a quarter. Mark rows "shipped" and tell users.</p>
+
+<p>Never seed requests yourself with fake posts. The <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a> ban content manipulation, and seeded data lies to your own roadmap.</p>
+
+<p>Back to roadmap week. With a tally table, calendar sync and bulk export each have a score and links, and the third request has a row too. Build your first list today: try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="are-upvotes-a-fair-way-to-rank-feature-requests">Are upvotes a fair way to rank feature requests?</h3>
+
+<p>They are one fair signal, not the only one. Upvotes show agreement among readers. Thread count shows how widespread the need is. Use both, then add your own revenue and effort data.</p>
+
+<h3 id="should-we-tell-reddit-users-when-we-ship-their-request">Should we tell Reddit users when we ship their request?</h3>
+
+<p>Yes, where the subreddit's rules allow a brand reply. Reply in the original thread from a named brand account. Check that account with the free <a href="https://certifiedkarma.com/tools/account-health-check/" target="_blank" rel="noopener">account health check</a>.</p>
+
+<h3 id="can-redcopilot-keep-the-tally-table-up-to-date-for-us">Can RedCopilot keep the tally table up to date for us?</h3>
+
+<p>RedCopilot finds the requests from real threads whenever you ask. For a tally table kept up to date for you, ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="how-often-should-a-pm-update-the-tracker">How often should a PM update the tracker?</h3>
+
+<p>Once a week for new threads, once a month for scores. The Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-customer-research" target="_blank" rel="noopener">Reddit customer research</a> has more on reading threads.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://www.atlassian.com/agile/product-management/prioritization-framework" target="_blank" rel="noopener">Prioritization frameworks (Atlassian)</a></li><li><a href="https://linear.app/docs/customer-requests" target="_blank" rel="noopener">Customer Requests (Linear Docs)</a></li><li><a href="https://linear.app/docs/triage" target="_blank" rel="noopener">Triage (Linear Docs)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-feature-request-tracking">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-feature-request-tracking/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-feature-request-tracking/">https://redcopilot.certifiedkarma.com/blog/reddit-feature-request-tracking/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

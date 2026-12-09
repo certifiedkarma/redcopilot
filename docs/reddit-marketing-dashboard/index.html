@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Reddit Marketing Dashboard in Looker Studio (2026) | RedCopilot guides</title>
+<meta name="description" content="Build a Reddit marketing dashboard in Looker Studio with GA4 and Google Sheets: 8 tiles and the data source for each. RedCopilot fills the Reddit side.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-marketing-dashboard/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build a Reddit Marketing Dashboard in Looker Studio (2026) | RedCopilot guides">
+<meta property="og:description" content="Build a Reddit marketing dashboard in Looker Studio with GA4 and Google Sheets: 8 tiles and the data source for each. RedCopilot fills the Reddit side.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-marketing-dashboard/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Build a Reddit Marketing Dashboard in Looker Studio (2026)</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Build it in Looker Studio with two sources: GA4 for Reddit sessions and signups, and a Google Sheet for mentions, share of voice, top threads, post reach, sentiment and cost. Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard&amp;utm_content=answer">RedCopilot</a> by Certified Karma each week to find the threads and mentions that go into the Sheet, then schedule the dashboard as a PDF.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>It is Monday, and your boss asks: "Is Reddit working for us?" You open GA4 in one tab, a sheet of threads in another and a notes file of mentions in a third. Three places, and still no single answer you can show.</p>
+
+<p>A Reddit marketing dashboard puts all of it on one page. Build it in Looker Studio with GA4 and a Google Sheet, and use <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">RedCopilot</a> each week to find the mentions and threads that feed the Sheet.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-before-you-build-a-reddit-marketing-dashboard">What do you need before you build a Reddit marketing dashboard?</h2>
+
+<p>You need four things, all free to start:</p>
+
+<ul><li><strong>A GA4 property</strong> where you have at least "Read & Analyze" access. Google lists that as the minimum for the Looker Studio connector (<a href="https://docs.cloud.google.com/looker/docs/studio/connect-to-google-analytics" target="_blank" rel="noopener">Google Analytics connector docs</a>).</li><li><strong>Reddit links tagged with UTM parameters</strong>, so GA4 can tell Reddit apart. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">Reddit UTM tracking</a> post has the naming table.</li><li><strong>A Google Sheet</strong> for the Reddit side: mentions, threads, sentiment and cost.</li><li><strong>RedCopilot</strong> to find what goes into that Sheet each week.</li></ul>
+
+<p>Try it now: ask RedCopilot "What did people in r/analytics say about Looker Studio this month?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="which-8-tiles-should-the-dashboard-show">Which 8 tiles should the dashboard show?</h2>
+
+<p>Show eight tiles: two from GA4 and six from your Sheet. Each tile answers one question your boss will ask.</p>
+
+<div class="tbl"><table><thead><tr><th>#</th><th>Tile</th><th>Question it answers</th><th>Data source</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="Tile"><strong>Reddit sessions</strong></td><td data-label="Question it answers">Did Reddit send visitors?</td><td data-label="Data source">GA4, Reddit channel</td></tr><tr><td data-label="#">2</td><td data-label="Tile"><strong>Signups from Reddit</strong></td><td data-label="Question it answers">Did those visitors act?</td><td data-label="Data source">GA4, your signup event</td></tr><tr><td data-label="#">3</td><td data-label="Tile"><strong>Mentions</strong></td><td data-label="Question it answers">How often were we named?</td><td data-label="Data source">Sheet, weekly count from RedCopilot</td></tr><tr><td data-label="#">4</td><td data-label="Tile"><strong>Share of voice</strong></td><td data-label="Question it answers">How do we compare to rivals?</td><td data-label="Data source">Sheet, calculated field</td></tr><tr><td data-label="#">5</td><td data-label="Tile"><strong>Top threads</strong></td><td data-label="Question it answers">Which threads mattered?</td><td data-label="Data source">Sheet, from RedCopilot</td></tr><tr><td data-label="#">6</td><td data-label="Tile"><strong>Post reach</strong></td><td data-label="Question it answers">How did our own posts do?</td><td data-label="Data source">Sheet, views and upvote rate from Reddit Pro</td></tr><tr><td data-label="#">7</td><td data-label="Tile"><strong>Sentiment</strong></td><td data-label="Question it answers">Was the talk good or bad?</td><td data-label="Data source">Sheet, tagged by you</td></tr><tr><td data-label="#">8</td><td data-label="Tile"><strong>Cost</strong></td><td data-label="Question it answers">What did Reddit cost us?</td><td data-label="Data source">Sheet, tools, ads and hours</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-marketing-dashboard-1.png" alt="Wireframe of the eight tile Reddit marketing dashboard layout" width="640" height="260" loading="lazy"><figcaption>Two GA4 tiles on top left, six Sheet tiles fed each week.</figcaption></figure>
+
+<h2 id="how-do-you-set-up-the-google-sheet">How do you set up the Google Sheet?</h2>
+
+<p>Make one tab per kind of row, each with one header row. Google's docs say "The header row must be a single row" and "All cells within a column should be of the same type" (<a href="https://docs.cloud.google.com/looker/docs/studio/connect-to-google-sheets" target="_blank" rel="noopener">Google Sheets connector docs</a>).</p>
+
+<p>Use these tabs:</p>
+
+<ul><li><strong>mentions:</strong> week, brand, count. One row per brand per week, for you and each rival.</li><li><strong>threads:</strong> date, subreddit, title, link, sentiment, note.</li><li><strong>posts:</strong> date, subreddit, views, upvote rate.</li><li><strong>cost:</strong> month, item, amount.</li></ul>
+
+<p>Keep dates as real dates and numbers as numbers. A stray word in a number column breaks the tile.</p>
+
+<p><strong>The RedCopilot way:</strong> each Friday, ask "How many threads named us, and each rival, this week?" and add one row per brand.</p>
+
+<h2 id="how-do-you-connect-ga4-to-looker-studio">How do you connect GA4 to Looker Studio?</h2>
+
+<p>Add GA4 as a data source, then filter it to Reddit. Google's steps: start a new data source, choose the Google Analytics connector, pick the account and property, then connect.</p>
+
+<p>Then make sure GA4 has a Reddit channel. Without one, Reddit clicks can be spread across Referral, Organic Social and Direct. Build a custom channel group with a "Reddit" channel first in the list. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">UTM tracking guide</a> has the exact rule. Certified Karma's <a href="https://certifiedkarma.com/blog/reddit-analytics-tracking" target="_blank" rel="noopener">Reddit analytics guide</a> covers what else to track.</p>
+
+<h2 id="how-do-you-connect-the-sheet">How do you connect the Sheet?</h2>
+
+<p>In Looker Studio, click Create, then Data source, then choose Google Sheets. Pick the spreadsheet and the worksheet, then click Connect. Repeat once per tab.</p>
+
+<p>Add one calculated field for share of voice: your mentions divided by the mentions of you plus all rivals. Show it as a percent.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-marketing-dashboard-2.png" alt="Diagram of the share of voice formula with clearly marked example numbers" width="640" height="210" loading="lazy"><figcaption>Share of voice as one calculated field. The numbers are a made-up example.</figcaption></figure>
+
+<h2 id="how-do-you-build-the-8-tiles">How do you build the 8 tiles?</h2>
+
+<p>Use a scorecard for single numbers and a table for lists. Sessions, signups, mentions, share of voice and cost are scorecards with a compare-to-last-month line. Top threads is a table with link, subreddit and sentiment. Post reach and sentiment work well as small bar charts.</p>
+
+<p>For post reach, copy numbers from your own posts. Reddit Pro has a Performance tab with views and upvote rate for your posts, as our <a href="https://certifiedkarma.com/blog/what-is-reddit-pro" target="_blank" rel="noopener">Reddit Pro guide</a> explains, and Reddit's own <a href="https://www.business.reddit.com/pro" target="_blank" rel="noopener">Reddit Pro page</a> says it is free.</p>
+
+<p>For cost, add each tool plan, your hours and any ad spend. If you run ads, take the spend figure from your <a href="https://www.business.reddit.com/advertise" target="_blank" rel="noopener">Reddit Ads</a> account.</p>
+
+<h2 id="how-do-you-fill-the-sheet-each-week">How do you fill the Sheet each week?</h2>
+
+<p>Set aside a short Friday session for three RedCopilot questions:</p>
+
+<ol><li>"How many threads named us, [rival A] and [rival B] this week?" goes into <strong>mentions</strong>.</li><li>"Which 5 threads about us got the most replies this week?" goes into <strong>threads</strong>.</li><li>"Was the tone in each of those threads positive, neutral or negative?" helps you tag <strong>sentiment</strong>. Read each thread yourself before you save the tag.</li></ol>
+
+<p>RedCopilot reads public Reddit data and never logs in to your Reddit account, so this is safe to run every week. Want the Sheet filled for you? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="how-do-you-share-the-dashboard">How do you share the dashboard?</h2>
+
+<p>Schedule it as a PDF. Click Share, then Schedule delivery. Google's docs say the email comes with the report attached as a PDF, for up to 50 recipients (<a href="https://docs.cloud.google.com/looker/docs/studio/schedule-automatic-report-delivery" target="_blank" rel="noopener">schedule delivery docs</a>). Pick monthly for most bosses.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-marketing-dashboard-3.png" alt="Data flow from GA4 and Google Sheets into Looker Studio and out as a PDF" width="640" height="200" loading="lazy"><figcaption>Two sources in, one scheduled PDF out.</figcaption></figure>
+
+<h2 id="what-mistakes-make-a-reddit-dashboard-useless">What mistakes make a Reddit dashboard useless?</h2>
+
+<p>Three mistakes show up again and again:</p>
+
+<ol><li><strong>Untagged links.</strong> Without UTM tags, the sessions tile undercounts Reddit.</li><li><strong>Counting comments as mentions.</strong> One busy thread then looks like a wave.</li><li><strong>No cost tile.</strong> Without cost, nobody can tell if Reddit is worth the time.</li></ol>
+
+<p>Back to Monday morning: next time your boss asks if Reddit works, send one link. For the written version, use our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-marketing-report-template?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">Reddit marketing report template</a>. Start filling your Sheet today by asking your first mentions question in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">RedCopilot web chat</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-looker-studio-pull-data-straight-from-reddit">Can Looker Studio pull data straight from Reddit?</h3>
+
+<p>The simple route is GA4 for traffic and a Google Sheet for the Reddit side, filled each week with RedCopilot answers.</p>
+
+<h3 id="how-often-should-i-update-the-sheet">How often should I update the Sheet?</h3>
+
+<p>Once a week. Friday works well, because the week's threads have had time to collect replies.</p>
+
+<h3 id="do-i-need-looker-studio-pro-for-this-dashboard">Do I need Looker Studio Pro for this dashboard?</h3>
+
+<p>No. Google's docs describe email delivery of a scheduled PDF for a standard report, and GA4 and Sheets both have connectors.</p>
+
+<h3 id="what-is-a-good-share-of-voice-on-reddit">What is a good share of voice on Reddit?</h3>
+
+<p>There is no fixed number. Track the trend: a share that grows month over month means more people name you than before. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-share-of-voice?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard" target="_blank" rel="noopener">share of voice guide</a> explains more.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://docs.cloud.google.com/looker/docs/studio/connect-to-google-analytics" target="_blank" rel="noopener">Looker Studio: connect to Google Analytics</a></li><li><a href="https://docs.cloud.google.com/looker/docs/studio/connect-to-google-sheets" target="_blank" rel="noopener">Looker Studio: connect to Google Sheets</a></li><li><a href="https://docs.cloud.google.com/looker/docs/studio/schedule-automatic-report-delivery" target="_blank" rel="noopener">Looker Studio: schedule automatic report delivery</a></li><li><a href="https://www.business.reddit.com/pro" target="_blank" rel="noopener">Reddit Pro (Reddit, Inc.)</a></li><li><a href="https://www.business.reddit.com/advertise" target="_blank" rel="noopener">Reddit Ads (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-marketing-dashboard">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-marketing-dashboard/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-marketing-dashboard/">https://redcopilot.certifiedkarma.com/blog/reddit-marketing-dashboard/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

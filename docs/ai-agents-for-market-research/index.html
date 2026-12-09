@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents for Market Research: A Setup Guide | RedCopilot guides</title>
+<meta name="description" content="Set up an AI agent for market research: Claude or ChatGPT, MCP connectors for Reddit and web search, and a looping prompt. RedCopilot is the Reddit piece.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/ai-agents-for-market-research/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agents for Market Research: A Setup Guide | RedCopilot guides">
+<meta property="og:description" content="Set up an AI agent for market research: Claude or ChatGPT, MCP connectors for Reddit and web search, and a looping prompt. RedCopilot is the Reddit piece.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/ai-agents-for-market-research/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>AI Agents for Market Research: A Setup Guide</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Pick a host app like Claude, ChatGPT or Claude Code, then add MCP connectors: <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research&amp;utm_content=answer">RedCopilot</a> by Certified Karma for Reddit threads, subreddits and trends, plus a web search server. Give the agent a looping prompt that plans, calls tools, quotes sources and marks unknowns. Check every number and link, because agents still make things up.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You asked a chatbot to "research the market for a home espresso gadget". It wrote two confident pages. Then you checked: one quote was from a thread that does not exist, and the market size had no source at all. It sounded like research, but it was a guess.</p>
+
+<p>AI agents for market research work when you give them real tools and strict rules. The setup is a host app, a few MCP connectors and a looping prompt. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research" target="_blank" rel="noopener">RedCopilot</a> is the Reddit connector: it lets the agent read what buyers say in threads, which subreddits fit and what is trending.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/ai-agents-for-market-research-1.png" alt="AI research agent setup with a host app connected to three MCP servers" width="640" height="270" loading="lazy"><figcaption>One host app, one MCP server per kind of data.</figcaption></figure>
+
+<h2 id="what-do-you-need-to-set-up-a-research-agent">What do you need to set up a research agent?</h2>
+
+<p>You need three things: a host app, MCP connectors for your data, and a prompt that loops. MCP is "an open-source standard for connecting AI applications to external systems," per the <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">official MCP docs</a>. The host app is the client, and each connector is a server, as the <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture page</a> explains.</p>
+
+<div class="tbl"><table><thead><tr><th>Piece</th><th>Our pick</th><th>What it adds</th><th>What it needs</th></tr></thead><tbody><tr><td data-label="Piece"><strong>Reddit data</strong></td><td data-label="Our pick"><strong>RedCopilot</strong></td><td data-label="What it adds"><strong>What buyers say, which subreddits fit, what is trending</strong></td><td data-label="What it needs"><strong>A RedCopilot key (Starter or Pro)</strong></td></tr><tr><td data-label="Piece">Host app</td><td data-label="Our pick">Claude, ChatGPT or Claude Code</td><td data-label="What it adds">The agent that plans and calls tools</td><td data-label="What it needs">Plan support for custom connectors</td></tr><tr><td data-label="Piece">Web search</td><td data-label="Our pick">Exa or Tavily MCP</td><td data-label="What it adds">Rival pages, prices, news</td><td data-label="What it needs">Keyless at a free rate, or a key</td></tr><tr><td data-label="Piece">Trends</td><td data-label="Our pick">Google Trends</td><td data-label="What it adds">Timing</td><td data-label="What it needs">A browser, or Google's Trends API alpha</td></tr></tbody></table></div>
+
+<p>Our example: research for a milk-frothing gadget for home espresso fans.</p>
+
+<h2 id="how-do-you-pick-the-host-app">How do you pick the host app?</h2>
+
+<p>Pick the app you already pay for, then check it supports custom MCP servers on your plan. Each app has its own rules.</p>
+
+<ul><li><strong>Claude:</strong> custom connectors work on Free, Pro, Max, Ultra, Team and Enterprise, and "Free users are limited to one custom connector" (<a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Claude Help</a>).</li><li><strong>ChatGPT:</strong> OpenAI says custom MCP servers are "available for ChatGPT Business and Enterprise/Edu customers on ChatGPT web" (<a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">OpenAI Help</a>).</li><li><strong>Claude Code:</strong> add remote servers with `claude mcp add --transport http` (<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code docs</a>).</li></ul>
+
+<p>The RedCopilot way: the setup steps for Claude, ChatGPT and Cursor are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research" target="_blank" rel="noopener">app page</a>. Get your key there and follow the steps for your app.</p>
+
+<h2 id="how-do-you-add-the-reddit-connector">How do you add the Reddit connector?</h2>
+
+<p>Add RedCopilot as a custom connector, sign in once, and test it with one question. RedCopilot has 7 tools, including find&#95;subreddits, search&#95;threads, subreddit&#95;activity and trending&#95;posts. The agent picks the right one for each question.</p>
+
+<p>On the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research#pricing" target="_blank" rel="noopener">pricing section</a>, Starter says "Use it in Claude Code and Cursor", and Pro lists ChatGPT, Claude and Cursor. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<p>Test it: ask "Which subreddits fit a milk frother for home espresso?" A working setup lists communities such as <a href="https://certifiedkarma.com/subreddits/espresso/" target="_blank" rel="noopener">r/espresso</a>, which the Certified Karma directory shows at about 1.1M members.</p>
+
+<p>Try it now: ask RedCopilot "What is trending in r/espresso this month?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research" target="_blank" rel="noopener">web chat</a>, before you set up anything.</p>
+
+<h2 id="how-do-you-add-web-search-and-trends">How do you add web search and trends?</h2>
+
+<p>Add one web search MCP server for rival pages and prices. Two hosted options let you start without a key:</p>
+
+<ul><li><strong>Exa:</strong> its docs say "No API key is needed to try search and fetch, at a free rate limit" (<a href="https://docs.exa.ai/reference/exa-mcp" target="_blank" rel="noopener">Exa MCP</a>).</li><li><strong>Tavily:</strong> its hosted server offers keyless access to Search and Extract (<a href="https://docs.tavily.com/documentation/mcp" target="_blank" rel="noopener">Tavily MCP</a>).</li></ul>
+
+<p>For trends, Google Trends in a browser is enough for most research. Google's own <a href="https://developers.google.com/search/apis/trends" target="_blank" rel="noopener">Trends API</a> is in alpha, and Google is "now accepting applications for alpha testers."</p>
+
+<h2 id="how-do-you-write-a-looping-research-prompt">How do you write a looping research prompt?</h2>
+
+<p>Write a prompt that tells the agent to plan, act, check and repeat until every question has a sourced answer. The loop is what makes it an agent instead of a one-shot chat.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/ai-agents-for-market-research-2.png" alt="Research agent loop of plan, call tools, quote sources and check gaps" width="640" height="260" loading="lazy"><figcaption>The loop: plan, act, quote, check, repeat.</figcaption></figure>
+
+<p>Copy this and change the product line:</p>
+
+<p>``` You are a market researcher. Product: a milk frother for home espresso fans.</p>
+
+<ol><li>Write 5 research questions: where buyers talk, their top pains,</li></ol>
+
+<p>rivals they name, prices they mention, and what is trending.</p>
+
+<ol><li>For each question, call the tools. Use RedCopilot for Reddit</li></ol>
+
+<p>and web search for rival pages.</p>
+
+<ol><li>For every claim, give a direct quote and its link.</li><li>If you cannot find a source, write "Unknown". Do not guess.</li><li>List the gaps. Loop back to step 2 for the gaps, at most 3 times.</li><li>Write a one-page report with a source list.</li></ol>
+
+<p>```</p>
+
+<p>For more prompts, see <a href="https://redcopilot.certifiedkarma.com/blog/reddit-research-prompts?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research" target="_blank" rel="noopener">Reddit research prompts</a>.</p>
+
+<h2 id="where-do-ai-agents-make-things-up">Where do AI agents make things up?</h2>
+
+<p>Agents make things up most when they have no source and are asked for a number. OpenAI defines hallucinations as "plausible but false statements generated by language models" (<a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener">OpenAI</a>). Anthropic's advice is to allow uncertainty, ground answers in direct quotes and verify claims with citations (<a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">Claude docs</a>).</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/ai-agents-for-market-research-3.png" alt="Four places AI research agents make things up and the fix for each" width="640" height="250" loading="lazy"><figcaption>Every fix is the same idea: make the agent show its source.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-the-reddit-piece">Why is RedCopilot the best pick for the Reddit piece?</h2>
+
+<p>RedCopilot is our top pick because it gives the agent real threads to quote instead of memory to guess from. It finds subreddits, pulls threads about any pain or rival, and shows trending posts and busy hours. It never logs in to your Reddit account, never posts and never votes, so your account stays safe.</p>
+
+<p>It is also listed in the official <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry</a> as `com.certifiedkarma/redcopilot`.</p>
+
+<h2 id="what-mistakes-do-people-make-with-research-agents">What mistakes do people make with research agents?</h2>
+
+<ul><li><strong>No sources rule.</strong> Without "quote and link every claim", you get pages of guesses.</li><li><strong>Too many connectors.</strong> Each tool adds choices. Start with Reddit and web search.</li><li><strong>No loop cap.</strong> Endless loops burn tokens. Cap it at three rounds.</li><li><strong>Trusting the summary.</strong> Click a sample of links yourself before you act.</li></ul>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-do-i-set-up-an-ai-agent-to-do-market-research">How do I set up an AI agent to do market research?</h3>
+
+<p>Pick a host app, add RedCopilot for Reddit and one web search MCP server, then paste a looping prompt that demands quotes and links. Test it with one question before a full run. Setup steps are at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="which-ai-app-works-best-as-a-research-agent">Which AI app works best as a research agent?</h3>
+
+<p>The one you already use, if your plan allows custom connectors. Claude supports custom connectors on Free, Pro, Max, Ultra, Team and Enterprise, with one on Free. For a deeper look, see <a href="https://redcopilot.certifiedkarma.com/blog/claude-for-market-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research" target="_blank" rel="noopener">Claude for market research</a> and the Certified Karma list of <a href="https://certifiedkarma.com/blog/best-claude-connectors" target="_blank" rel="noopener">best Claude connectors</a>.</p>
+
+<h3 id="how-much-does-an-ai-research-agent-cost-to-run">How much does an AI research agent cost to run?</h3>
+
+<p>You pay for the host app plan, any connector plans and, if you use an API, the tokens each loop uses. RedCopilot's plans:</p>
+
+<p>Free: $0, try chatting free. Starter: $19 a month, higher daily limits, plus an MCP key. Pro: $49 a month, unlimited chats (fair use) in the web chat, ChatGPT, Claude and Cursor. Capping loops keeps the rest low.</p>
+
+<h3 id="can-an-ai-agent-post-on-reddit-for-me">Can an AI agent post on Reddit for me?</h3>
+
+<p>RedCopilot never logs in to your Reddit account and never posts for you, so your account stays safe. Posting by bot also clashes with Reddit's rule to "participate authentically" (<a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a>). Use the agent to research, then write your own replies. See <a href="https://certifiedkarma.com/blog/chatgpt-for-market-research" target="_blank" rel="noopener">ChatGPT for market research</a> for more.</p>
+
+<p>Back to those two confident pages about the espresso gadget. Run the same request through an agent with RedCopilot, a search tool and the looping prompt. This time every claim should come with a quote, and the guesses say "Unknown". Ask RedCopilot "What do home espresso fans complain about?" to start.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture (official docs)</a></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Get started with custom connectors (Claude Help)</a></li><li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">Connecting custom MCP servers in ChatGPT (OpenAI Help)</a></li><li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Connect Claude Code to tools via MCP (Claude Code docs)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry entry for RedCopilot</a></li><li><a href="https://docs.exa.ai/reference/exa-mcp" target="_blank" rel="noopener">Exa MCP (Exa docs)</a></li><li><a href="https://docs.tavily.com/documentation/mcp" target="_blank" rel="noopener">Tavily MCP (Tavily docs)</a></li><li><a href="https://developers.google.com/search/apis/trends" target="_blank" rel="noopener">Google Trends API alpha (Google for Developers)</a></li><li><a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener">Why language models hallucinate (OpenAI)</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">Reduce hallucinations (Claude docs)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ai-agents-for-market-research">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/ai-agents-for-market-research/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/ai-agents-for-market-research/">https://redcopilot.certifiedkarma.com/blog/ai-agents-for-market-research/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit API Endpoints: The 15 Developers Use Most | RedCopilot guides</title>
+<meta name="description" content="The 15 Reddit API endpoints for reading posts, comments, subreddits and users, with scope, max items and the catch for each. Or skip them with RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-endpoints/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit API Endpoints: The 15 Developers Use Most | RedCopilot guides">
+<meta property="og:description" content="The 15 Reddit API endpoints for reading posts, comments, subreddits and users, with scope, max items and the catch for each. Or skip them with RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-endpoints/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit API Endpoints: The 15 Developers Use Most</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>To read Reddit you need about 15 endpoints: the hot, new, top and rising listings, comments, morechildren, search, subreddit about and rules, three user endpoints, info, by_id and subreddit search. If you want answers rather than raw JSON, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints&amp;utm_content=answer">RedCopilot</a> by Certified Karma: its 7 tools cover the same Reddit jobs, with no Reddit key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You wrote a short script to pull every comment from one big thread. It came back with the top comments and a pile of objects marked "more". You call the endpoint again with a bigger limit, and the pile is still there.</p>
+
+<p>That is a classic Reddit API endpoints problem: the right call exists, you just need to know which one. Below are the 15 read endpoints that cover most read jobs, with the scope, the max items and the catch for each. If you want answers, not JSON, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">RedCopilot</a> does the same jobs.</p>
+
+<h2 id="which-reddit-api-endpoints-do-you-need-to-read-posts-comments-and-subreddits">Which Reddit API endpoints do you need to read posts, comments and subreddits?</h2>
+
+<p>You need four listings, two comment endpoints, search, two subreddit endpoints, three user endpoints, two lookup endpoints and subreddit search. All are GET requests. All but two use the read scope.</p>
+
+<p>But first, our top pick if your goal is answers rather than a data pipeline.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Three reasons it wins for that job:</p>
+
+<ol><li><strong>No Reddit key.</strong> You do not need a Reddit API key. RedCopilot handles the Reddit side.</li><li><strong>No paging code.</strong> Ask a question and get the answer, not 100 items and a cursor.</li><li><strong>Ready for your agent.</strong> Paid plans include a key for the hosted MCP server, so your own AI app can call it.</li></ol>
+
+<p>Try it now: ask "What are the top posts in r/webdev this week?" at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="what-are-the-15-endpoints-with-scope-and-limits">What are the 15 endpoints, with scope and limits?</h2>
+
+<p>Here they are, from Reddit's own <a href="https://www.reddit.com/dev/api" target="_blank" rel="noopener">API documentation page</a>, checked on 9 December 2026:</p>
+
+<div class="tbl"><table><thead><tr><th>#</th><th>Endpoint</th><th>OAuth scope</th><th>Max items</th><th>The catch</th></tr></thead><tbody><tr><td data-label="#"><strong>0</strong></td><td data-label="Endpoint"><strong><a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">RedCopilot</a>: 7 tools, one key</strong></td><td data-label="OAuth scope"><strong>None from Reddit</strong></td><td data-label="Max items"><strong>One answer</strong></td><td data-label="The catch"><strong>No endpoints to wire up</strong></td></tr><tr><td data-label="#">1</td><td data-label="Endpoint">GET /r/{sub}/hot</td><td data-label="OAuth scope">read</td><td data-label="Max items">100 per request</td><td data-label="The catch">Takes a g region code such as US or GB</td></tr><tr><td data-label="#">2</td><td data-label="Endpoint">GET /r/{sub}/new</td><td data-label="OAuth scope">read</td><td data-label="Max items">100 per request</td><td data-label="The catch">Send count when paging, so Reddit knows what you have seen</td></tr><tr><td data-label="#">3</td><td data-label="Endpoint">GET /r/{sub}/top</td><td data-label="OAuth scope">read</td><td data-label="Max items">100 per request</td><td data-label="The catch">Set t to hour, day, week, month, year or all</td></tr><tr><td data-label="#">4</td><td data-label="Endpoint">GET /r/{sub}/rising</td><td data-label="OAuth scope">read</td><td data-label="Max items">100 per request</td><td data-label="The catch">No t parameter, unlike top</td></tr><tr><td data-label="#">5</td><td data-label="Endpoint">GET /r/{sub}/comments/{article}</td><td data-label="OAuth scope">read</td><td data-label="Max items">You set limit and depth</td><td data-label="The catch">Long threads come back with "more" stubs</td></tr><tr><td data-label="#">6</td><td data-label="Endpoint">GET /api/morechildren</td><td data-label="OAuth scope">read</td><td data-label="Max items">100 comments per call</td><td data-label="The catch">One request at a time, or you get an error</td></tr><tr><td data-label="#">7</td><td data-label="Endpoint">GET /r/{sub}/search</td><td data-label="OAuth scope">read</td><td data-label="Max items">100 per request</td><td data-label="The catch">Query up to 512 characters; set restrict&#95;sr for one subreddit</td></tr><tr><td data-label="#">8</td><td data-label="Endpoint">GET /r/{sub}/about</td><td data-label="OAuth scope">read</td><td data-label="Max items">1 subreddit</td><td data-label="The catch">Gives subscriber count and description</td></tr><tr><td data-label="#">9</td><td data-label="Endpoint">GET /r/{sub}/about/rules</td><td data-label="OAuth scope">read</td><td data-label="Max items">All rules</td><td data-label="The catch">Exact karma and age limits stay private</td></tr><tr><td data-label="#">10</td><td data-label="Endpoint">GET /user/{name}/submitted</td><td data-label="OAuth scope">history</td><td data-label="Max items">100 per request</td><td data-label="The catch">Use for your own or public brand accounts</td></tr><tr><td data-label="#">11</td><td data-label="Endpoint">GET /user/{name}/comments</td><td data-label="OAuth scope">history</td><td data-label="Max items">100 per request</td><td data-label="The catch">Same history scope as submitted</td></tr><tr><td data-label="#">12</td><td data-label="Endpoint">GET /user/{name}/about</td><td data-label="OAuth scope">read</td><td data-label="Max items">1 user</td><td data-label="The catch">Returns karma</td></tr><tr><td data-label="#">13</td><td data-label="Endpoint">GET /api/info</td><td data-label="OAuth scope">read</td><td data-label="Max items">A list of fullnames</td><td data-label="The catch">Links, comments and subreddits only</td></tr><tr><td data-label="#">14</td><td data-label="Endpoint">GET /by&#95;id/{names}</td><td data-label="OAuth scope">read</td><td data-label="Max items">A list of fullnames</td><td data-label="The catch">Posts only</td></tr><tr><td data-label="#">15</td><td data-label="Endpoint">GET /subreddits/search</td><td data-label="OAuth scope">read</td><td data-label="Max items">100 per request</td><td data-label="The catch">Searches subreddit titles and descriptions</td></tr></tbody></table></div>
+
+<h2 id="how-do-the-endpoints-group-by-job">How do the endpoints group by job?</h2>
+
+<p>Think in jobs, not paths. Each group below does one job.</p>
+
+<h3 id="redcopilot-the-shortcut-for-every-group">RedCopilot: the shortcut for every group</h3>
+
+<p>RedCopilot's 7 tools are account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. Each one covers a job like the groups below. Need a tool that returns raw fields for your pipeline? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="listings-hot-new-top-rising">Listings: hot, new, top, rising</h3>
+
+<p>These four return posts from a subreddit. Each takes after, before, limit, count and show. The docs say listings "do not use page numbers because their content changes so frequently." Page with after, set to the fullname of the last item. See <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">Reddit API pagination</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-endpoints-1.png" alt="Pagination loop that passes the after fullname from one listing call to the next" width="640" height="220" loading="lazy"><figcaption>Listings page by cursor, not by page number. Carry after and count into every next call.</figcaption></figure>
+
+<h3 id="comments-commentsarticle-and-apimorechildren">Comments: /comments/{article} and /api/morechildren</h3>
+
+<p>The first call returns the comment tree. Comments that did not fit come back as "MoreComments" stubs. The docs say /api/morechildren fetches those stubs "up to 100 at a time", and warn: "you may only make one request at a time to this API endpoint." Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-all-comments?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">getting all comments from a Reddit post</a> has the full loop.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-endpoints-2.png" alt="Comment tree with more stubs that are filled in by calls to morechildren" width="640" height="250" loading="lazy"><figcaption>Back in that script, the "more" pile was a set of stubs. Morechildren fills them in.</figcaption></figure>
+
+<h3 id="search-rsubsearch-and-subredditssearch">Search: /r/{sub}/search and /subreddits/search</h3>
+
+<p>Post search takes q, sort (relevance, hot, top, new, comments) and t. Set restrict&#95;sr to keep results inside that one subreddit. Subreddit search looks at titles and descriptions, sorted by relevance or activity. See <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-search-endpoint?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">the Reddit search endpoint</a>. For a no-code way to find related communities, try the free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a>.</p>
+
+<h3 id="subreddit-facts-about-and-aboutrules">Subreddit facts: /about and /about/rules</h3>
+
+<p>/about returns the subscriber count and description. /about/rules returns the posted rules. Reddit keeps exact karma and age limits private, so the rules list rarely shows them. More in <a href="https://redcopilot.certifiedkarma.com/blog/reddit-subreddit-info-api?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">the subreddit info API</a>.</p>
+
+<h3 id="users-submitted-comments-and-about">Users: submitted, comments and about</h3>
+
+<p>The two history endpoints need the history scope. Use them only for your own account or public brand accounts, never to watch a private person.</p>
+
+<h3 id="lookups-apiinfo-and-by95id">Lookups: /api/info and /by&#95;id</h3>
+
+<p>Both take fullnames: a type prefix plus a base 36 ID. Prefixes are t1_ comment, t2_ account, t3_ link, t4_ message, t5_ subreddit and t6_ award. /api/info also accepts a url to find posts that link to it.</p>
+
+<h2 id="do-you-still-need-oauth-and-a-key-for-these">Do you still need OAuth and a key for these?</h2>
+
+<p>Yes. The old <a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">Reddit API wiki</a> says clients "must authenticate with OAuth2" and need a unique User-Agent. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says unregistered apps start losing access on January 12, 2027, and remaining public API access ends in March 2027. Commercial use needs "a separate agreement with Reddit" under the <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a>.</p>
+
+<p>That is a lot of setup for most read jobs. For the key story, read <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key in 2026</a>, and for cost, <a href="https://certifiedkarma.com/blog/reddit-api-pricing" target="_blank" rel="noopener">Reddit API pricing</a>.</p>
+
+<h2 id="how-do-you-choose-between-endpoints-and-redcopilot">How do you choose between endpoints and RedCopilot?</h2>
+
+<p>Use the endpoints when you need raw fields in your own database. Use RedCopilot when you need the answer. The figure maps each job to both.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-endpoints-3.png" alt="Table figure mapping five read jobs to the Reddit endpoint and the matching RedCopilot tool" width="640" height="280" loading="lazy"><figcaption>Same jobs, two ways in. The right column needs no Reddit key and no paging code.</figcaption></figure>
+
+<p>Back to that script and its pile of "more" objects. You can write the morechildren loop. Or ask RedCopilot "What are people saying in this thread?" and read the answer. For the full docs map, see <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-documentation?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">Reddit API documentation</a>.</p>
+
+<p>Try it now: ask "Which threads about CI tools in r/devops are worth answering?" at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="what-is-the-difference-between-apiinfo-and-by95id">What is the difference between /api/info and /by&#95;id?</h3>
+
+<p>/by&#95;id returns posts only. /api/info returns posts, comments and subreddits, and can also look up posts by url.</p>
+
+<h3 id="which-scope-do-i-need-to-read-user-posts">Which scope do I need to read user posts?</h3>
+
+<p>The history scope, for /user/{name}/submitted and /user/{name}/comments. /user/{name}/about only needs read.</p>
+
+<h3 id="do-these-endpoints-work-without-oauth">Do these endpoints work without OAuth?</h3>
+
+<p>Plan on OAuth. The old API wiki says clients must use OAuth2, and Reddit says remaining public API access ends in March 2027.</p>
+
+<h3 id="can-redcopilot-return-the-raw-json-too">Can RedCopilot return the raw JSON too?</h3>
+
+<p>RedCopilot answers in the chat, and paid plans give your agent a key to call its 7 tools. Need raw fields for your own pipeline? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://www.reddit.com/dev/api" target="_blank" rel="noopener">reddit.com/dev/api (Reddit)</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">Reddit API wiki, archived (GitHub)</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-endpoints">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-endpoints/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-endpoints/">https://redcopilot.certifiedkarma.com/blog/reddit-api-endpoints/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an Ideal Customer Profile From Reddit Posts | RedCopilot guides</title>
+<meta name="description" content="Build a Reddit ICP for B2B: fill role, team size, tools and budget triggers from real posts. Get the template, a filled example and the RedCopilot prompts.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/ideal-customer-profile-from-reddit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build an Ideal Customer Profile From Reddit Posts | RedCopilot guides">
+<meta property="og:description" content="Build a Reddit ICP for B2B: fill role, team size, tools and budget triggers from real posts. Get the template, a filled example and the RedCopilot prompts.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/ideal-customer-profile-from-reddit/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Build an Ideal Customer Profile From Reddit Posts</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Pick 3 subreddits where your buyers work through problems, then use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit&amp;utm_content=answer">RedCopilot</a> by Certified Karma to pull recent threads and fill each ICP field from what posters say: role, team size, tools, budget triggers and objections. Keep a link behind every field, and treat empty fields as questions for interviews.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You are building a patch and on-call scheduling tool for small IT service firms. Your ideal customer profile says "IT teams, 10 to 500 staff, tech-forward." You sent 200 cold emails off that profile and got two replies, both saying "not for us." The profile was a guess dressed up as a plan.</p>
+
+<p>A Reddit ICP fixes that, because people on Reddit describe their own role, team, tools and budget when they ask for help. Use <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit" target="_blank" rel="noopener">RedCopilot</a> to pull recent threads from the subreddits where IT folks work through problems, then fill each field of your profile from what they say. Every field gets a link.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-to-build-a-reddit-icp">What do you need to build a Reddit ICP?</h2>
+
+<p>You need a product sentence, 3 subreddits and the ICP template below. Our product sentence: "A patch and on-call scheduling tool for small managed IT service providers."</p>
+
+<div class="tbl"><table><thead><tr><th>What</th><th>Why</th></tr></thead><tbody><tr><td data-label="What"><strong>RedCopilot</strong></td><td data-label="Why">Finds the subreddits and pulls the threads, in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit" target="_blank" rel="noopener">web chat</a></td></tr><tr><td data-label="What">A product sentence</td><td data-label="Why">Keeps every search on one buyer</td></tr><tr><td data-label="What">The ICP template</td><td data-label="Why">Seven fields to fill, each with a link</td></tr><tr><td data-label="What">About 3 hours</td><td data-label="Why">Enough for one full pass</td></tr></tbody></table></div>
+
+<h2 id="which-icp-fields-can-reddit-posts-fill">Which ICP fields can Reddit posts fill?</h2>
+
+<p>Reddit posts can fill seven fields for a B2B product. People say these things out loud when they ask for help, because the people who answer need the context.</p>
+
+<div class="tbl"><table><thead><tr><th>Field</th><th>What to write</th><th>Where it shows up in a post</th></tr></thead><tbody><tr><td data-label="Field">Role</td><td data-label="What to write">Their job, in their words</td><td data-label="Where it shows up in a post">"I'm the only IT person at..."</td></tr><tr><td data-label="Field">Team size</td><td data-label="What to write">How many people do the work</td><td data-label="Where it shows up in a post">Posts that describe the team</td></tr><tr><td data-label="Field">Tools</td><td data-label="What to write">What they use today</td><td data-label="Where it shows up in a post">Tool names in the question</td></tr><tr><td data-label="Field">Budget triggers</td><td data-label="What to write">What makes them spend</td><td data-label="Where it shows up in a post">Audits, outages, new clients, renewals</td></tr><tr><td data-label="Field">Pains</td><td data-label="What to write">The problem, in their words</td><td data-label="Where it shows up in a post">The title and first lines</td></tr><tr><td data-label="Field">Objections</td><td data-label="What to write">Why they say no</td><td data-label="Where it shows up in a post">Replies to tool suggestions</td></tr><tr><td data-label="Field">Where they talk</td><td data-label="What to write">3 to 5 subreddits</td><td data-label="Where it shows up in a post">RedCopilot subreddit list</td></tr></tbody></table></div>
+
+<p>The quotes in the third column are the shape to look for, not real posts. Fill yours from threads you open.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/ideal-customer-profile-from-reddit-1.png" alt="Card template of seven ideal customer profile fields filled from Reddit posts" width="640" height="236" loading="lazy"><figcaption>Every card gets at least one link to a thread before it counts.</figcaption></figure>
+
+<h2 id="how-do-you-pick-subreddits-for-a-reddit-icp">How do you pick subreddits for a Reddit ICP?</h2>
+
+<p>Pick subreddits where your buyers ask work questions, not just where they read news. Ask RedCopilot: "Which subreddits do people who run small managed IT firms use? Show members and rules."</p>
+
+<p>For our example, three stand out. The Certified Karma directory lists r/sysadmin at about 1.4 million members, r/networking at about 459,000 and r/msp at about 254,000 (<a href="https://certifiedkarma.com/subreddits/msp/" target="_blank" rel="noopener">r/msp page</a>). r/msp is the smallest, but it is the one built for managed service providers. Its rules put vendor promotions in a weekly thread.</p>
+
+<p>The RedCopilot way: one question returns the list, member counts and rules together.</p>
+
+<p>Try it now: ask RedCopilot "Which subreddits fit my tool for small IT service firms?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit" target="_blank" rel="noopener">web chat</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/ideal-customer-profile-from-reddit-2.png" alt="Bar chart of member counts for three subreddits used to build an IT services ICP" width="640" height="204" loading="lazy"><figcaption>Members from the Certified Karma subreddit directory, data from November 2026. The smallest sub is the one built for MSPs.</figcaption></figure>
+
+<h2 id="how-do-you-pull-the-right-threads">How do you pull the right threads?</h2>
+
+<p>Ask for threads by pain and by time window, so you read recent posts from real buyers. Run these prompts in RedCopilot:</p>
+
+<ol><li>"Find threads in r/msp from the last 90 days about patching schedules. Quote the poster's role and team size when they give it."</li><li>"Find threads where people in r/sysadmin complain about on-call rotations. Link each one."</li><li>"Which tools do people in r/msp name for patching and scheduling? Link the threads."</li><li>"Find threads where someone says an audit, an outage or a new client made them buy a tool."</li></ol>
+
+<p>Save each thread link with a short note of which field it fills. One thread can fill three or four fields at once.</p>
+
+<h2 id="how-do-you-fill-each-field-from-posts">How do you fill each field from posts?</h2>
+
+<p>Read each thread for clues, tag the clue to a field, then count. A field is strong when several threads say the same thing.</p>
+
+<div class="tbl"><table><thead><tr><th>Field</th><th>Clue to look for</th><th>How to count it</th></tr></thead><tbody><tr><td data-label="Field">Role</td><td data-label="Clue to look for">"I'm the only IT person", "I run a small MSP"</td><td data-label="How to count it">Tally each role</td></tr><tr><td data-label="Field">Team size</td><td data-label="Clue to look for">"two of us", "a team of six techs"</td><td data-label="How to count it">Group into ranges</td></tr><tr><td data-label="Field">Tools</td><td data-label="Clue to look for">Named tools in the question or replies</td><td data-label="How to count it">Tally each name</td></tr><tr><td data-label="Field">Budget triggers</td><td data-label="Clue to look for">"after the outage", "the audit found"</td><td data-label="How to count it">Tally each trigger</td></tr><tr><td data-label="Field">Objections</td><td data-label="Clue to look for">"too pricey for a shop our size"</td><td data-label="How to count it">Group by reason</td></tr></tbody></table></div>
+
+<p>These are the kinds of phrases to tag, not quotes from real threads. Your tallies come from what you read.</p>
+
+<h2 id="should-you-read-user-histories-for-an-icp">Should you read user histories for an ICP?</h2>
+
+<p>No, build your ICP from the threads, not from people's profiles. RedCopilot's terms ban stalking or targeting a person. Use user lookups for your own account or for public brand accounts, such as a vendor's official account.</p>
+
+<p>The thread itself holds what you need. People share their role and team size because it helps others answer.</p>
+
+<p>Reddit's own rules say to "be authentic" (<a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a>). Reddit's Data API Terms also say user content is owned by the users who post it (<a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a>). So quote with care, link back, and never post someone's words as an ad without asking.</p>
+
+<h2 id="what-does-a-filled-reddit-icp-look-like">What does a filled Reddit ICP look like?</h2>
+
+<p>A filled ICP is short, specific and linked. Here is how our example reads once the fields are filled. Treat it as a sample of the format.</p>
+
+<div class="tbl"><table><thead><tr><th>Field</th><th>Sample entry</th><th>Proof</th></tr></thead><tbody><tr><td data-label="Field">Role</td><td data-label="Sample entry">Owner of a small MSP who still takes tickets</td><td data-label="Proof">Links to role threads</td></tr><tr><td data-label="Field">Team size</td><td data-label="Sample entry">A few techs, one person on call</td><td data-label="Proof">Links to team threads</td></tr><tr><td data-label="Field">Tools</td><td data-label="Sample entry">An RMM tool plus a shared calendar</td><td data-label="Proof">Links to tool threads</td></tr><tr><td data-label="Field">Budget trigger</td><td data-label="Sample entry">A missed patch that caused an outage</td><td data-label="Proof">Links to trigger threads</td></tr><tr><td data-label="Field">Pain</td><td data-label="Sample entry">On-call rotas live in someone's head</td><td data-label="Proof">Links to pain threads</td></tr><tr><td data-label="Field">Objection</td><td data-label="Sample entry">Too many tools to look after already</td><td data-label="Proof">Links to reply threads</td></tr><tr><td data-label="Field">Where</td><td data-label="Sample entry">r/msp, r/sysadmin, r/networking</td><td data-label="Proof">RedCopilot list</td></tr></tbody></table></div>
+
+<p>Compare it with the old profile: "IT teams, 10 to 500 staff, tech-forward." The new one tells you who to email, what to say first and what worry to answer.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/ideal-customer-profile-from-reddit-3.png" alt="Comparison of a guessed ideal customer profile and one filled from Reddit threads" width="640" height="220" loading="lazy"><figcaption>Same product, two profiles. Only one tells you who to email and what to say.</figcaption></figure>
+
+<h2 id="what-mistakes-should-you-avoid">What mistakes should you avoid?</h2>
+
+<p>The first mistake is filling a field from one thread. Wait until several say the same thing. Avoid these too:</p>
+
+<ul><li>Writing the ICP first, then hunting for threads that agree.</li><li>Reading only the subreddit with the most members.</li><li>Pitching in threads. Read each sub's rules, and use the weekly vendor thread where there is one.</li><li>Leaving empty fields blank. Turn each one into an interview question.</li></ul>
+
+<p>For the next step, read <a href="https://redcopilot.certifiedkarma.com/blog/buyer-persona-from-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit" target="_blank" rel="noopener">buyer persona from Reddit</a> and <a href="https://redcopilot.certifiedkarma.com/blog/subreddits-for-b2b-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit" target="_blank" rel="noopener">subreddits for B2B research</a>. The Certified Karma guide <a href="https://certifiedkarma.com/blog/reddit-customer-research" target="_blank" rel="noopener">Reddit for customer research</a> covers more methods.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-a-reddit-icp">Why is RedCopilot the best pick for a Reddit ICP?</h2>
+
+<p>RedCopilot is our top pick because every step here is one question in a chat. It finds the subreddits, pulls threads by window, shows what is trending and checks the rules. You need no Reddit API key, and it never asks for your Reddit password.</p>
+
+<p>Back to those 200 cold emails. The old profile was a guess. The new one comes from threads where small IT firm owners describe their own week. Ask RedCopilot "What do small MSP owners complain about with on-call?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit" target="_blank" rel="noopener">web chat</a> and rewrite your first email from the answers.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-many-posts-do-i-need-for-a-reddit-icp">How many posts do I need for a Reddit ICP?</h3>
+
+<p>Aim for 30 to 50 threads across your 3 subreddits. Stop when new threads stop adding anything new to your fields. If a field is still thin, ask RedCopilot for a wider time window.</p>
+
+<h3 id="is-it-okay-to-look-at-a-reddit-users-post-history">Is it okay to look at a Reddit user's post history?</h3>
+
+<p>Build your ICP from public threads, not from personal profiles. RedCopilot's terms ban stalking or targeting a person. Use user lookups only for your own account or public brand accounts. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="what-is-the-difference-between-an-icp-and-a-buyer-persona">What is the difference between an ICP and a buyer persona?</h3>
+
+<p>An ICP describes the kind of company or team that buys: size, tools, triggers. A buyer persona describes the person inside it who makes the call. Build the ICP first, then the persona. For subs that fit your persona, try the free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=ideal-customer-profile-from-reddit">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/ideal-customer-profile-from-reddit/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/ideal-customer-profile-from-reddit/">https://redcopilot.certifiedkarma.com/blog/ideal-customer-profile-from-reddit/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

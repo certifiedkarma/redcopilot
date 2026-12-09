@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit invalid_grant Error: Why Login Fails and Fixes | RedCopilot guides</title>
+<meta name="description" content="Reddit invalid_grant means the password or code you sent was refused. Fix 2FA, wrong passwords, app type and reused codes, or use RedCopilot with no login.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-invalid-grant/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit invalid_grant Error: Why Login Fails and Fixes | RedCopilot guides">
+<meta property="og:description" content="Reddit invalid_grant means the password or code you sent was refused. Fix 2FA, wrong passwords, app type and reused codes, or use RedCopilot with no login.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-invalid-grant/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit invalid_grant Error: Why Login Fails and Fixes</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>invalid_grant means Reddit refused the password or code you traded for a token. Common causes are two-factor login, a wrong password, a non-script app using password login, and an expired or reused code. For read-only data, switch to app-only auth. For marketing answers with no login, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant&amp;utm_content=answer">RedCopilot</a> by Certified Karma.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You set up a small script with your client id, secret, username and password. You run it and get `invalid&#95;grant error processing request`. You check the password three times. It is right. You still cannot log in.</p>
+
+<p>The Reddit API invalid&#95;grant error means Reddit refused the password or code you traded for a token. Below are five causes, the PRAW and raw HTTP fix for each, and when to drop the password entirely. If the script just tracks what people say, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant" target="_blank" rel="noopener">RedCopilot</a> answers and never asks for your Reddit password.</p>
+
+<h2 id="what-does-invalid95grant-mean-on-reddit">What does invalid&#95;grant mean on Reddit?</h2>
+
+<p>It means the "grant" part of your token request was not accepted. The OAuth standard, <a href="https://datatracker.ietf.org/doc/html/rfc6749#section-5.2" target="_blank" rel="noopener">RFC 6749</a>, defines it as a grant that "is invalid, expired" or revoked. A grant is your password, or a one-time code.</p>
+
+<p>Reddit's <a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 wiki</a> gives the code-flow meaning: "The `code` has expired or already been used." The <a href="https://praw.readthedocs.io/en/stable/getting_started/authentication.html" target="_blank" rel="noopener">PRAW authentication page</a> shows the error text you saw and says to "double-check your credentials".</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-invalid-grant-1.png" alt="Five causes of the Reddit invalid&#95;grant error matched to the fix for each" width="640" height="344" loading="lazy"><figcaption>Find your case on the left. The fix is on the right.</figcaption></figure>
+
+<p>The RedCopilot way: there is no grant to send. You ask, and RedCopilot handles the Reddit side.</p>
+
+<h2 id="what-do-you-need-to-check-first">What do you need to check first?</h2>
+
+<p>Have three facts ready:</p>
+
+<ul><li><strong>Your app type.</strong> Script, web app or installed app. It is on your app page.</li><li><strong>Whether your account uses two-factor login.</strong></li><li><strong>Which grant you send.</strong> `password`, `authorization&#95;code` or `client&#95;credentials`.</li></ul>
+
+<h2 id="cause-1-is-two-factor-login-turned-on">Cause 1: is two-factor login turned on?</h2>
+
+<p>With two-factor on, a plain password fails. PRAW's docs say: "A 2FA token can be used by joining it to the password with a colon."</p>
+
+<p>```python reddit = praw.Reddit( client&#95;id=CID, client&#95;secret=SECRET, username="yourname", password=f"{PASSWORD}:{otp&#95;code}", user&#95;agent="linux:com.yourname.bot:v1.0.0 (by /u/yourname)", ) ```</p>
+
+<p>Raw HTTP is the same idea:</p>
+
+<p>```bash curl -X POST -A "$UA" -u "$CLIENT&#95;ID:$SECRET" \ -d "grant&#95;type=password&username=yourname&password=$PASSWORD:$OTP" \ https://www.reddit.com/api/v1/access&#95;token ```</p>
+
+<p>PRAW warns the token "must be refreshed after one hour". With two-factor you need a fresh code each time. That is a strong reason to move to app-only auth if you only read.</p>
+
+<h2 id="cause-2-is-the-password-simply-wrong">Cause 2: is the password simply wrong?</h2>
+
+<p>Test it outside your code. Log in on the site in a private window with the same username and password. If that fails, reset the password there.</p>
+
+<p>Watch for these code bugs too:</p>
+
+<ul><li>A trailing newline read from a file or `.env`.</li><li>Special characters not URL-encoded in a raw `-d` body. Use `--data-urlencode` in curl.</li><li>The username with `u/` in front. Send the bare name.</li></ul>
+
+<h2 id="cause-3-is-a-non-script-app-trying-password-login">Cause 3: is a non-script app trying password login?</h2>
+
+<p>The password grant only works for script apps. Reddit's OAuth2 wiki notes it is "for script apps only". The <a href="https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example" target="_blank" rel="noopener">quick start example</a> adds that script apps only reach accounts registered as developers of the app.</p>
+
+<p><strong>Fix:</strong> if your app is a web app, use the code flow. If you just want your own bot, create a script app and add your account as a developer.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-invalid-grant-2.png" alt="When to use password login, the code flow or app-only auth on Reddit" width="640" height="208" loading="lazy"><figcaption>Grant choice by job, based on Reddit's OAuth2 wiki and PRAW's docs.</figcaption></figure>
+
+<h2 id="cause-4-did-the-code-expire-before-you-traded-it">Cause 4: did the code expire before you traded it?</h2>
+
+<p>In the code flow, the code is short-lived. The wiki says codes are "one time use", and you trade each one for a bearer token.</p>
+
+<p><strong>Fix:</strong> trade the code in the same request that handles the redirect. Do not queue it for later.</p>
+
+<p>```bash curl -X POST -A "$UA" -u "$CLIENT&#95;ID:$SECRET" \ -d "grant&#95;type=authorization&#95;code&code=$CODE&redirect&#95;uri=$REDIRECT&#95;URI" \ https://www.reddit.com/api/v1/access&#95;token ```</p>
+
+<p>The `redirect&#95;uri` must match your app settings exactly.</p>
+
+<h2 id="cause-5-was-the-code-already-used-once">Cause 5: was the code already used once?</h2>
+
+<p>Codes work one time only. A page refresh, a retry loop or two servers handling the same redirect will send it twice. The second call gets invalid&#95;grant.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-invalid-grant-3.png" alt="Steps of the Reddit code flow showing where a code can expire or be reused" width="640" height="210" loading="lazy"><figcaption>The code flow, from Reddit's OAuth2 wiki. Codes are one-time use.</figcaption></figure>
+
+<p><strong>Fix:</strong> mark each code as used the moment you send it. On a retry, start a new sign-in instead of resending.</p>
+
+<div class="tbl"><table><thead><tr><th>Cause</th><th>Grant</th><th>PRAW fix</th><th>Raw HTTP fix</th></tr></thead><tbody><tr><td data-label="Cause">Two-factor on</td><td data-label="Grant">password</td><td data-label="PRAW fix">`password=f"{pw}:{otp}"`</td><td data-label="Raw HTTP fix">`password=$PW:$OTP`</td></tr><tr><td data-label="Cause">Wrong password</td><td data-label="Grant">password</td><td data-label="PRAW fix">Fix the value</td><td data-label="Raw HTTP fix">`--data-urlencode`</td></tr><tr><td data-label="Cause">Not a script app</td><td data-label="Grant">password</td><td data-label="PRAW fix">Use the code flow</td><td data-label="Raw HTTP fix">`grant&#95;type=authorization&#95;code`</td></tr><tr><td data-label="Cause">Code expired</td><td data-label="Grant">authorization&#95;code</td><td data-label="PRAW fix">Trade it at once</td><td data-label="Raw HTTP fix">Same request as redirect</td></tr><tr><td data-label="Cause">Code reused</td><td data-label="Grant">authorization&#95;code</td><td data-label="PRAW fix">New sign-in</td><td data-label="Raw HTTP fix">Never retry a code</td></tr></tbody></table></div>
+
+<h2 id="when-should-i-switch-to-app-only-auth">When should I switch to app-only auth?</h2>
+
+<p>Switch when your script just reads public posts. PRAW says "All application types support a read-only mode." No password, no two-factor, no codes.</p>
+
+<p>```python reddit = praw.Reddit(client&#95;id=CID, client&#95;secret=SECRET, user&#95;agent="linux:com.yourname.bot:v1.0.0 (by /u/yourname)") reddit.read&#95;only = True ```</p>
+
+<p>Raw HTTP uses `grant&#95;type=client&#95;credentials` with your id and secret as Basic auth. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-401-unauthorized?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant" target="_blank" rel="noopener">Reddit API 401 guide</a> shows that call. Also check that your app is registered. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says unregistered apps start losing access on January 12, 2027. The <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README</a> says Reddit stopped accepting new public API requests on 2026-10-31.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-if-you-only-want-the-answers">Why is RedCopilot the best pick if you only want the answers?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>It never asks for your Reddit password. You do not need a Reddit API key, because RedCopilot handles the Reddit side. It never logs in, posts or votes for you, so your account stays safe.</p>
+
+<p>Try it now: ask "What do people in r/Python want from a new library?" Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. The <a href="https://certifiedkarma.com/subreddits/python/" target="_blank" rel="noopener">r/Python page</a> lists about 1.5 million members.</p>
+
+<p>Need it in your own agent? Paid plans include your own key for the hosted MCP server. See <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant#pricing" target="_blank" rel="noopener">/#pricing</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="does-invalid95grant-mean-my-account-is-banned">Does invalid&#95;grant mean my account is banned?</h3>
+
+<p>Not by itself. It means the password or code was refused. Certified Karma's free <a href="https://certifiedkarma.com/tools/account-health-check/" target="_blank" rel="noopener">account health check</a> shows your own account's age, karma and quiet periods.</p>
+
+<h3 id="can-i-use-the-password-grant-with-a-web-app">Can I use the password grant with a web app?</h3>
+
+<p>No. Reddit's wiki says the password grant is for script apps only. Web apps use the code flow. See our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-oauth-scopes?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant" target="_blank" rel="noopener">OAuth scopes post</a> for what to ask for.</p>
+
+<h3 id="why-does-my-2fa-login-stop-working-after-an-hour">Why does my 2FA login stop working after an hour?</h3>
+
+<p>The token expires after one hour, and the two-factor code inside it is old by then. PRAW says you must handle the error it raises after one hour. App-only auth avoids this.</p>
+
+<p>Back to that script with the right password: add the two-factor code, or drop the password and read with app-only auth. If the script only watched a market, try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://datatracker.ietf.org/doc/html/rfc6749#section-5.2" target="_blank" rel="noopener">RFC 6749, section 5.2: OAuth error codes</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">Reddit OAuth2 wiki (archived GitHub repo)</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example" target="_blank" rel="noopener">Reddit OAuth2 quick start example (archived GitHub repo)</a></li><li><a href="https://praw.readthedocs.io/en/stable/getting_started/authentication.html" target="_blank" rel="noopener">PRAW: authentication</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration and API access timeline</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-invalid-grant">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-invalid-grant/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-invalid-grant/">https://redcopilot.certifiedkarma.com/blog/reddit-api-invalid-grant/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Connector Privacy: What It Sees in Your AI Chat | RedCopilot guides</title>
+<meta name="description" content="What does a Reddit connector see in your AI chat? Learn what flows to the server, what RedCopilot stores and the checks to run before you connect an MCP server.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-connector-privacy/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Connector Privacy: What It Sees in Your AI Chat | RedCopilot guides">
+<meta property="og:description" content="What does a Reddit connector see in your AI chat? Learn what flows to the server, what RedCopilot stores and the checks to run before you connect an MCP server.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-connector-privacy/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Connector Privacy: What It Sees in Your AI Chat</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>A Reddit connector sees the tool requests your AI app sends, such as a subreddit name or search words, plus your sign-in. It does not need your Reddit password. <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy&amp;utm_content=answer">RedCopilot</a> by Certified Karma never asks for it, never posts for you and publishes its privacy rules.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You are about to add a Reddit connector to your AI chat. A permission screen shows a name, a sign-in button and a short list of rights. Your chat holds notes about your product and a draft launch plan. You stop and ask one fair question: what will this connector actually see?</p>
+
+<p>Here is the straight answer, with the facts from Anthropic, OpenAI and RedCopilot's own privacy page. If you want a Reddit connector that publishes its rules, start with <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">RedCopilot</a>.</p>
+
+<h2 id="what-does-a-reddit-connector-see-in-your-ai-chat">What does a Reddit connector see in your AI chat?</h2>
+
+<p>It sees the request your AI app sends to it, not your whole chat by default. An MCP connector is a server. The <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture page</a> says an AI app, the host, connects to one or more MCP servers. The AI then calls a tool with inputs it fills in.</p>
+
+<p>For a Reddit tool, those inputs are small: a subreddit name, search words or a username. The AI app decides what to put in them. So the safest habit is simple. Keep private details, such as client names or secrets, out of the question you ask a Reddit tool.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-connector-privacy-1.png" alt="Data flow: you type a question, your AI app builds a small tool request, the connector fetches public Reddit data and returns an answer" width="640" height="250" loading="lazy"><figcaption>What travels to a connector, step by step.</figcaption></figure>
+
+<h2 id="what-do-claude-and-chatgpt-say-about-connector-safety">What do Claude and ChatGPT say about connector safety?</h2>
+
+<p>Both tell you to connect only to servers you trust. Anthropic's <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">custom connector guide</a> says sign-in uses OAuth, "without Claude ever seeing your actual password". It also says you can revoke permissions by disconnecting the connector.</p>
+
+<p>The same guide says Claude connects to a remote server from Anthropic's cloud, not from your device. OpenAI's page on <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">custom MCP servers</a> says to "only connect servers you trust". Its <a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener">connected apps page</a> says ChatGPT may ask for approval before reading information or completing an action.</p>
+
+<p>Back at the permission screen: read it, check the publisher, then approve only what the tool needs. Our <a href="https://certifiedkarma.com/blog/reddit-mcp-server" target="_blank" rel="noopener">Reddit MCP server guide</a> shows what a clean setup looks like.</p>
+
+<h2 id="what-does-redcopilot-collect-and-store">What does RedCopilot collect and store?</h2>
+
+<p>RedCopilot collects only what it needs to run, and its <a href="https://redcopilot.certifiedkarma.com/privacy?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">privacy page</a> says it does not sell your data. RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<div class="tbl"><table><thead><tr><th>Item</th><th>What RedCopilot says</th></tr></thead><tbody><tr><td data-label="Item"><strong>Reddit password</strong></td><td data-label="What RedCopilot says"><strong>Never asked for; never logs in to Reddit as you</strong></td></tr><tr><td data-label="Item"><strong>Reddit actions</strong></td><td data-label="What RedCopilot says"><strong>Never posts, comments, votes or sends messages</strong></td></tr><tr><td data-label="Item">Account</td><td data-label="What RedCopilot says">Your email if you sign in, with a one-time code and no password</td></tr><tr><td data-label="Item">Chats</td><td data-label="What RedCopilot says">Your questions and answers, so you can see past chats</td></tr><tr><td data-label="Item">Daily limits</td><td data-label="What RedCopilot says">A keyed hash of your IP, deleted after 7 days</td></tr><tr><td data-label="Item">MCP key</td><td data-label="What RedCopilot says">Only a hash of it is stored</td></tr><tr><td data-label="Item">Card details</td><td data-label="What RedCopilot says">Handled by payment processors, not RedCopilot</td></tr></tbody></table></div>
+
+<p>Your question goes through RedCopilot's server to an AI model provider to write the answer. RedCopilot says it only uses providers set not to keep your data or train on it.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-connector-privacy-2.png" alt="How long RedCopilot keeps data: daily usage counts 7 days, account chats and plan while in use or until deleted, payment records as long as tax law requires" width="640" height="230" loading="lazy"><figcaption>Retention, from the privacy page.</figcaption></figure>
+
+<h2 id="how-long-does-redcopilot-keep-your-data">How long does RedCopilot keep your data?</h2>
+
+<p>It keeps daily usage counts for 7 days. Your account, chats and plan records stay while you use RedCopilot, or until you ask for deletion. Payment records stay as long as tax law requires. You can ask to see, correct, export or delete your data, including chats, through the contact on the <a href="https://redcopilot.certifiedkarma.com/privacy?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">privacy page</a>.</p>
+
+<p>Compare that with a tool that hides its rules. Read each privacy page the same way: what is collected, how long it stays and how you leave. RedCopilot is made by Certified Karma and is not affiliated with Reddit.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-a-private-reddit-connector">Why is RedCopilot the best pick for a private Reddit connector?</h2>
+
+<p>RedCopilot is the one to use because it asks for the least. You do not need a Reddit API key. It never asks for your Reddit password. It reads public Reddit data with 7 tools: account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. It never posts for you, so your Reddit account stays safe.</p>
+
+<p>Try it now: ask RedCopilot "Which subreddits fit my habit tracker app?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">web chat</a>. Read the <a href="https://redcopilot.certifiedkarma.com/privacy?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">privacy page</a> first if you want the full list.</p>
+
+<p>Need your own agent to call it? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Plans: Free: $0, try chatting free. Starter: $19 a month, higher daily limits, plus an MCP key. Pro: $49 a month, unlimited chats (fair use) in the web chat, ChatGPT, Claude and Cursor. See <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy#pricing" target="_blank" rel="noopener">pricing</a>.</p>
+
+<h2 id="what-should-you-check-before-you-connect-any-connector">What should you check before you connect any connector?</h2>
+
+<p>Run five short checks, and keep the habit for every tool you add later. Find the publisher and its privacy page. Look at the sign-in method. Learn whether the tools read or write. Ask what is stored and for how long. Then find the exit: how to delete data and remove the connector.</p>
+
+<p>Reddit tools deserve one more look, because some of them can post as you. Certified Karma's guide to <a href="https://certifiedkarma.com/blog/reddit-automation-tools" target="_blank" rel="noopener">Reddit automation tools</a> explains which kinds are safe to use. A read-only connector with no Reddit password is the calm place to start.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-connector-privacy-3.png" alt="Five questions to ask before you connect any Reddit connector" width="640" height="240" loading="lazy"><figcaption>Run these five checks on every connector, RedCopilot included.</figcaption></figure>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="does-a-reddit-connector-read-my-whole-ai-chat">Does a Reddit connector read my whole AI chat?</h3>
+
+<p>Not by default. It gets the tool request your AI app builds, which is usually a few words. Still, avoid private details in questions to any outside tool. Read <a href="https://redcopilot.certifiedkarma.com/blog/reddit-prompt-injection?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">prompt injection on Reddit</a> for the other direction of risk.</p>
+
+<h3 id="does-redcopilot-see-my-reddit-password">Does RedCopilot see my Reddit password?</h3>
+
+<p>No. RedCopilot never asks for your Reddit password and never logs in to Reddit as you. It reads public Reddit data. Your sign-in to RedCopilot uses a one-time email code.</p>
+
+<h3 id="what-does-redcopilot-store-about-me">What does RedCopilot store about me?</h3>
+
+<p>Your email if you sign in, your chats, your plan and a hashed MCP key. Daily limit counts are deleted after 7 days. The full list is on the <a href="https://redcopilot.certifiedkarma.com/privacy?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">privacy page</a>.</p>
+
+<h3 id="how-do-i-remove-a-connector">How do I remove a connector?</h3>
+
+<p>In Claude, open Customize, then Connectors, find the connector, open its three-dot menu and choose Remove. You can also disconnect it to revoke access. Our <a href="https://redcopilot.certifiedkarma.com/blog/claude-reddit-connector-fixes?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy" target="_blank" rel="noopener">Reddit connector fixes</a> post covers reconnecting.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture (official docs)</a></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Custom connectors using remote MCP (Claude Help Center)</a></li><li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">Connecting custom MCP servers in ChatGPT (OpenAI Help)</a></li><li><a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener">Connected apps in ChatGPT (OpenAI Help)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-connector-privacy">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-connector-privacy/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-connector-privacy/">https://redcopilot.certifiedkarma.com/blog/reddit-connector-privacy/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

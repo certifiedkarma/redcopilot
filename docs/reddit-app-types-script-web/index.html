@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit App Types: Script vs Web App vs Installed App | RedCopilot guides</title>
+<meta name="description" content="Script, web app or installed app? See what each Reddit app type means, which one to pick for Python and where RedCopilot gives Reddit answers with no app.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-app-types-script-web/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit App Types: Script vs Web App vs Installed App | RedCopilot guides">
+<meta property="og:description" content="Script, web app or installed app? See what each Reddit app type means, which one to pick for Python and where RedCopilot gives Reddit answers with no app.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-app-types-script-web/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit App Types: Script vs Web App vs Installed App</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Pick a script app if your code runs on your own laptop or server. Pick a web app if users sign in with Reddit on your site. Pick installed for phone apps. If you only want Reddit answers, <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web&amp;utm_content=answer">RedCopilot</a> by Certified Karma needs no app and no key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You open the Reddit app form to get your first API key. It shows three choices: web app, installed app and script app. You pick one at random, paste the redirect field from a tutorial, and the first call fails with an error you cannot read.</p>
+
+<p>Most of that pain comes from the first click. The app type decides where your code runs, whether it holds a secret and how it signs in. If you only want to know what people in a niche say, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">RedCopilot</a> skips the whole form.</p>
+
+<h2 id="which-reddit-app-type-should-you-pick">Which Reddit app type should you pick?</h2>
+
+<p>Pick by where your code runs. Reddit's archived <a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 wiki</a> describes the three types in one line each.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-app-types-script-web-1.png" alt="Decision flow: which Reddit app type fits your project" width="640" height="286" loading="lazy"><figcaption>Types and definitions come from Reddit&#x27;s archived OAuth2 wiki.</figcaption></figure>
+
+<p>For a Python script on your own machine, the answer is almost always a script app. The wiki says it "runs on hardware you control, such as your own laptop or server" and "only has access to your account".</p>
+
+<h2 id="what-does-each-app-type-mean">What does each app type mean?</h2>
+
+<p>Each type is a promise about where your secret lives. The wiki says a web app "runs as part of a web service on a server you control" and "can keep a secret". An installed app "runs on devices you don't control, such as the user's mobile phone", so it "cannot keep a secret" and "does not receive one".</p>
+
+<div class="tbl"><table><thead><tr><th>Type</th><th>Runs on</th><th>Client secret</th><th>Redirect URI matters?</th><th>Typical use</th></tr></thead><tbody><tr><td data-label="Type"><strong>RedCopilot (no app)</strong></td><td data-label="Runs on"><strong>Nothing to run</strong></td><td data-label="Client secret"><strong>None to manage</strong></td><td data-label="Redirect URI matters?"><strong>No</strong></td><td data-label="Typical use"><strong>Reddit answers</strong></td></tr><tr><td data-label="Type">Script app</td><td data-label="Runs on">Your own laptop or server</td><td data-label="Client secret">Yes</td><td data-label="Redirect URI matters?">Not the focus</td><td data-label="Typical use">Personal tools, research scripts</td></tr><tr><td data-label="Type">Web app</td><td data-label="Runs on">A server you control</td><td data-label="Client secret">Yes</td><td data-label="Redirect URI matters?">Yes, points at your server</td><td data-label="Typical use">"Log in with Reddit" sites</td></tr><tr><td data-label="Type">Installed app</td><td data-label="Runs on">Phones or devices you do not control</td><td data-label="Client secret">No secret</td><td data-label="Redirect URI matters?">Yes</td><td data-label="Typical use">Mobile apps</td></tr></tbody></table></div>
+
+<p>On the redirect URI, the wiki says it "is important - for web apps, it points to a URL on a webserver that you control". If you are building a script, you will not use that flow.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-app-types-script-web-2.png" alt="Table figure comparing the three Reddit app types by where they run and whether they hold a secret" width="640" height="198" loading="lazy"><figcaption>Source: Reddit&#x27;s archived OAuth2 wiki on GitHub.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-if-you-want-answers-not-an-app">Why is RedCopilot the best pick if you want answers, not an app?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>For this question, RedCopilot is our top pick, for three reasons:</p>
+
+<ol><li><strong>No app type to choose.</strong> You do not need a Reddit API key. RedCopilot handles the Reddit side.</li><li><strong>No secret to leak.</strong> Nothing to paste into a config file by mistake.</li><li><strong>Safe for your account.</strong> RedCopilot never asks for your Reddit password and never posts for you.</li></ol>
+
+<p>Try it now: ask RedCopilot "What are people asking in r/learnpython this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">web chat</a>. The <a href="https://certifiedkarma.com/subreddits/learnpython/" target="_blank" rel="noopener">r/learnpython page</a> shows about 1.1 million members.</p>
+
+<h2 id="what-does-a-script-app-need-in-python">What does a script app need in Python?</h2>
+
+<p>It needs three values and, for a logged-in session, your username and password. The <a href="https://praw.readthedocs.io/en/stable/getting_started/quick_start.html" target="_blank" rel="noopener">PRAW quick start</a> says a read-only session needs a client ID, a client secret and a user agent, and that "two additional pieces of information are required for script applications". Those two are your Reddit username and password.</p>
+
+<p>```python</p>
+
+<p>reddit = praw.Reddit( client&#95;id="my client id", client&#95;secret="my client secret", user&#95;agent="my user agent", ) print(reddit.read&#95;only)  # True ```</p>
+
+<p>The page warns against hard-coding credentials. It recommends a `praw.ini` file so secrets stay out of your code. Our <a href="https://redcopilot.certifiedkarma.com/blog/praw-tutorial?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">PRAW tutorial</a> walks through a full read.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-app-types-script-web-3.png" alt="Four steps to set up a script app and read your first posts in Python" width="640" height="190" loading="lazy"><figcaption>Python names come from the PRAW quick start page.</figcaption></figure>
+
+<h2 id="what-can-go-wrong-when-you-pick-the-wrong-type">What can go wrong when you pick the wrong type?</h2>
+
+<p>Most errors come from three mistakes:</p>
+
+<ul><li><strong>A web app with no server.</strong> The sign-in flow sends users to your redirect address. If nothing answers there, sign-in stops.</li><li><strong>An installed app that needs a secret.</strong> Installed apps do not get one, so any code that expects one will fail.</li><li><strong>A script app shared with others.</strong> A script app only has access to your account. It is not a way to let strangers log in.</li></ul>
+
+<p>Also plan ahead. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says that starting January 12, 2027 it will begin "removing API access for apps and users that haven't registered or engaged with the Reddit Developer Platform Team".</p>
+
+<p>It adds that remaining public API access will end in March 2027. Certified Karma also covers <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">how to get a Reddit API key or skip it</a>. Read our post on the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-app-registration-deadline?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">registration deadline</a> before you build anything new.</p>
+
+<h2 id="how-do-scopes-fit-in">How do scopes fit in?</h2>
+
+<p>Scopes limit what a token can do, whatever the app type. A read-only job needs only the read scope. Ask for less, and you leak less if a secret ever escapes. Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-oauth-scopes?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">Reddit OAuth scopes</a> lists each one.</p>
+
+<p>If you are stuck on a Python question, r/learnpython is the place. Its rules say not to post self-promotion, so ask your question and leave your links out. Python questions also have a home there: the r/Python rules say questions go to r/LearnPython.</p>
+
+<h2 id="what-if-you-need-your-own-data-feed">What if you need your own data feed?</h2>
+
+<p>RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to the three radio buttons: choose script if the code is yours and stays on your machine. If the real goal is a weekly look at what your buyers say, try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> and skip the form.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="which-app-type-does-praw-use">Which app type does PRAW use?</h3>
+
+<p>PRAW works with all three. Its docs assume a script app. The <a href="https://asyncpraw.readthedocs.io/en/stable/" target="_blank" rel="noopener">Async PRAW docs</a> say that "unless otherwise mentioned, all examples in this document assume the use of a script application".</p>
+
+<h3 id="why-does-an-installed-app-get-no-secret">Why does an installed app get no secret?</h3>
+
+<p>Because it runs on devices you do not control. The wiki says an installed app "cannot keep a secret, and therefore, does not receive one".</p>
+
+<h3 id="can-i-change-the-app-type-later">Can I change the app type later?</h3>
+
+<p>Plan on registering a new app, because the type shapes the sign-in flow. Keep the old keys until the new code works, then remove them.</p>
+
+<h3 id="do-i-need-an-app-to-read-reddit-with-redcopilot">Do I need an app to read Reddit with RedCopilot?</h3>
+
+<p>No. You do not need a Reddit API key, and you do not need an app. RedCopilot handles the Reddit side. Add it to your AI app with the steps on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web" target="_blank" rel="noopener">app page</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">Reddit OAuth2 wiki (archived on GitHub)</a></li><li><a href="https://praw.readthedocs.io/en/stable/getting_started/quick_start.html" target="_blank" rel="noopener">PRAW quick start</a></li><li><a href="https://asyncpraw.readthedocs.io/en/stable/" target="_blank" rel="noopener">Async PRAW documentation</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration and API access timeline</a></li><li><a href="https://redditinc.com/policies" target="_blank" rel="noopener">Reddit policies index</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-app-types-script-web">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-app-types-script-web/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-app-types-script-web/">https://redcopilot.certifiedkarma.com/blog/reddit-app-types-script-web/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

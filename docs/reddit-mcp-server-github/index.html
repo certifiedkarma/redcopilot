@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reddit-mcp-server on GitHub: Setup, Limits, Options | RedCopilot guides</title>
+<meta name="description" content="Set up reddit-mcp-server from GitHub step by step, see what keys it needs and what limits apply. RedCopilot is our top pick: hosted, no Reddit API key.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-server-github/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="reddit-mcp-server on GitHub: Setup, Limits, Options | RedCopilot guides">
+<meta property="og:description" content="Set up reddit-mcp-server from GitHub step by step, see what keys it needs and what limits apply. RedCopilot is our top pick: hosted, no Reddit API key.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-server-github/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>reddit-mcp-server on GitHub: Setup, Limits, Options</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github&amp;utm_content=answer">RedCopilot</a> by Certified Karma if you want Reddit research with no repo and no Reddit API key. To run reddit-mcp-server from GitHub, pick the extension or npx, add keys if you have them, restart your AI app and ask a test question. This guide shows each step.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You found a Reddit MCP server on GitHub called reddit-mcp-server, copied one line into your config and restarted Claude. Now the tool list is empty, or the first answer comes back with a warning about an archive. You want it working in ten minutes, not a weekend.</p>
+
+<p>This guide walks the setup in the order that works, and it flags the spots where people get stuck. If you would rather skip the repo, use RedCopilot: it is hosted and needs no Reddit API key.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What are people asking in r/webdev this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-do-you-need-before-you-install-reddit-mcp-server">What do you need before you install reddit-mcp-server?</h2>
+
+<p>You need an AI app that supports MCP and a few minutes. Claude Desktop, Claude Code and Cursor all work, per the <a href="https://github.com/jordanburke/reddit-mcp-server" target="_blank" rel="noopener">project README</a>.</p>
+
+<p>The <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP docs</a> describe the setup as client and server: your AI app is the host, and each server gets its own client. So you add the server to the app, then the app calls its tools. Keep your Reddit client ID and secret nearby if you already have them.</p>
+
+<p>The RedCopilot way: open the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">web chat</a> and type your question. Nothing to prepare.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-server-github-1.png" alt="Four steps to set up reddit-mcp-server from GitHub" width="640" height="178" loading="lazy"><figcaption>Steps follow the project README on GitHub.</figcaption></figure>
+
+<h2 id="how-do-you-install-reddit-mcp-server">How do you install reddit-mcp-server?</h2>
+
+<p>Pick one of three paths from the README: the Claude Desktop extension, an npx entry, or a Claude Code command.</p>
+
+<ol><li><strong>Extension.</strong> Download `reddit-mcp-server.mcpb` from the project and open it. Claude Desktop installs it.</li><li><strong>npx.</strong> Add a `reddit` entry to your MCP config with the command `npx` and the argument `reddit-mcp-server`.</li><li><strong>Claude Code.</strong> Run the `claude mcp add --transport stdio reddit -- npx reddit-mcp-server` line from the README. Anthropic's <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP page</a> explains the flags.</li></ol>
+
+<p>The RedCopilot way: add it to your AI app with its MCP address and sign in. The steps are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">app page</a>.</p>
+
+<h2 id="should-you-add-reddit-keys-or-skip-them">Should you add Reddit keys or skip them?</h2>
+
+<p>Add keys if you hold approved ones, and skip them if you do not.</p>
+
+<p>The README says credentials are optional. Without them the server runs in keyless mode. With `REDDIT&#95;CLIENT&#95;ID` and `REDDIT&#95;CLIENT&#95;SECRET` you get live data and every tool. Write tools also need `REDDIT&#95;USERNAME` and `REDDIT&#95;PASSWORD`.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-server-github-2.png" alt="Three columns showing what reddit-mcp-server does with no keys, with keys, and with keys plus login" width="640" height="212" loading="lazy"><figcaption>Source: the reddit-mcp-server README on GitHub, Keyless Mode and Features sections.</figcaption></figure>
+
+<p>Reddit no longer accepts new API access requests, so new users start keyless. The README warns that keyless reads use an archive "free, run by one volunteer" with no promise of uptime, and that its scores and comment counts lag. Keep that in mind when a result looks old.</p>
+
+<p>The RedCopilot way: you do not need a Reddit key. RedCopilot handles the Reddit side.</p>
+
+<h2 id="how-do-you-check-that-it-works">How do you check that it works?</h2>
+
+<p>Restart your AI app, find the Reddit tools in its tool list, then ask one plain question.</p>
+
+<p>Try "Show the top posts in r/webdev this week". The <a href="https://certifiedkarma.com/subreddits/webdev/" target="_blank" rel="noopener">r/webdev directory page</a> lists about 3.3 million members, so the answer should have plenty to read.</p>
+
+<p>If the tool list is empty, check the config file for a missing comma and quit the app fully before you reopen it. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-403-429?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">403 and 429 fix guide</a> covers the other common errors, and the <a href="https://redcopilot.certifiedkarma.com/blog/jordanburke-reddit-mcp-server?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">jordanburke setup and alternatives post</a> covers the same repo from another angle.</p>
+
+<p>The RedCopilot way: ask your question in the chat. If you want it inside Claude or Cursor, follow the setup on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">app page</a>.</p>
+
+<h2 id="what-limits-does-the-readme-warn-about">What limits does the README warn about?</h2>
+
+<p>It warns about four dates and one keyless change.</p>
+
+<div class="tbl"><table><thead><tr><th>Date</th><th>What happens</th><th>Source</th></tr></thead><tbody><tr><td data-label="Date">2026-10-31</td><td data-label="What happens">Reddit stops accepting new public API requests</td><td data-label="Source">README</td></tr><tr><td data-label="Date">2026-11-13</td><td data-label="What happens">Reddit stops RSS feeds</td><td data-label="Source">README</td></tr><tr><td data-label="Date">2027-01-12</td><td data-label="What happens">Reddit starts removing unregistered apps</td><td data-label="Source"><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit</a></td></tr><tr><td data-label="Date">March 2027</td><td data-label="What happens">Remaining public API access ends</td><td data-label="Source"><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit</a></td></tr></tbody></table></div>
+
+<p>After the RSS date, the README says keyless ranked listings for one subreddit fall back to the archive's newest posts. The home feed and multireddits have no keyless source. After March 2027, it says the OAuth tools and write tools stop working.</p>
+
+<h2 id="which-mistakes-should-you-avoid">Which mistakes should you avoid?</h2>
+
+<p>Avoid four things, and your first week goes smoother.</p>
+
+<ul><li><strong>Pasting your Reddit password into a chat.</strong> Put it in the config, and only if you want write tools.</li><li><strong>Turning on writing before you read the rules.</strong> <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a> ask you to "participate authentically in communities where you have a personal interest".</li><li><strong>Treating archive numbers as live.</strong> Scores can lag.</li><li><strong>Skipping a plan for March 2027.</strong> A server built on the public API needs a new source then.</li></ul>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-reddit-research">Why is RedCopilot the best pick for Reddit research?</h2>
+
+<p>RedCopilot is the one to use when your goal is answers, not a server to maintain.</p>
+
+<ul><li><strong>Hosted.</strong> Nothing to clone, update or restart.</li><li><strong>No Reddit key.</strong> The dates above are not your task.</li><li><strong>Account safety.</strong> RedCopilot never logs in to your Reddit account and never posts for you, so your account stays safe.</li><li><strong>Seven tools</strong> for subreddits, rules, threads, trends, activity and accounts.</li></ul>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-server-github-3.png" alt="Decision flow for running reddit-mcp-server yourself or using RedCopilot" width="640" height="240" loading="lazy"><figcaption>Both paths work. The hosted path skips steps 1 to 3.</figcaption></figure>
+
+<p>Want something beyond the chat, such as alerts or an export? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. For more Reddit tools you can use free, see the <a href="https://certifiedkarma.com/tools/" target="_blank" rel="noopener">Certified Karma tools page</a>.</p>
+
+<p>Back to your ten-minute goal. If you are still choosing a repo, see <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-buddy-vs-reddit-mcp-server?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">Reddit MCP Buddy vs reddit-mcp-server</a>. If the repo path fought you, open the chat, ask the same question and read the answer. Try it now: ask RedCopilot "Which subreddits fit my developer tool?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">web chat</a>, then see <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github#pricing" target="_blank" rel="noopener">pricing</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-do-i-install-reddit-mcp-server">How do I install reddit-mcp-server?</h3>
+
+<p>Use the Claude Desktop extension, an npx entry in your MCP config or the Claude Code command. All three are in the <a href="https://github.com/jordanburke/reddit-mcp-server" target="_blank" rel="noopener">GitHub README</a>.</p>
+
+<h3 id="does-reddit-mcp-server-work-without-reddit-keys">Does reddit-mcp-server work without Reddit keys?</h3>
+
+<p>Its README describes a keyless mode that covers most read tools through a public archive. Live data and every tool need keys. RedCopilot needs none.</p>
+
+<h3 id="why-do-my-reddit-mcp-results-look-old">Why do my Reddit MCP results look old?</h3>
+
+<p>The README says the keyless archive can lag on scores and comment counts. On RedCopilot, account checks, rules and subreddit search are live.</p>
+
+<h3 id="what-is-the-fastest-way-to-get-reddit-data-into-claude">What is the fastest way to get Reddit data into Claude?</h3>
+
+<p>Use RedCopilot. Add it to Claude as a custom connector and sign in, or try the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github" target="_blank" rel="noopener">web chat</a> first.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/jordanburke/reddit-mcp-server" target="_blank" rel="noopener">jordanburke/reddit-mcp-server (GitHub)</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration (Reddit Developer Platform)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture (official docs)</a></li><li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Connect Claude Code to tools via MCP (Claude Code docs)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-server-github">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-server-github/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-server-github/">https://redcopilot.certifiedkarma.com/blog/reddit-mcp-server-github/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

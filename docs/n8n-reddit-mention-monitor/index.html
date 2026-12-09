@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Reddit Mention Monitor in n8n, Step by Step | RedCopilot guides</title>
+<meta name="description" content="Build an n8n Reddit flow: schedule trigger, a mention source, an AI node that tags each match, then Slack. Use RedCopilot to judge the threads that matter.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-mention-monitor/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build a Reddit Mention Monitor in n8n, Step by Step | RedCopilot guides">
+<meta property="og:description" content="Build an n8n Reddit flow: schedule trigger, a mention source, an AI node that tags each match, then Slack. Use RedCopilot to judge the threads that matter.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-mention-monitor/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Build a Reddit Mention Monitor in n8n, Step by Step</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Build it in n8n with a Schedule Trigger, a mention source, a Text Classifier that tags each match as complaint, praise, question or noise, and a Slack node. Then use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor&amp;utm_content=answer">RedCopilot</a> by Certified Karma to see what people in those subreddits say and decide which threads to answer first.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You self-host n8n on a small server, and last spring you built a Reddit flow on top of RSS. It posted brand mentions to Slack every hour. Since mid-November the flow runs green, but nothing arrives, and you only noticed when a user asked why you ignored their complaint thread.</p>
+
+<p>This guide rebuilds an n8n Reddit mention monitor that tags each match and only pings you for what matters. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">RedCopilot</a> then shows what people in those subreddits are saying, so you know which threads to answer first.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="how-does-an-n8n-reddit-mention-monitor-work">How does an n8n Reddit mention monitor work?</h2>
+
+<p>An n8n Reddit monitor is a loop of five nodes: a timer, a source, a dedupe step, an AI tagger and a Slack message. Each run pulls new matches, drops ones you have seen, tags the rest and sends only the useful ones.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/n8n-reddit-mention-monitor-1.png" alt="Five n8n nodes in a Reddit mention monitor from schedule to Slack" width="640" height="210" loading="lazy"><figcaption>The full flow: five nodes, one run every 15 minutes.</figcaption></figure>
+
+<p>Try it now: ask RedCopilot "What are people complaining about with my product on Reddit?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">web chat</a>. Use the answer to write the category descriptions for your AI node.</p>
+
+<h2 id="what-do-you-need-before-you-build-it">What do you need before you build it?</h2>
+
+<p>You need a running n8n, a mention source, an AI model key for the classifier, and a Slack app. The <a href="https://docs.n8n.io/hosting/" target="_blank" rel="noopener">n8n hosting docs</a> suggest Docker Compose for production. They also note npm installs are deprecated from n8n 3.0.</p>
+
+<p>The mention source is the hard part, so the next section covers it first.</p>
+
+<h2 id="which-source-node-should-feed-the-flow">Which source node should feed the flow?</h2>
+
+<p>Use a source that still works in 2026, and that means checking each one against Reddit's recent changes. Here are your options:</p>
+
+<div class="tbl"><table><thead><tr><th>Source</th><th>Node</th><th>Sees comments</th><th>What you need</th></tr></thead><tbody><tr><td data-label="Source"><strong>RedCopilot</strong> (judge flagged threads)</td><td data-label="Node"><strong>Web chat or MCP in your AI app</strong></td><td data-label="Sees comments"><strong>Ask for the threads on any topic</strong></td><td data-label="What you need"><strong>Nothing for the chat; a key for MCP</strong></td></tr><tr><td data-label="Source">Reddit search</td><td data-label="Node">Reddit node, Post: Search</td><td data-label="Sees comments">Posts only from search</td><td data-label="What you need">Approved Reddit API credentials</td></tr><tr><td data-label="Source">Alert tool feed</td><td data-label="Node">RSS Feed Trigger or HTTP Request</td><td data-label="Sees comments">If the tool tracks comments</td><td data-label="What you need">A paid feed, such as F5Bot's Gold RSS and JSON feeds</td></tr><tr><td data-label="Source">Alert tool webhook</td><td data-label="Node">Webhook node</td><td data-label="Sees comments">If the tool tracks comments</td><td data-label="What you need">A tool that sends webhooks, such as Syften</td></tr><tr><td data-label="Source">Reddit RSS</td><td data-label="Node">RSS Feed Trigger</td><td data-label="Sees comments">No</td><td data-label="What you need">Reddit set its end for November 2026</td></tr></tbody></table></div>
+
+<p>The <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.reddit/" target="_blank" rel="noopener">n8n Reddit node</a> can "Search posts in a subreddit or in all of Reddit" and "Retrieve all comments in a post". But its <a href="https://docs.n8n.io/integrations/builtin/credentials/reddit/" target="_blank" rel="noopener">Reddit credentials page</a> says Reddit now requires manual approval before you can create new apps.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/n8n-reddit-mention-monitor-2.png" alt="Timeline of Reddit access changes that affect n8n Reddit flows" width="640" height="220" loading="lazy"><figcaption>2026 dates per the reddit-mcp-buddy README; 2027 dates per Reddit's app registration page.</figcaption></figure>
+
+<p>Reddit RSS is the trap from our scene. The <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README</a> gives 2026-11-13 as the date Reddit set for ending RSS feed support. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> adds the 2027 dates. For most new builds, an alert tool's feed or webhook is the steady choice. <a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot</a> lists RSS and JSON feeds on its Gold plan.</p>
+
+<h2 id="how-do-i-set-up-each-node-one-by-one">How do I set up each node, one by one?</h2>
+
+<p>Set up the nodes in this order and test each before you add the next:</p>
+
+<div class="tbl"><table><thead><tr><th>Node</th><th>Setting</th><th>Why</th></tr></thead><tbody><tr><td data-label="Node">Schedule Trigger</td><td data-label="Setting">Minutes, every 15</td><td data-label="Why">Fast enough for brand work, light on your source</td></tr><tr><td data-label="Node">HTTP Request or Reddit</td><td data-label="Setting">Your feed URL or search query</td><td data-label="Why">Pulls new matches</td></tr><tr><td data-label="Node">Code</td><td data-label="Setting">Drop items whose ID is in your seen list</td><td data-label="Why">Stops repeat pings</td></tr><tr><td data-label="Node">Text Classifier</td><td data-label="Setting">4 categories, Other branch on</td><td data-label="Why">Tags each mention</td></tr><tr><td data-label="Node">Slack</td><td data-label="Setting">One channel per tag you care about</td><td data-label="Why">Routes the work</td></tr></tbody></table></div>
+
+<p>The <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/" target="_blank" rel="noopener">Schedule Trigger docs</a> list intervals from seconds to months, plus cron. The workflow must be published for the trigger to run.</p>
+
+<p>If you use a webhook source instead, swap the first two nodes for one Webhook node. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-webhooks?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">Reddit webhooks guide</a> covers payloads and retries.</p>
+
+<h2 id="how-do-i-make-the-ai-node-tag-each-mention">How do I make the AI node tag each mention?</h2>
+
+<p>Use the Text Classifier node and give it four categories with clear descriptions. The <a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier/" target="_blank" rel="noopener">Text Classifier docs</a> say each category has a name and a description, and the description tells the model what the category means.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/n8n-reddit-mention-monitor-3.png" alt="Text Classifier sorts each Reddit mention into complaint, praise, question or noise" width="640" height="240" loading="lazy"><figcaption>Four tags with short descriptions. Noise is dropped before Slack.</figcaption></figure>
+
+<p>Write descriptions in the words your users use. "Complaint: the person says the product broke, charged them wrongly or let them down." Short and concrete beats long and vague.</p>
+
+<p>Turn on "Output on Extra, 'Other' Branch" for items with no clear match, and send that branch nowhere. Turn on confidence scores if you want to log how sure the model was.</p>
+
+<h2 id="how-do-i-route-tags-to-slack">How do I route tags to Slack?</h2>
+
+<p>Connect each classifier branch to its own Slack node. Complaints go to support, questions go to the team that answers on Reddit, and praise goes to a quiet channel for later. For Slack setup details, see our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-slack-alerts?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">Reddit Slack alerts guide</a>.</p>
+
+<p>Put the subreddit, the tag and the link in the message. Leave out the full text, so people click through and read the thread.</p>
+
+<h2 id="how-do-i-avoid-rate-limit-errors">How do I avoid rate limit errors?</h2>
+
+<p>Call your source less often and in smaller batches. Most rate limit trouble in n8n Reddit flows comes from short schedules plus a loop that fires one request per item.</p>
+
+<p>Keep the schedule at 15 minutes or more, fetch comments only for posts that pass the classifier, and add a pause between calls. If you see a "too many requests" error, read our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-429-too-many-requests?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">Reddit API 429 fix guide</a>. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> also say commercial use needs a separate agreement with Reddit.</p>
+
+<h2 id="what-mistakes-break-an-n8n-reddit-flow">What mistakes break an n8n Reddit flow?</h2>
+
+<p>Watch for these four. If you get stuck, <a href="https://certifiedkarma.com/subreddits/n8n/" target="_blank" rel="noopener">r/n8n</a> is a subreddit where people share workflows and ask questions.</p>
+
+<ul><li>Trusting a green run. A run with zero items looks fine. Add an alert when a full day returns nothing.</li><li>No dedupe. Overlapping runs send the same post twice.</li><li>One vague category list. "Bad" and "good" make a weak classifier.</li><li>Auto-replies. Never let the flow post on Reddit. Write each reply yourself.</li></ul>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-the-flagged-threads">Why is RedCopilot the best pick for the flagged threads?</h2>
+
+<p>RedCopilot is our top pick for the step after Slack. The classifier tells you a mention is a complaint. RedCopilot tells you whether others in that subreddit feel the same, and which threads are worth a reply.</p>
+
+<p>Ask "What else are people in this subreddit saying about invoicing tools this week?" and get a clear answer with the threads worth a reply.</p>
+
+<p>RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to that silent Slack channel: with a working source, a dedupe step and RedCopilot to read the hard ones, the complaint thread gets a good answer.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="does-the-n8n-reddit-node-need-a-reddit-api-key">Does the n8n Reddit node need a Reddit API key?</h3>
+
+<p>Yes. It needs a client ID and secret from a Reddit app, and n8n's docs say Reddit approves new apps by hand. See <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key in 2026</a>.</p>
+
+<h3 id="can-i-still-use-reddit-rss-feeds-in-n8n">Can I still use Reddit RSS feeds in n8n?</h3>
+
+<p>The RSS Feed Trigger still works with any feed. Reddit's own feeds were set to end in November 2026, so point it at an alert tool's feed.</p>
+
+<h3 id="which-ai-model-should-the-text-classifier-use">Which AI model should the Text Classifier use?</h3>
+
+<p>A small, cheap chat model is enough for four tags. Test it on 20 real mentions before you trust it.</p>
+
+<h3 id="can-redcopilot-plug-into-an-n8n-flow">Can RedCopilot plug into an n8n flow?</h3>
+
+<p>RedCopilot works as an MCP server in Claude, ChatGPT and Cursor, with keys on paid plans. Want a ready n8n node? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> with the first complaint your flow flags.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.reddit/" target="_blank" rel="noopener">Reddit node (n8n Docs)</a></li><li><a href="https://docs.n8n.io/integrations/builtin/credentials/reddit/" target="_blank" rel="noopener">Reddit credentials (n8n Docs)</a></li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/" target="_blank" rel="noopener">Schedule Trigger node (n8n Docs)</a></li><li><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier/" target="_blank" rel="noopener">Text Classifier node (n8n Docs)</a></li><li><a href="https://docs.n8n.io/hosting/" target="_blank" rel="noopener">Hosting n8n (n8n Docs)</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README (GitHub)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li><li><a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=n8n-reddit-mention-monitor">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-mention-monitor/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-mention-monitor/">https://redcopilot.certifiedkarma.com/blog/n8n-reddit-mention-monitor/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

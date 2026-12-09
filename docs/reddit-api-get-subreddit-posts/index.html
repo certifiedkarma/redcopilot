@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Subreddit Posts With the Reddit API, Step by Step | RedCopilot guides</title>
+<meta name="description" content="Get subreddit posts with the Reddit API: token, hot, new, top and rising, limit=100 and after paging in Python and JavaScript. Or ask RedCopilot with no key.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Get Subreddit Posts With the Reddit API, Step by Step | RedCopilot guides">
+<meta property="og:description" content="Get subreddit posts with the Reddit API: token, hot, new, top and rising, limit=100 and after paging in Python and JavaScript. Or ask RedCopilot with no key.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Get Subreddit Posts With the Reddit API, Step by Step</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Get an OAuth token, call oauth.reddit.com/r/name/new with limit=100, then pass the after value back until it is empty. Expect to stop near 1000 posts. If you want what a subreddit is saying, not raw JSON, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts&amp;utm_content=answer">RedCopilot</a> by Certified Karma: ask and get the threads, with no Reddit API key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want last month's posts from r/dataengineering for a small side project. You paste the subreddit address with .json on the end into your script. It worked in an old tutorial. Today your script gets sent to a login page and saves nothing.</p>
+
+<p>To get subreddit posts with the Reddit API, you need an OAuth token, a listing call with limit=100, and a loop that follows the after value. This guide shows each step in raw HTTP. If you want the answer, not the pipeline, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">RedCopilot</a> "What did r/dataengineering talk about this month?"</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-before-you-call-the-reddit-api">What do you need before you call the Reddit API?</h2>
+
+<p>You need three things: a client ID and secret, a token, and an honest User-Agent. Without them, Reddit can block the call.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>What it is</th><th>Where it comes from</th></tr></thead><tbody><tr><td data-label="Need">Client ID and secret</td><td data-label="What it is">Your app's name and password</td><td data-label="Where it comes from">An app you made on Reddit before new requests closed</td></tr><tr><td data-label="Need">Access token</td><td data-label="What it is">A short pass your code sends</td><td data-label="Where it comes from">POST to the access&#95;token URL, lasts 1 hour</td></tr><tr><td data-label="Need">User-Agent</td><td data-label="What it is">A line that says who is calling</td><td data-label="Where it comes from">You write it, in Reddit's format</td></tr><tr><td data-label="Need">Python requests or Node 18+</td><td data-label="What it is">Code to send HTTP</td><td data-label="Where it comes from">Your machine</td></tr></tbody></table></div>
+
+<p>Reddit's archived <a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 guide</a> says calls with a token go to oauth.reddit.com, not www.reddit.com. Its <a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">API rules page</a> asks for a User-Agent like `<platform>:<app ID>:<version string> (by /u/<reddit username>)`. Our post on the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-user-agent?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">Reddit API User-Agent</a> covers that line.</p>
+
+<p>Getting a new key is hard now. The reddit-mcp-buddy <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">README</a> says Reddit stopped taking new public API requests on 31 October 2026. Reddit's own <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says unregistered apps lose access from 12 January 2027. The Certified Karma guide to the <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key</a> explains your options.</p>
+
+<p>The RedCopilot way: skip all of this. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-get-subreddit-posts-1.png" alt="Four steps to get subreddit posts from the Reddit API: token, listing call, read after, stop" width="640" height="200" loading="lazy"><figcaption>The whole loop fits on one line: token, call, read after, repeat until empty.</figcaption></figure>
+
+<h2 id="how-do-you-get-an-access-token">How do you get an access token?</h2>
+
+<p>Send your client ID and secret to the access&#95;token URL with grant&#95;type=client&#95;credentials. The OAuth2 guide calls this "Application Only OAuth" and says web apps and scripts use it when no user is logged in. The token comes back as JSON and lasts one hour.</p>
+
+<p>```python UA = "script:dataeng-digest:v1.0 (by /u/your&#95;name)" auth = requests.auth.HTTPBasicAuth(CLIENT&#95;ID, CLIENT&#95;SECRET) r = requests.post("https://www.reddit.com/api/v1/access&#95;token", auth=auth, data={"grant&#95;type": "client&#95;credentials"}, headers={"User-Agent": UA}) token = r.json()["access&#95;token"] ```</p>
+
+<p>The RedCopilot way: open the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">web chat</a> and ask.</p>
+
+<h2 id="which-listing-should-you-call-hot-new-top-or-rising">Which listing should you call: hot, new, top or rising?</h2>
+
+<p>Call new for a full recent record, and top with a time filter for the best posts. Each listing sorts the same subreddit in a different way. Only top and controversial take the t= time filter.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-get-subreddit-posts-2.png" alt="Table of five Reddit listings and whether each one takes the t time filter" width="640" height="260" loading="lazy"><figcaption>Pick the listing by the question you ask. Use top with t=month for "best this month".</figcaption></figure>
+
+<p>The <a href="https://praw.readthedocs.io/en/stable/code_overview/models/subreddit.html" target="_blank" rel="noopener">PRAW subreddit docs</a> list the t values: hour, day, week, month, year and all. PRAW is the main Python wrapper for this API, and its docs mirror Reddit's options. The Certified Karma guide to the <a href="https://certifiedkarma.com/blog/reddit-algorithm" target="_blank" rel="noopener">Reddit algorithm</a> explains how hot, top and rising rank posts.</p>
+
+<p>The RedCopilot way: ask "What is trending in r/dataengineering this month?" and get the top threads.</p>
+
+<h2 id="how-do-you-page-past-the-first-100-posts">How do you page past the first 100 posts?</h2>
+
+<p>Send limit=100, read data.after from the reply, and send it back as after= on the next call. Stop when after comes back empty. Reddit's archived <a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">JSON docs</a> say after is the fullname of the next page and is null when there is no next page.</p>
+
+<p>```python def get&#95;posts(sub, sort="new", t=None): params, posts = {"limit": 100}, [] if t: params["t"] = t while True: r = requests.get(f"https://oauth.reddit.com/r/{sub}/{sort}", params=params, headers={"Authorization": f"bearer {token}", "User-Agent": UA}) data = r.json()["data"] posts += [c["data"] for c in data["children"]] if not data["after"]: return posts params["after"] = data["after"] time.sleep(1) ```</p>
+
+<p>The same loop in JavaScript with fetch:</p>
+
+<p>```js async function getPosts(sub, sort = "new") { const posts = []; let after = ""; do { const url = `https://oauth.reddit.com/r/${sub}/${sort}?limit=100&after=${after}`; const res = await fetch(url, { headers: { Authorization: `bearer ${token}`, "User-Agent": UA } }); const { data } = await res.json(); posts.push(...data.children.map(c => c.data)); after = data.after || ""; } while (after); return posts; } ```</p>
+
+<p>Run this in Node on your server, so your secret and token never reach a web page. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">Reddit API pagination</a> adds a duplicate check for listings that shift while you page.</p>
+
+<h2 id="what-does-one-post-look-like-in-the-json">What does one post look like in the JSON?</h2>
+
+<p>Each post sits in data.children as an object with kind "t3" and a data block. The JSON docs list the fields. These are the ones most projects keep:</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-get-subreddit-posts-3.png" alt="The JSON shape of one Reddit post with kind t3 and its main data fields" width="640" height="250" loading="lazy"><figcaption>Save name, not just id: name is what after and before expect.</figcaption></figure>
+
+<p>Keep name, because it is the fullname you page with. Keep created&#95;utc, because it lets you sort and slice by date later. Our list of <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">Reddit API post fields</a> explains the rest.</p>
+
+<h2 id="where-does-the-1000-item-wall-hit">Where does the 1000 item wall hit?</h2>
+
+<p>It hits at about 1,000 posts per listing, even if the subreddit has far more. The <a href="https://praw.readthedocs.io/en/stable/code_overview/other/listinggenerator.html" target="_blank" rel="noopener">PRAW ListingGenerator docs</a> say "Most of Reddit's listings contain a maximum of 1000 items, and are returned 100 at a time." So after about 10 pages, after comes back empty.</p>
+
+<p>A busy subreddit holds far more posts than that, so one listing only shows the newest slice. Our explainer on the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-1000-limit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">1000 item limit</a> covers the ways past it.</p>
+
+<h2 id="what-mistakes-break-a-subreddit-post-fetch">What mistakes break a subreddit post fetch?</h2>
+
+<p>Most failures come from four small slips. Fix these before you blame the API.</p>
+
+<ul><li><strong>Calling www.reddit.com with a token.</strong> Token calls go to oauth.reddit.com.</li><li><strong>A default User-Agent.</strong> The API rules page says default ones like "Python/urllib" are "drastically limited".</li><li><strong>No pause between pages.</strong> Reddit's <a href="https://redditinc.com/news/apifacts" target="_blank" rel="noopener">API facts page</a> sets the free limit at 100 queries a minute per OAuth client ID.</li><li><strong>Using the data for a business without a deal.</strong> The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs "a separate agreement with Reddit."</li></ul>
+
+<h2 id="why-use-redcopilot-to-read-a-subreddit">Why use RedCopilot to read a subreddit?</h2>
+
+<p>For reading what a subreddit is saying without building a fetcher, our pick is RedCopilot, for three reasons:</p>
+
+<ul><li><strong>No key and no token code.</strong> You ask; RedCopilot handles the Reddit side.</li><li><strong>Answers, not rows.</strong> Ask "What are people in r/dataengineering asking about this week?" and get the threads with links.</li><li><strong>Works where you code.</strong> Add it to Cursor or Claude Code with an MCP key from Starter or Pro. The steps are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">app page</a>.</li></ul>
+
+<p>Try it now: ask RedCopilot "What is trending in r/dataengineering this week?" at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-get-subreddit-posts-without-an-api-key">Can I get subreddit posts without an API key?</h3>
+
+<p>Reddit's API wants a token, and new keys are hard to get. To read what a subreddit says with no key, try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="why-does-my-loop-stop-after-about-10-pages">Why does my loop stop after about 10 pages?</h3>
+
+<p>Because most listings hold about 1,000 items, and 10 pages of 100 reach that. Switch sort orders or use an archive for more.</p>
+
+<h3 id="how-many-requests-can-i-make-per-minute">How many requests can I make per minute?</h3>
+
+<p>Reddit's API facts page says 100 queries a minute per OAuth client ID on the free tier. A pause of one second between pages keeps you well under it.</p>
+
+<h3 id="can-i-get-every-post-a-subreddit-ever-had">Can I get every post a subreddit ever had?</h3>
+
+<p>Not from one listing, because it stops near 1,000. Need a full history or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to that side project. The script that got sent to a login page now has a token, a loop and a stop rule. Or you skip the code and ask RedCopilot what r/dataengineering said this month.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 (Reddit's archived wiki on GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">API rules (Reddit's archived wiki on GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">JSON (Reddit's archived wiki on GitHub)</a></li><li><a href="https://redditinc.com/news/apifacts" target="_blank" rel="noopener">Reddit API facts</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration</a></li><li><a href="https://praw.readthedocs.io/en/stable/code_overview/models/subreddit.html" target="_blank" rel="noopener">PRAW: Subreddit</a></li><li><a href="https://praw.readthedocs.io/en/stable/code_overview/other/listinggenerator.html" target="_blank" rel="noopener">PRAW: ListingGenerator</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-subreddit-posts">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts/">https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

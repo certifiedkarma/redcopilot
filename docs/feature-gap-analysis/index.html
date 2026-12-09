@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Gap Analysis From Competitor Complaints (2026) | RedCopilot guides</title>
+<meta name="description" content="Run a feature gap analysis from what rival users ask for: a competitor by feature by thread count matrix. RedCopilot finds the Reddit threads to count.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/feature-gap-analysis/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Feature Gap Analysis From Competitor Complaints (2026) | RedCopilot guides">
+<meta property="og:description" content="Run a feature gap analysis from what rival users ask for: a competitor by feature by thread count matrix. RedCopilot finds the Reddit threads to count.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/feature-gap-analysis/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Feature Gap Analysis From Competitor Complaints (2026)</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Build a matrix of competitors, requested features and thread counts. Collect requests from each rival&#x27;s public idea board and from Reddit, merge the duplicates, then count. Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis&amp;utm_content=answer">RedCopilot</a> by Certified Karma to find the Reddit threads where users of each rival ask for what is missing. Features asked for across two or more rivals are your gaps.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You are building a new project management tool. You list every feature Asana and ClickUp have, then copy most of them. Three months later, your tool looks like a smaller copy, and nobody has a reason to switch.</p>
+
+<p>A feature gap analysis starts from the other side: what rival users keep asking for and still do not have. The fastest way to find those asks on Reddit is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">RedCopilot</a>. Ask it "What features do people want in a project management tool?" and you get the threads to count.</p>
+
+<h2 id="what-is-the-fastest-way-to-run-a-feature-gap-analysis">What is the fastest way to run a feature gap analysis?</h2>
+
+<p>The fastest way is a simple matrix: competitors across the top, requested features down the side, and a count in each cell. You fill it from two places. The first is each rival's own public idea board. The second is Reddit, where users complain in their own words.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor. It is our top pick for the Reddit half of this job, for three reasons:</p>
+
+<ul><li>It finds the subreddits where users of each rival talk.</li><li>It searches threads by topic, so "Asana recurring tasks" turns into a list you can count.</li><li>You do not need a Reddit API key. RedCopilot handles the Reddit side.</li></ul>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/feature-gap-analysis-1.png" alt="Four steps of a feature gap analysis from rival list to marked gaps" width="640" height="220" loading="lazy"><figcaption>The four steps of a feature gap analysis built from competitor complaints.</figcaption></figure>
+
+<p>Try it now: ask RedCopilot "What do people in r/projectmanagement wish their tool could do?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need a short rival list, a sheet and two sources per rival. Keep the list to the tools your buyers already compare. For project management, that is often Asana and ClickUp, plus one more your buyers name.</p>
+
+<div class="tbl"><table><thead><tr><th>You need</th><th>Example</th><th>The RedCopilot way</th></tr></thead><tbody><tr><td data-label="You need">2 to 4 rivals</td><td data-label="Example">Asana, ClickUp</td><td data-label="The RedCopilot way">"Which tools do people in r/ProductManagement compare?"</td></tr><tr><td data-label="You need">Their idea boards</td><td data-label="Example">Asana forum, ClickUp feedback board</td><td data-label="The RedCopilot way">Open them yourself</td></tr><tr><td data-label="You need">Buyer subreddits</td><td data-label="Example">r/projectmanagement, r/ProductManagement</td><td data-label="The RedCopilot way">"Which subreddits fit a project management app?"</td></tr><tr><td data-label="You need">A sheet</td><td data-label="Example">Rows for asks, columns for rivals</td><td data-label="The RedCopilot way">Paste counts as you go</td></tr></tbody></table></div>
+
+<p>For scale, r/projectmanagement had about 244K members and r/ProductManagement about 287K, per the <a href="https://certifiedkarma.com/subreddits/projectmanagement/" target="_blank" rel="noopener">Certified Karma page for r/projectmanagement</a> and the <a href="https://certifiedkarma.com/subreddits/productmanagement/" target="_blank" rel="noopener">r/ProductManagement page</a>. Both say no self-promotion, so you read and count there. You do not pitch.</p>
+
+<h2 id="where-do-you-collect-competitor-feature-requests">Where do you collect competitor feature requests?</h2>
+
+<p>Start with the rival's own public idea board, because the vote counts are already there. Asana runs a <a href="https://forum.asana.com/c/forum-en/product-feedback/20" target="_blank" rel="noopener">Product Ideas forum</a>. ClickUp runs a <a href="https://feedback.clickup.com/" target="_blank" rel="noopener">feedback board</a> whose Feature Requests section held 15,234 posts when we opened it on 9 Dec 2026.</p>
+
+<p>Then go to Reddit. Idea boards hold the polite asks. Reddit holds the angry ones, plus the posts where someone says they left. Ask RedCopilot "Search for posts about Asana recurring tasks from the last month" and save each thread link in your sheet.</p>
+
+<p>Our <a href="https://redcopilot.certifiedkarma.com/blog/competitor-complaints-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">guide to finding competitor complaints</a> covers the search words that work best.</p>
+
+<h2 id="how-do-you-merge-duplicate-requests">How do you merge duplicate requests?</h2>
+
+<p>You merge by the job the user wants done, not by the words they use. "Calendar by launch date" and "custom date fields in calendar view" are the same job. Give each job one row and keep a short label.</p>
+
+<p>A simple rule works well. If two asks would be closed by the same change, they share a row. If one ask needs a second change, split it. Back in that copy-everything plan, this is the step that turns a pile of loose wishes into a few clear rows.</p>
+
+<h2 id="what-does-a-filled-matrix-look-like-for-project-management-tools">What does a filled matrix look like for project management tools?</h2>
+
+<p>Here is a real one. The votes come from each rival's own board, opened on 9 Dec 2026. The last column is where your Reddit counts go.</p>
+
+<div class="tbl"><table><thead><tr><th>Requested feature</th><th>Asana Product Ideas</th><th>ClickUp feedback board</th><th>Reddit threads</th></tr></thead><tbody><tr><td data-label="Requested feature">Calendar built on a custom date field</td><td data-label="Asana Product Ideas">497 votes, open</td><td data-label="ClickUp feedback board">81 votes, planned, plus 234 for timeline and workload views</td><td data-label="Reddit threads">Count with RedCopilot</td></tr><tr><td data-label="Requested feature">One place to manage automations</td><td data-label="Asana Product Ideas">650 votes for a rules library, open</td><td data-label="ClickUp feedback board">2.5k votes, planned</td><td data-label="Reddit threads">Count with RedCopilot</td></tr><tr><td data-label="Requested feature">See all recurring tasks</td><td data-label="Asana Product Ideas">1,441 votes, open</td><td data-label="ClickUp feedback board">Recurring Tasks category holds 150 posts</td><td data-label="Reddit threads">Count with RedCopilot</td></tr><tr><td data-label="Requested feature">Several assignees on one task</td><td data-label="Asana Product Ideas">2,419 votes, open</td><td data-label="ClickUp feedback board">Not checked</td><td data-label="Reddit threads">Count with RedCopilot</td></tr><tr><td data-label="Requested feature">All my tasks across workspaces</td><td data-label="Asana Product Ideas">1,112 votes, open</td><td data-label="ClickUp feedback board">Not checked</td><td data-label="Reddit threads">Count with RedCopilot</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/feature-gap-analysis-2.png" alt="Matrix of three requested features across Asana and ClickUp with vote counts" width="640" height="260" loading="lazy"><figcaption>Source: Asana Product Ideas forum and ClickUp feedback board, opened 9 Dec 2026.</figcaption></figure>
+
+<p>Read it row by row. Two rows show up on both boards and are still open or only planned: calendars on custom dates, and one place to run automations. Those are shared gaps. A new tool that does both well gives Asana and ClickUp users a reason to look.</p>
+
+<h2 id="how-do-you-count-reddit-threads-for-each-cell">How do you count Reddit threads for each cell?</h2>
+
+<p>You count threads, not comments, for one rival and one ask at a time, over the same window. Three months is a good start. Ask RedCopilot "Find posts about ClickUp automations from the last 3 months" and count the threads that ask for the change.</p>
+
+<p>Write down the thread links, not only the number. When you pitch the roadmap later, a link to a real complaint beats a chart. RedCopilot finds the threads. Want the counts in one table per rival? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="how-do-you-decide-which-gaps-to-build">How do you decide which gaps to build?</h2>
+
+<p>You build the gaps that show up across rivals and that you can do better, then score them. A gap on one rival's board is a chance to win that rival's users. A gap on two boards is a chance to win a category.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/feature-gap-analysis-3.png" alt="Decision flow that sorts a feature request into shared gap, single gap or parity" width="640" height="250" loading="lazy"><figcaption>Shared gaps go to the top of your scoring list.</figcaption></figure>
+
+<p>Then put each gap through a score. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/feature-prioritization-with-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">feature prioritization with thread counts</a> shows how to turn Reddit counts into the Reach part of a RICE score.</p>
+
+<h2 id="what-mistakes-ruin-a-feature-gap-analysis">What mistakes ruin a feature gap analysis?</h2>
+
+<p>The most common mistake is copying the rival's feature list instead of its users' asks. Others are easy to avoid:</p>
+
+<div class="tbl"><table><thead><tr><th>Mistake</th><th>Why it hurts</th><th>Fix</th></tr></thead><tbody><tr><td data-label="Mistake">Only reading idea boards</td><td data-label="Why it hurts">You miss people who already left</td><td data-label="Fix">Add Reddit threads</td></tr><tr><td data-label="Mistake">Counting comments</td><td data-label="Why it hurts">One long fight looks like demand</td><td data-label="Fix">Count threads</td></tr><tr><td data-label="Mistake">Mixing time windows</td><td data-label="Why it hurts">Old boards look bigger</td><td data-label="Fix">Same window for every cell</td></tr><tr><td data-label="Mistake">Skipping "planned" tags</td><td data-label="Why it hurts">The rival ships it next month</td><td data-label="Fix">Note the status in the cell</td></tr><tr><td data-label="Mistake">Pitching in the threads</td><td data-label="Why it hurts">Mods remove it, users remember</td><td data-label="Fix">Read and count only</td></tr></tbody></table></div>
+
+<p>On that last point, Reddit's own <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a> ask you to "participate authentically in communities where you have a personal interest". Research is fine. Hidden ads are not. If you want rivals' talk tracked inside Reddit, <a href="https://www.business.reddit.com/pro" target="_blank" rel="noopener">Reddit Pro</a> is Reddit's free business tool for tracking keywords about "your business, products, competitors, and more."</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="what-is-a-feature-gap-analysis">What is a feature gap analysis?</h3>
+
+<p>It is a side-by-side look at what users want and what each product has. A gap is something users keep asking for that no rival does well yet. Building from gaps gives buyers a reason to switch.</p>
+
+<h3 id="how-many-competitors-should-be-in-the-matrix">How many competitors should be in the matrix?</h3>
+
+<p>Two to four. More than that and the sheet turns into a feature catalog. Pick the tools your buyers name most when they compare options in threads.</p>
+
+<h3 id="is-a-planned-feature-still-a-gap">Is a planned feature still a gap?</h3>
+
+<p>For now, yes, but a short one. A "planned" tag on a rival's board means they intend to build it. Keep the row and note the tag. Our <a href="https://redcopilot.certifiedkarma.com/blog/find-feature-requests?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">feature request guide</a> shows how to watch these asks over time.</p>
+
+<h3 id="can-i-run-this-without-reddit-api-access">Can I run this without Reddit API access?</h3>
+
+<p>Yes. RedCopilot handles the Reddit side, so you search threads. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to that copy-everything plan. Now you have five rows, two shared gaps and real counts behind each one. Fill your Reddit column with RedCopilot in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis" target="_blank" rel="noopener">web chat</a>, then build what rival users are still waiting for. For more on reading rivals, see the <a href="https://certifiedkarma.com/blog/reddit-competitor-analysis" target="_blank" rel="noopener">Certified Karma guide to Reddit competitor analysis</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://forum.asana.com/c/forum-en/product-feedback/20" target="_blank" rel="noopener">Asana Community: Product Ideas forum</a>, top ideas opened 9 Dec 2026</li><li><a href="https://feedback.clickup.com/" target="_blank" rel="noopener">ClickUp Feedback board</a>, opened 9 Dec 2026</li><li><a href="https://feedback.clickup.com/feature-requests/p/manage-automations-across-the-entire-workspace-from-a-single-place" target="_blank" rel="noopener">ClickUp: Manage Automations across the entire Workspace</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://www.business.reddit.com/pro" target="_blank" rel="noopener">Reddit Pro (Reddit for Business)</a></li><li>Member counts: <a href="https://certifiedkarma.com/subreddits/" target="_blank" rel="noopener">Certified Karma subreddit directory</a>, checked late Nov 2026</li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=feature-gap-analysis">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/feature-gap-analysis/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/feature-gap-analysis/">https://redcopilot.certifiedkarma.com/blog/feature-gap-analysis/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

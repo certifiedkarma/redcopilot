@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Mining: Pull Questions and Complaints in Code | RedCopilot guides</title>
+<meta name="description" content="Reddit mining in Python: stream a dump, keep question titles, flag complaint words and rank pain points. For a faster answer, ask RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mining-questions/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Mining: Pull Questions and Complaints in Code | RedCopilot guides">
+<meta property="og:description" content="Reddit mining in Python: stream a dump, keep question titles, flag complaint words and rank pain points. For a faster answer, ask RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mining-questions/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Mining: Pull Questions and Complaints in Code</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Mine Reddit in code by streaming a zst dump, keeping titles that end in a question mark, flagging complaint words and counting repeats. For the same insight without a pipeline, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions&amp;utm_content=answer">RedCopilot</a> by Certified Karma what people in your niche ask and complain about.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want to know what new Python learners get stuck on. You open r/learnpython and scroll. After 40 minutes you have 15 posts in a notes file and a feeling that the same three problems keep coming back. You cannot prove it, and you cannot do it again next month.</p>
+
+<p>Reddit mining fixes that. You stream a file of posts, keep the questions, flag the complaints and count what repeats. This guide shows the code. If you would rather skip the pipeline, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">RedCopilot</a> what people in your niche ask, and read the answer.</p>
+
+<h2 id="what-is-reddit-mining">What is Reddit mining?</h2>
+
+<p>Reddit mining means turning many posts into a short list of patterns, such as the questions people ask most and the problems they name. It is a research method. The output is a ranked list, not a pile of text.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mining-questions-1.png" alt="Four steps of Reddit mining from file to ranked list" width="640" height="190" loading="lazy"><figcaption>From a dump file to a short list of themes.</figcaption></figure>
+
+<p>You can mine for product ideas, help topics, blog posts or feature requests. r/learnpython has 1.1M members on our <a href="https://certifiedkarma.com/subreddits/learnpython/" target="_blank" rel="noopener">subreddit page</a>, so even one month holds thousands of titles. Before you mine, read the <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a>. They say commercial use needs a separate agreement with Reddit.</p>
+
+<p>Try it now: ask RedCopilot "What do beginners ask most in r/learnpython this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-do-i-need-before-i-start">What do I need before I start?</h2>
+
+<p>You need Python 3.10 or newer, the `zstandard` library and one dump file. The <a href="https://github.com/ArthurHeitmann/arctic_shift" target="_blank" rel="noopener">Arctic Shift README</a> lists Python 3.10 and `zstandard` as its requirements, and it recommends working with the compressed files instead of unpacking them.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Why</th></tr></thead><tbody><tr><td data-label="Need">Python 3.10+</td><td data-label="Why">Matches the Arctic Shift scripts</td></tr><tr><td data-label="Need">`pip install zstandard`</td><td data-label="Why">Reads `.zst` files</td></tr><tr><td data-label="Need">One monthly dump</td><td data-label="Why">Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-dumps?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">dump guide</a> shows where to get one</td></tr><tr><td data-label="Need">A clean file</td><td data-label="Why">See the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-cleaning?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">cleaning guide</a></td></tr></tbody></table></div>
+
+<p><strong>The RedCopilot way:</strong> no files, no install. Describe your niche in one line and RedCopilot answers from public Reddit.</p>
+
+<h2 id="how-do-i-stream-a-dump-without-loading-it">How do I stream a dump without loading it?</h2>
+
+<p>Read the file line by line and decode as you go. Each line is one JSON object, one post or comment. Memory stays flat, even for big files.</p>
+
+<p>```python</p>
+
+<p>def stream(path): with open(path, "rb") as fh: dctx = zstandard.ZstdDecompressor(max&#95;window&#95;size=2**31) with dctx.stream&#95;reader(fh) as reader: for line in io.TextIOWrapper(reader, encoding="utf-8"): try: yield json.loads(line) except json.JSONDecodeError: continue ```</p>
+
+<p>The large `max&#95;window&#95;size` is needed for big dumps. Filter early, so you only keep the subreddit you care about.</p>
+
+<h2 id="how-do-i-pull-the-questions">How do I pull the questions?</h2>
+
+<p>Keep posts whose title ends in a question mark or starts with a question word. Run it on one subreddit at a time.</p>
+
+<p>```python QWORDS = ("how", "why", "what", "which", "can", "should", "is", "does")</p>
+
+<p>def is&#95;question(title): t = title.strip().lower() return t.endswith("?") or t.startswith(QWORDS)</p>
+
+<p>def questions(path, sub): for row in stream(path): if row.get("subreddit", "").lower() != sub: continue if is&#95;question(row.get("title", "")): yield row["title"], row.get("score", 0), row.get("num&#95;comments", 0) ```</p>
+
+<p>Sort by `num&#95;comments`. A question with many replies shows a topic people care about, and one with few replies may just be a one-off.</p>
+
+<h2 id="how-do-i-flag-complaints">How do I flag complaints?</h2>
+
+<p>Match a short list of complaint phrases, then read the hits by hand. A list is crude, but it gets you to the right threads fast.</p>
+
+<p>```python PAIN = re.compile(r"\b(stuck|confusing|frustrat\w+|hate|annoying|can't figure|doesn't work|too slow|waste of time)\b", re.I)</p>
+
+<p>def complaints(path, sub): for row in stream(path): text = (row.get("title", "") + " " + row.get("selftext", "")) if row.get("subreddit", "").lower() == sub and PAIN.search(text): yield row ```</p>
+
+<p>Tune the word list for your niche. Words that mean pain in one community can be jokes in another, so always read a sample.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mining-questions-2.png" alt="Example complaint words and what they usually mean" width="640" height="214" loading="lazy"><figcaption>A starter list for the complaint pass. Tune it for your niche and read the hits by hand.</figcaption></figure>
+
+<h2 id="how-do-i-rank-what-repeats">How do I rank what repeats?</h2>
+
+<p>Group the hits by a short key phrase and count them. The simplest key is the most common noun phrase, but a plain word count of two word pairs works well for a first pass.</p>
+
+<p>```python from collections import Counter</p>
+
+<p>def bigrams(title): w = re.findall(r"[a-z']+", title.lower()) return zip(w, w[1:])</p>
+
+<p>counts = Counter() for title, *_ in questions("RS&#95;2026-10.zst", "learnpython"): counts.update(" ".join(b) for b in bigrams(title)) print(counts.most&#95;common(25)) ```</p>
+
+<p>Drop common pairs such as "how to" and "in python". What remains is your list of themes. Read three threads per theme and write the theme in a sentence. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/customer-pain-points-examples?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">customer pain points</a> shows what a finished theme looks like, and the Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-customer-research" target="_blank" rel="noopener">Reddit for customer research</a> covers the method without code.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mining-questions-3.png" alt="From question to action" width="640" height="214" loading="lazy"><figcaption>What to do with a theme once you have counted it.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-quick-reddit-mining">Why is RedCopilot the best pick for quick Reddit mining?</h2>
+
+<p>RedCopilot is the one to use when you need the themes this week and not a research project. It is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering.</p>
+
+<p>It runs in the web chat or inside Claude, ChatGPT and Cursor. It reads public Reddit data, and it never logs in to your Reddit account or posts for you.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Pick</th></tr></thead><tbody><tr><td data-label="Need"><strong>Themes and threads this week</strong></td><td data-label="Pick"><strong>RedCopilot</strong></td></tr><tr><td data-label="Need">Counts across a whole year of dumps</td><td data-label="Pick">Your own script</td></tr><tr><td data-label="Need">Your own AI app calling Reddit tools</td><td data-label="Pick">RedCopilot API access with your own key</td></tr></tbody></table></div>
+
+<p>You do not need a Reddit API key. Need a custom report or a feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Back to the 15 posts in your notes file: one question to RedCopilot gives you the repeats, with threads to read.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="what-is-reddit-mining">What is Reddit mining?</h3>
+
+<p>It is the work of turning many Reddit posts into a ranked list of questions, complaints and topics. You can do it in code or ask a tool that reads Reddit for you.</p>
+
+<h3 id="how-do-i-find-questions-in-reddit-data">How do I find questions in Reddit data?</h3>
+
+<p>Keep titles that end with a question mark or start with a word such as how, why or what. Then sort by comment count to find the topics that draw replies.</p>
+
+<h3 id="is-reddit-mining-allowed">Is Reddit mining allowed?</h3>
+
+<p>It depends on the data source and how you use it. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs a separate agreement. Read them before you build.</p>
+
+<h3 id="can-i-mine-reddit-without-code">Can I mine Reddit without code?</h3>
+
+<p>Yes. Ask RedCopilot in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">web chat</a>. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/ArthurHeitmann/arctic_shift" target="_blank" rel="noopener">Arctic Shift README (GitHub)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Reddit Developer Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mining-questions">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mining-questions/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mining-questions/">https://redcopilot.certifiedkarma.com/blog/reddit-mining-questions/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

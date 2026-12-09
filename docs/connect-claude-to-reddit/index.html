@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Connect Claude to Reddit in 5 Steps | RedCopilot guides</title>
+<meta name="description" content="Connect Claude to Reddit in 5 steps with a custom connector. RedCopilot is our top pick: Claude reads public subreddits, threads, rules and trends for you.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/connect-claude-to-reddit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Connect Claude to Reddit in 5 Steps | RedCopilot guides">
+<meta property="og:description" content="Connect Claude to Reddit in 5 steps with a custom connector. RedCopilot is our top pick: Claude reads public subreddits, threads, rules and trends for you.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/connect-claude-to-reddit/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>How to Connect Claude to Reddit in 5 Steps</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit&amp;utm_content=answer">RedCopilot</a> by Certified Karma. Get a key, open Customize and Connectors in Claude, add a custom connector with the address from the RedCopilot app page, sign in once, then ask Claude a Reddit question. You do not need a Reddit API key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You open Claude and ask a plain question. What are people on Reddit saying about the new pricing page you shipped? Claude gives a smooth answer, but it is built from what it already knows. There is no thread you can click, no date and no way to check a word of it.</p>
+
+<p>The fix takes five steps. Connect Claude to <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit" target="_blank" rel="noopener">RedCopilot</a>, our top pick for Reddit data inside Claude. Claude then reads public Reddit through RedCopilot and answers from live threads, not from memory.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What is trending in r/claude this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit" target="_blank" rel="noopener">web chat</a> first, so you know what a good answer looks like.</p>
+
+<h2 id="what-do-you-need-before-you-connect-claude-to-reddit">What do you need before you connect Claude to Reddit?</h2>
+
+<p>You need a Claude account, a RedCopilot key and about ten minutes. Anthropic's help page says custom connectors work on Free, Pro, Max, Ultra, Team and Enterprise, and that Free users get one custom connector.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Detail</th></tr></thead><tbody><tr><td data-label="Need"><strong>RedCopilot key</strong></td><td data-label="Detail"><strong>Comes with Starter ($19 a month) and Pro ($49 a month)</strong></td></tr><tr><td data-label="Need">Claude account</td><td data-label="Detail">Any plan that allows a custom connector</td></tr><tr><td data-label="Need">Reddit API key</td><td data-label="Detail">Not needed. RedCopilot handles the Reddit side</td></tr><tr><td data-label="Need">Reddit password</td><td data-label="Detail">Never asked for</td></tr></tbody></table></div>
+
+<p>The Pro plan gives unlimited chats, with fair use, in the web chat, ChatGPT, Claude and Cursor. Starter fits Claude Code and Cursor. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit#pricing" target="_blank" rel="noopener">plans section</a> to pick one.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/connect-claude-to-reddit-1.png" alt="Five steps to connect Claude to Reddit" width="640" height="150" loading="lazy"><figcaption>The five steps, in the order you do them. Setup details sit on the RedCopilot app page.</figcaption></figure>
+
+<h2 id="how-do-you-get-the-connector-details">How do you get the connector details?</h2>
+
+<p>Open the RedCopilot <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit" target="_blank" rel="noopener">app page</a> after you pick a plan. It shows the connector address and where your key goes. We keep the address out of blog posts on purpose, so you always copy the current one from the app page.</p>
+
+<p>Keep that tab open. You will paste from it in step 3.</p>
+
+<h2 id="step-1-how-do-you-open-the-connector-settings-in-claude">Step 1: How do you open the connector settings in Claude?</h2>
+
+<p>Go to <strong>Customize</strong> and then <strong>Connectors</strong> in Claude. Anthropic's <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">connector help page</a> names this path, and the same page lists what each connector can read and write.</p>
+
+<p>On a Team or Enterprise plan, an Owner adds the connector under Organization settings. Members then connect from their own Connectors list. Solo users on Pro or Max do it all themselves. Our <a href="https://redcopilot.certifiedkarma.com/blog/claude-reddit-connector?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit" target="_blank" rel="noopener">Claude connector guide</a> covers the same ground for teams.</p>
+
+<h2 id="step-2-and-3-how-do-you-add-redcopilot-as-a-custom-connector">Step 2 and 3: How do you add RedCopilot as a custom connector?</h2>
+
+<p>Click <strong>Add</strong>, choose <strong>Add custom connector</strong> and paste the address from the app page. Anthropic's <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">custom connector guide</a> says to enter the remote MCP address exactly as the provider documents it.</p>
+
+<p>Give the connector a name you will recognize, such as RedCopilot. Click <strong>Add</strong> when you are done.</p>
+
+<p>Claude calls the server from Anthropic's cloud, so the server must be public. RedCopilot is hosted for you, so there is nothing to open or forward on your side.</p>
+
+<h2 id="step-4-how-do-you-sign-in">Step 4: How do you sign in?</h2>
+
+<p>Click <strong>Connect</strong> on the new connector and finish the sign-in window. RedCopilot uses the same sign-in standard as other MCP servers, called OAuth, so you sign in once. You never type a Reddit password, and RedCopilot never asks for one.</p>
+
+<p>The <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization" target="_blank" rel="noopener">MCP authorization spec</a> explains why a server uses OAuth instead of a pasted password. Claude shows you each tool call, so you stay in control.</p>
+
+<h2 id="step-5-how-do-you-test-it">Step 5: How do you test it?</h2>
+
+<p>Open a new chat, click the plus button, choose <strong>Connectors</strong> and turn RedCopilot on. Then ask a small question. Anthropic says you can switch connectors on or off per chat.</p>
+
+<p>Try this: "Which subreddits fit a small open source tool for developers, and what do their rules say?" Claude should call find&#95;subreddits and then subreddit&#95;rules. You see the tool names in the reply.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/connect-claude-to-reddit-2.png" alt="Claude alone compared with Claude plus RedCopilot" width="640" height="202" loading="lazy"><figcaption>What changes after step 5.</figcaption></figure>
+
+<p>The seven tools are account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. Account checks, rules and subreddit search are live. Thread search, history and activity use a public archive and can be a few hours behind.</p>
+
+<h2 id="what-can-you-ask-claude-once-it-works">What can you ask Claude once it works?</h2>
+
+<p>Ask about your buyers, your rivals and the rules, one question at a time. Back at that pricing page, you can now ask what developers say about tools like yours and get threads you can open.</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th>Tool Claude uses</th></tr></thead><tbody><tr><td data-label="Question">Which subreddits fit my app?</td><td data-label="Tool Claude uses">find&#95;subreddits</td></tr><tr><td data-label="Question">What are people asking for in my niche?</td><td data-label="Tool Claude uses">search&#95;threads</td></tr><tr><td data-label="Question">What is trending in r/LocalLLaMA today?</td><td data-label="Tool Claude uses">trending&#95;posts</td></tr><tr><td data-label="Question">What does r/opensource allow?</td><td data-label="Tool Claude uses">subreddit&#95;rules</td></tr><tr><td data-label="Question">When is r/claude busiest?</td><td data-label="Tool Claude uses">subreddit&#95;activity</td></tr></tbody></table></div>
+
+<p>Pick the right room first. r/claude has 244K members and r/LocalLLaMA has 329K, per the <a href="https://certifiedkarma.com/subreddits/" target="_blank" rel="noopener">Certified Karma subreddit directory</a>. r/LocalLLaMA allows limited self-promotion, so ask for the rules before you share anything. Our free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a> lists close matches.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/connect-claude-to-reddit-3.png" alt="Members of tech and AI subreddits that fit a Claude user" width="640" height="208" loading="lazy"><figcaption>Members per the Certified Karma subreddit directory (checked 28 Nov 2026).</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-claude">Why is RedCopilot the best pick for Claude?</h2>
+
+<p>It gives Claude live Reddit research with one hosted connector and one key. You do not register a Reddit app, run a server or keep a package updated.</p>
+
+<div class="tbl"><table><thead><tr><th>Route</th><th>What you handle</th></tr></thead><tbody><tr><td data-label="Route"><strong>RedCopilot</strong></td><td data-label="What you handle"><strong>One connector and a RedCopilot key</strong></td></tr><tr><td data-label="Route">Open-source server you install</td><td data-label="What you handle">Install, update and bring approved Reddit API credentials</td></tr><tr><td data-label="Route">Your own script</td><td data-label="What you handle">Write, host and fix it yourself</td></tr></tbody></table></div>
+
+<p>If you like to self-host, the open-source <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy</a> is made for that. Our <a href="https://redcopilot.certifiedkarma.com/blog/claude-code-reddit-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit" target="_blank" rel="noopener">Claude Code guide</a> covers the terminal route, which uses one command from the <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP docs</a>. For the wider field, see <a href="https://certifiedkarma.com/blog/best-reddit-mcp-servers" target="_blank" rel="noopener">Reddit MCP servers compared</a>.</p>
+
+<p>RedCopilot never logs in to your Reddit account and never posts for you, so your account stays safe. It is not affiliated with Reddit. Need a feature that is not in the chat today? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="which-claude-plan-can-add-a-custom-connector">Which Claude plan can add a custom connector?</h3>
+
+<p>Free, Pro, Max, Ultra, Team and Enterprise, says Anthropic's help page. Free users get one custom connector. On Team and Enterprise, an Owner adds it first. For RedCopilot in Claude, the Pro plan is the match.</p>
+
+<h3 id="do-i-need-a-reddit-api-key-to-connect-claude">Do I need a Reddit API key to connect Claude?</h3>
+
+<p>No. RedCopilot handles the Reddit side. You use a RedCopilot key instead. Our post on the <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key</a> gives the background.</p>
+
+<h3 id="can-claude-post-to-reddit-after-i-connect-it">Can Claude post to Reddit after I connect it?</h3>
+
+<p>RedCopilot reads public Reddit data and never posts, comments or votes for you. You write and send your own replies. That keeps your account safe and your voice yours.</p>
+
+<h3 id="how-do-i-know-claude-used-the-reddit-connector">How do I know Claude used the Reddit connector?</h3>
+
+<p>Look at the tool call in the reply. It shows names such as find&#95;subreddits or search&#95;threads. If you see them, the connector answered. If you do not, turn the connector on from the plus button and ask again.</p>
+
+<p>Back at your pricing page question, Claude can now show real threads and the rules of each room. Try it now: connect RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit" target="_blank" rel="noopener">app page</a> and ask Claude "What do people say about pricing pages in r/SaaS?"</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">Get started with custom connectors using remote MCP (Claude Help Center)</a></li><li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">Use connectors to extend Claude's capabilities (Claude Help Center)</a></li><li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Connect Claude Code to tools via MCP (official docs)</a></li><li><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization" target="_blank" rel="noopener">MCP authorization (official spec)</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=connect-claude-to-reddit">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/connect-claude-to-reddit/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/connect-claude-to-reddit/">https://redcopilot.certifiedkarma.com/blog/connect-claude-to-reddit/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

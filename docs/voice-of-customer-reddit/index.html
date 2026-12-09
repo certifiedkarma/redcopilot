@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice of Customer Research on Reddit: Build a Swipe File | RedCopilot guides</title>
+<meta name="description" content="Voice of customer research for copy: save Reddit phrases with subreddit, upvotes, emotion and funnel stage. RedCopilot finds the threads; you fill the file.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/voice-of-customer-reddit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Voice of Customer Research on Reddit: Build a Swipe File | RedCopilot guides">
+<meta property="og:description" content="Voice of customer research for copy: save Reddit phrases with subreddit, upvotes, emotion and funnel stage. RedCopilot finds the threads; you fill the file.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/voice-of-customer-reddit/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Voice of Customer Research on Reddit: Build a Swipe File</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit&amp;utm_content=answer">RedCopilot</a> by Certified Karma to find the threads where your buyers describe their problem, then save their exact phrases in a swipe file. Give each phrase five columns: the words, the subreddit, the upvotes, the emotion and the funnel stage. Those last two tell you if it becomes a headline, a bullet or a button.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You are writing the landing page for a houseplant care app. You type "Smart plant care, made simple" and stop. It sounds like every other app. You know plant owners talk about their plants every day, but you never saved a single word they said.</p>
+
+<p>Voice of customer research for copy fixes that. You collect the exact phrases buyers use, sort them, and drop them into the page where they fit. The fastest way to find those phrases is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit" target="_blank" rel="noopener">RedCopilot</a>. It shows the subreddits where your buyers talk and the threads worth reading this week.</p>
+
+<h2 id="what-do-you-need-for-a-voice-of-customer-swipe-file">What do you need for a voice of customer swipe file?</h2>
+
+<p>You need a sheet with five columns, three subreddits, and about an hour a week. The columns do the sorting for you later, so do not skip any.</p>
+
+<div class="tbl"><table><thead><tr><th>Column</th><th>What to write</th><th>Why it matters</th></tr></thead><tbody><tr><td data-label="Column"><strong>Exact phrase</strong></td><td data-label="What to write">The words as written, typos and all</td><td data-label="Why it matters">Real words beat polished words</td></tr><tr><td data-label="Column">Subreddit</td><td data-label="What to write">Where you saw it, plus the thread link</td><td data-label="Why it matters">Tells you which segment said it</td></tr><tr><td data-label="Column">Upvotes</td><td data-label="What to write">The score on the day you saved it</td><td data-label="Why it matters">Shows how many people agreed</td></tr><tr><td data-label="Column">Emotion</td><td data-label="What to write">One word: frustration, fear, guilt, doubt, hope, relief or pride</td><td data-label="Why it matters">Picks the tone of the copy</td></tr><tr><td data-label="Column">Funnel stage</td><td data-label="What to write">Problem, searching, comparing or ready</td><td data-label="Why it matters">Picks where on the page it goes</td></tr></tbody></table></div>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What do people in r/houseplants complain about most this month?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit" target="_blank" rel="noopener">web chat</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/voice-of-customer-reddit-1.png" alt="Anatomy of one swipe file row with five columns" width="640" height="200" loading="lazy"><figcaption>Five columns per phrase. Emotion and stage turn a pile of quotes into a page plan.</figcaption></figure>
+
+<h2 id="where-do-i-find-the-phrases">Where do I find the phrases?</h2>
+
+<p>Start with three subreddits where your buyers ask for help, not where they show off. Help threads hold the longest, most honest sentences.</p>
+
+<p>The RedCopilot way: ask "Which subreddits do houseplant owners use to ask for help?" and pick the top three.</p>
+
+<p>For the plant app, three places stand out in the Certified Karma subreddit directory.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/voice-of-customer-reddit-2.png" alt="Bar chart of members in three houseplant subreddits" width="640" height="220" loading="lazy"><figcaption>Where plant owners talk. Source: Certified Karma subreddit directory, November 2026.</figcaption></figure>
+
+<p><a href="https://certifiedkarma.com/subreddits/plantclinic/" target="_blank" rel="noopener">r/plantclinic</a> is the small one, but it is the richest for copy. Its rules say a post must be about a sick plant, with a photo and care details, so each post is a full problem story. <a href="https://certifiedkarma.com/subreddits/houseplants/" target="_blank" rel="noopener">r/houseplants</a> adds everyday care talk, and <a href="https://certifiedkarma.com/subreddits/indoorgarden/" target="_blank" rel="noopener">r/IndoorGarden</a> adds tips and photos about growing plants indoors.</p>
+
+<h2 id="which-phrases-are-worth-saving">Which phrases are worth saving?</h2>
+
+<p>Save phrases that describe a feeling or a moment, not a product. "My plant has brown spots" is a fact. "I have killed every plant I ever owned" is a feeling. The second one sells.</p>
+
+<p>Look for four kinds of sentences:</p>
+
+<ul><li><strong>Confessions:</strong> what they are ashamed of, such as overwatering again.</li><li><strong>Fears:</strong> what they are scared to try, such as repotting.</li><li><strong>Hopes:</strong> what success looks like to them, such as a new leaf.</li><li><strong>Tests:</strong> what they tried that failed, such as a watering schedule.</li></ul>
+
+<p>The RedCopilot way: ask "Find posts in r/plantclinic about overwatering" and copy the strongest sentence from each thread.</p>
+
+<h2 id="how-do-i-tag-emotion-and-funnel-stage">How do I tag emotion and funnel stage?</h2>
+
+<p>Tag each phrase with one emotion and one stage, and nothing more. One tag each keeps the sheet fast to sort.</p>
+
+<div class="tbl"><table><thead><tr><th>Stage</th><th>What the buyer is doing</th><th>Emotions you will see most</th></tr></thead><tbody><tr><td data-label="Stage"><strong>Problem</strong></td><td data-label="What the buyer is doing">Noticing something is wrong</td><td data-label="Emotions you will see most">Frustration, guilt</td></tr><tr><td data-label="Stage">Searching</td><td data-label="What the buyer is doing">Asking what causes it</td><td data-label="Emotions you will see most">Fear, hope</td></tr><tr><td data-label="Stage">Comparing</td><td data-label="What the buyer is doing">Asking which fix or tool works</td><td data-label="Emotions you will see most">Doubt, hope</td></tr><tr><td data-label="Stage">Ready</td><td data-label="What the buyer is doing">Asking how to start</td><td data-label="Emotions you will see most">Relief, pride</td></tr></tbody></table></div>
+
+<p>Back to that blank landing page. Once you have 30 tagged phrases, sort by stage and you can see the page. Problem phrases go up top. Ready phrases go next to the button.</p>
+
+<h2 id="how-does-each-phrase-become-a-headline-bullet-or-cta">How does each phrase become a headline, bullet or CTA?</h2>
+
+<p>The stage picks the slot, and the emotion picks the tone. Then you rewrite the phrase as little as you can.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/voice-of-customer-reddit-3.png" alt="Map from funnel stage to the page slot each phrase fills" width="640" height="240" loading="lazy"><figcaption>Sort the swipe file by stage, and the page writes its own outline.</figcaption></figure>
+
+<p>Here is how it looks for the plant app. The phrase types below were written by us to show the format. Your file should hold real phrases with their thread links.</p>
+
+<div class="tbl"><table><thead><tr><th>Phrase type</th><th>Emotion, stage</th><th>Slot</th><th>Copy written from it</th></tr></thead><tbody><tr><td data-label="Phrase type"><strong>Killed every plant I owned</strong></td><td data-label="Emotion, stage">Guilt, problem</td><td data-label="Slot">Headline</td><td data-label="Copy written from it">"For people who have killed every plant they owned"</td></tr><tr><td data-label="Phrase type">Scared to repot</td><td data-label="Emotion, stage">Fear, searching</td><td data-label="Slot">Bullet</td><td data-label="Copy written from it">"Step-by-step repotting, with photos at each step"</td></tr><tr><td data-label="Phrase type">Which app tells me when to water?</td><td data-label="Emotion, stage">Doubt, comparing</td><td data-label="Slot">FAQ</td><td data-label="Copy written from it">"Does it tell me when to water? Yes, per plant"</td></tr><tr><td data-label="Phrase type">Finally got a new leaf</td><td data-label="Emotion, stage">Pride, ready</td><td data-label="Slot">CTA</td><td data-label="Copy written from it">"Get your first new leaf"</td></tr></tbody></table></div>
+
+<p>Keep the buyer's verb. "Killed" is stronger than "struggled with". To go deeper on the writing step, read our guide to <a href="https://redcopilot.certifiedkarma.com/blog/voice-of-customer-copywriting?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit" target="_blank" rel="noopener">voice of customer copywriting</a>.</p>
+
+<h2 id="how-do-i-share-the-swipe-file-with-the-team">How do I share the swipe file with the team?</h2>
+
+<p>Share it as one sheet with filters, not as a slide deck. A filter on the stage column gives the web writer the headline list. A filter on emotion gives the ad writer the tone. A filter on subreddit gives the community lead a feel for each place.</p>
+
+<p>Add two more columns once the file is in use: "used in" and "result". When a phrase becomes a headline, note the page. When a test wins or loses, note that too. After a few months, the file tells you which kinds of phrases work best for your buyers.</p>
+
+<h2 id="what-mistakes-ruin-a-swipe-file">What mistakes ruin a swipe file?</h2>
+
+<p>Four mistakes come up most.</p>
+
+<ul><li><strong>Saving summaries, not words.</strong> Your summary is your voice, not theirs.</li><li><strong>Skipping the link.</strong> Without it you cannot check context later.</li><li><strong>Using one subreddit.</strong> Mix at least three, as our <a href="https://redcopilot.certifiedkarma.com/blog/voice-of-customer-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit" target="_blank" rel="noopener">voice of customer research</a> guide shows.</li><li><strong>Asking in the thread.</strong> Read, do not post a survey. The <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a> ask people not to spam, and r/houseplants asks you not to promote your own things.</li></ul>
+
+<p>Back to the plant app. The headline is no longer "smart plant care". It is the sentence your buyers already say about themselves. Start your own file today: ask RedCopilot for this week's top complaint threads in your niche at the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-often-should-i-update-the-swipe-file">How often should I update the swipe file?</h3>
+
+<p>Once a week for the first month, then once a month. New phrases slow down after the first 50 or so. A new rival or a season change brings a fresh batch.</p>
+
+<h3 id="why-track-upvotes-for-each-phrase">Why track upvotes for each phrase?</h3>
+
+<p>Upvotes show how many readers agreed. A phrase with a high score in a help thread is a feeling many people share. Use it before a phrase nobody voted on. The guide to <a href="https://certifiedkarma.com/blog/what-people-say-on-reddit" target="_blank" rel="noopener">what people say on Reddit</a> shows other ways to read a thread.</p>
+
+<h3 id="can-redcopilot-fill-the-swipe-file-for-me">Can RedCopilot fill the swipe file for me?</h3>
+
+<p>RedCopilot finds the threads where people describe a problem and shows what they ask and complain about, so you copy the best phrases into your sheet. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="can-i-use-the-exact-phrase-in-an-ad">Can I use the exact phrase in an ad?</h3>
+
+<p>Use the wording style, not the person's comment. Users own what they post, as Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/quote-reddit-users-on-landing-page?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit" target="_blank" rel="noopener">quoting Reddit users on a landing page</a> covers when to ask first.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=voice-of-customer-reddit">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/voice-of-customer-reddit/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/voice-of-customer-reddit/">https://redcopilot.certifiedkarma.com/blog/voice-of-customer-reddit/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

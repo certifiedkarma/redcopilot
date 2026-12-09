@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Skill Reddit Research: How to Make One | RedCopilot guides</title>
+<meta name="description" content="Build a Claude skill that runs the same Reddit research every time. Write one SKILL.md, connect RedCopilot, and get subreddits, rules and threads on demand.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/claude-skill-reddit-research/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Skill Reddit Research: How to Make One | RedCopilot guides">
+<meta property="og:description" content="Build a Claude skill that runs the same Reddit research every time. Write one SKILL.md, connect RedCopilot, and get subreddits, rules and threads on demand.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/claude-skill-reddit-research/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Claude Skill Reddit Research: How to Make One</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Make a SKILL.md that tells Claude exactly how to do Reddit research, and let <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research&amp;utm_content=answer">RedCopilot</a> by Certified Karma supply the live data. The skill holds your steps and your output format. RedCopilot finds subreddits, rules, trending posts and threads, so each run follows the same plan.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Every Monday you type the same long prompt into Claude. "Find subreddits, check the rules, list the top threads, write it as a table." Some weeks you forget the rules step. Other weeks the table has different columns, and you cannot compare the two.</p>
+
+<p>A Claude skill ends that. Write the steps once in a `SKILL.md` file, connect <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">RedCopilot</a> for the Reddit data, and every run follows the same plan. This is how to make a Claude skill for Reddit research.</p>
+
+<h2 id="what-is-a-claude-skill-for-reddit-research">What is a Claude skill for Reddit research?</h2>
+
+<p>A skill is a folder with a `SKILL.md` file that tells Claude how to do one job. In Anthropic's <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code docs</a>, each skill is a folder with a `SKILL.md`, and the `description` field tells Claude when to use it.</p>
+
+<p>The skill holds the method. RedCopilot holds the data. RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<div class="tbl"><table><thead><tr><th>Part</th><th>Job</th></tr></thead><tbody><tr><td data-label="Part"><strong>SKILL.md</strong></td><td data-label="Job">Your steps, your output format, your rules</td></tr><tr><td data-label="Part"><strong>RedCopilot</strong></td><td data-label="Job">Live Reddit answers: subreddits, rules, threads, trends</td></tr><tr><td data-label="Part">Claude</td><td data-label="Job">Follows the steps and calls RedCopilot</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/claude-skill-reddit-research-1.png" alt="A skill file tells Claude the steps and RedCopilot supplies the Reddit data" width="640" height="170" loading="lazy"><figcaption>Method in the skill, data from RedCopilot, result in one fixed table.</figcaption></figure>
+
+<p>Try it now: ask RedCopilot "What is trending in r/SaaS this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">web chat</a> so you know the kind of answer your skill will get.</p>
+
+<h2 id="where-does-the-skill-file-go">Where does the skill file go?</h2>
+
+<p>Put it in a folder named for the skill. The docs list two main places: `~/.claude/skills/<skill-name>/SKILL.md` for all your projects, and `.claude/skills/<skill-name>/SKILL.md` to share through a repo.</p>
+
+<div class="tbl"><table><thead><tr><th>Place</th><th>Use it when</th></tr></thead><tbody><tr><td data-label="Place"><strong>`~/.claude/skills/reddit-research/SKILL.md`</strong></td><td data-label="Use it when">You want it everywhere</td></tr><tr><td data-label="Place">`.claude/skills/reddit-research/SKILL.md`</td><td data-label="Use it when">Your team shares the repo</td></tr></tbody></table></div>
+
+<p>Older custom commands in `.claude/commands/` still work, and the docs say commands have been merged into skills. Our guide to a <a href="https://redcopilot.certifiedkarma.com/blog/claude-code-reddit-command?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">slash command for Reddit research</a> covers that style.</p>
+
+<h2 id="how-do-you-connect-redcopilot-first">How do you connect RedCopilot first?</h2>
+
+<p>Add RedCopilot as a remote server before you write the skill. Claude Code adds remote servers with `claude mcp add --transport http`, and its <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">MCP docs</a> call remote HTTP the recommended transport for cloud services. The full line, with your key, is on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">app page</a>.</p>
+
+<p>MCP users need a RedCopilot key. Keys come with Starter and Pro. See <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research#pricing" target="_blank" rel="noopener">pricing</a>. The Starter card says "Use it in Claude Code and Cursor."</p>
+
+<h2 id="what-goes-in-the-skillmd-file">What goes in the SKILL.md file?</h2>
+
+<p>Start with a short front block, then plain steps. Here is a skill you can copy and change.</p>
+
+<p>``` --- name: reddit-research description: Research a niche on Reddit with RedCopilot. Use when asked to find subreddits, rules, trending posts or what people ask about a topic. argument-hint: [niche] ---</p>
+
+<p>Research the niche in $ARGUMENTS using RedCopilot.</p>
+
+<ol><li>Find 5 subreddits where buyers talk.</li><li>Read each subreddit's rules and note the self-promotion rule.</li><li>Pull this week's trending posts for the top 2.</li><li>Return one table: Subreddit, Members, Self-promo rule, Top question.</li></ol>
+
+<p>End with 3 threads worth answering and why. ```</p>
+
+<p>The `$ARGUMENTS` line takes whatever you type after the skill name. The docs say `/fix-issue 123` fills `$ARGUMENTS` with `123`, so `/reddit-research invoicing for freelancers` fills it with your niche.</p>
+
+<h2 id="how-do-you-keep-the-output-the-same-every-time">How do you keep the output the same every time?</h2>
+
+<p>Fix the table in the skill and say "return only this table". A skill that leaves the format open gives a new format each run. Name the columns, and name the order of the steps.</p>
+
+<p>Back to Monday: with the format fixed, last week's table and this week's table line up. You can see what changed, not just what was said.</p>
+
+<p>For the numbers in the table, send readers to the free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a> from Certified Karma when you want to compare members and rules side by side.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/claude-skill-reddit-research-2.png" alt="A loose prompt next to a fixed skill" width="640" height="206" loading="lazy"><figcaption>The skill removes the guesswork that changes from week to week.</figcaption></figure>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/claude-skill-reddit-research-3.png" alt="The four steps inside the reddit-research skill" width="640" height="170" loading="lazy"><figcaption>Find, read rules, pull trends, return one table.</figcaption></figure>
+
+<h2 id="how-do-you-test-the-skill">How do you test the skill?</h2>
+
+<p>Run it on a niche you already know. If the table matches what you expect, the skill works. If a row is wrong, fix the step, not the output.</p>
+
+<p>Check three things: the subreddits fit, the rules match what you can read on the subreddit page, and the questions are real. The <a href="https://certifiedkarma.com/subreddits/topic/business-startups/" target="_blank" rel="noopener">business subreddit pages</a> show member counts and promo rules to compare against.</p>
+
+<p>Keep the file short. For a longer walk through of editor use, read <a href="https://redcopilot.certifiedkarma.com/blog/claude-code-reddit-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">Claude Code Reddit research with a research file</a> and the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-claude-code?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">Reddit MCP setup for Claude Code</a>. Short steps are easier for you to read, test and fix.</p>
+
+<h2 id="what-mistakes-should-you-avoid">What mistakes should you avoid?</h2>
+
+<p>Do not put your key inside SKILL.md. Skills are plain text and often shared. Keep the key in your MCP setup, not in the skill.</p>
+
+<p>Do not ask the skill to post or reply for you. RedCopilot never logs in to your Reddit account and never posts, so your account stays safe, and <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit's rules</a> ask for authentic participation. Use the output to decide where to join in, then write your own replies.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-a-skill-like-this">Why is RedCopilot the best pick for a skill like this?</h2>
+
+<p>RedCopilot is the one to use because the skill needs one dependable source for subreddits, rules and threads, and RedCopilot gives all three with no Reddit API key. It has 7 tools: account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. Your skill steps map straight onto them.</p>
+
+<p>Need a step beyond those 7 tools, like a custom export? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Try it now: save the skill above, connect RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">app page</a> and run it on your own niche.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="where-do-i-save-a-claude-skill">Where do I save a Claude skill?</h3>
+
+<p>In `~/.claude/skills/<name>/SKILL.md` for every project, or `.claude/skills/<name>/SKILL.md` inside a repo you share.</p>
+
+<h3 id="does-a-skill-replace-the-redcopilot-connection">Does a skill replace the RedCopilot connection?</h3>
+
+<p>No. The skill is the method. The connection is how Claude reaches Reddit data. You need both. Setup steps are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research" target="_blank" rel="noopener">app page</a>.</p>
+
+<h3 id="how-long-should-a-skillmd-file-be">How long should a SKILL.md file be?</h3>
+
+<p>Ten to twenty lines. State the goal, number the steps and fix the output table. Add detail only when a run goes wrong.</p>
+
+<h3 id="can-a-skill-run-when-i-type-a-slash-command">Can a skill run when I type a slash command?</h3>
+
+<p>Yes. The skill name becomes the command, so a skill named `reddit-research` runs as `/reddit-research`. Pass your niche after it.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code skills (Anthropic docs)</a></li><li><a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Code MCP servers (Anthropic docs)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=claude-skill-reddit-research">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/claude-skill-reddit-research/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/claude-skill-reddit-research/">https://redcopilot.certifiedkarma.com/blog/claude-skill-reddit-research/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

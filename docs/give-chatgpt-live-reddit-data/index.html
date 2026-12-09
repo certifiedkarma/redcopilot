@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Give ChatGPT Live Reddit Data, Step by Step | RedCopilot guides</title>
+<meta name="description" content="Give ChatGPT live Reddit data with a custom MCP server. RedCopilot is our top pick for subreddits, threads, rules and trends inside ChatGPT. Steps inside.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/give-chatgpt-live-reddit-data/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Give ChatGPT Live Reddit Data, Step by Step | RedCopilot guides">
+<meta property="og:description" content="Give ChatGPT live Reddit data with a custom MCP server. RedCopilot is our top pick for subreddits, threads, rules and trends inside ChatGPT. Steps inside.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/give-chatgpt-live-reddit-data/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>How to Give ChatGPT Live Reddit Data, Step by Step</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data&amp;utm_content=answer">RedCopilot</a> by Certified Karma. On a ChatGPT plan that allows custom MCP servers, open Plugins, add a custom MCP server with the address from the RedCopilot app page, sign in, then mention it in a chat. On any other plan, use the RedCopilot web chat.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You ask ChatGPT what people on Reddit really think about the project tool you plan to build. The answer sounds sure of itself. Then you ask for the threads, and it has none to show. You are left with a guess in a nice paragraph.</p>
+
+<p>You can give ChatGPT live Reddit data by adding a Reddit tool. For this job, our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">RedCopilot</a>. It lets ChatGPT read public Reddit and answer with real subreddits, threads and rules.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What are people saying in r/ChatGPT this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">web chat</a>. It works on any plan while you set up the rest.</p>
+
+<h2 id="which-chatgpt-plans-can-add-a-reddit-server">Which ChatGPT plans can add a Reddit server?</h2>
+
+<p>Custom MCP server connections are available on ChatGPT Business and Enterprise/Edu, on ChatGPT web. That is what <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">OpenAI's help page</a> says today. Check your workspace settings, because admins control who can create connections.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/give-chatgpt-live-reddit-data-1.png" alt="Which route fits your ChatGPT plan" width="640" height="170" loading="lazy"><figcaption>OpenAI lists custom MCP servers for Business and Enterprise/Edu on ChatGPT web.</figcaption></figure>
+
+<p>On a Business workspace, only admins and owners can create and publish plugins for custom MCP servers. On Enterprise/Edu, admins can also give selected members permission. If you are not an admin, ask yours to add RedCopilot.</p>
+
+<p>If your plan is something else, the web chat at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">/app</a> gives you the same answers today. Add RedCopilot to ChatGPT or Claude with its MCP address and sign-in once your plan allows it. The steps are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">app page</a>.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need a RedCopilot key, a ChatGPT workspace that allows custom MCP servers, and the address from the app page.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Detail</th></tr></thead><tbody><tr><td data-label="Need"><strong>RedCopilot key</strong></td><td data-label="Detail"><strong>Comes with Starter ($19 a month) and Pro ($49 a month)</strong></td></tr><tr><td data-label="Need">ChatGPT</td><td data-label="Detail">Business or Enterprise/Edu on web, with permission to create plugins with MCPs</td></tr><tr><td data-label="Need">Reddit API key</td><td data-label="Detail">Not needed. RedCopilot handles the Reddit side</td></tr></tbody></table></div>
+
+<p>Pro is the plan made for ChatGPT, Claude and Cursor. The Pro plan gives unlimited chats, with fair use, in the web chat, ChatGPT, Claude and Cursor. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data#pricing" target="_blank" rel="noopener">plans section</a>. We keep the server address off blog posts, so copy it from the app page.</p>
+
+<h2 id="how-do-you-add-the-server-in-chatgpt">How do you add the server in ChatGPT?</h2>
+
+<p>Open Plugins, press the plus button and choose Add custom MCP server. OpenAI says you do not need to turn on Developer Mode first. You review a risk warning for each server instead.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/give-chatgpt-live-reddit-data-2.png" alt="Five steps in the ChatGPT add custom MCP server form" width="640" height="320" loading="lazy"><figcaption>The form as OpenAI&#x27;s help page describes it. Names may change as ChatGPT changes.</figcaption></figure>
+
+<p>Enter a name and, if you like, a description. Under Connection, paste the public address from the RedCopilot app page. Set up sign-in the way the form asks. Check the box that says you understand the risk, then select Create as a plugin.</p>
+
+<p>ChatGPT then shows the tools it found. You should see seven: account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. OpenAI's own list of <a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener">connected apps</a> says apps connect ChatGPT to services you already use, and that ChatGPT may ask before it reads or acts.</p>
+
+<h2 id="how-do-you-test-it-in-a-chat">How do you test it in a chat?</h2>
+
+<p>Install the plugin, start a new chat, type @ and pick RedCopilot. Then ask one small question. OpenAI describes this exact test flow: mention the plugin, try prompts and confirm actions when asked.</p>
+
+<p>Good first prompts:</p>
+
+<ul><li>"Which subreddits fit a project planning tool for small teams?"</li><li>"What do people complain about in r/ChatGPT this week?"</li><li>"What does r/OpenAI say about self-promotion?"</li></ul>
+
+<p>The last one has a real answer. r/OpenAI has 2.9M members in the <a href="https://certifiedkarma.com/subreddits/openai/" target="_blank" rel="noopener">Certified Karma directory</a>, and its rules say self-promotion must stay under 10% of your posts. Ask RedCopilot for the rules first, then decide what to write.</p>
+
+<h2 id="is-chatgpt-web-search-enough">Is ChatGPT web search enough?</h2>
+
+<p>Web search is a good start, but it reads web pages, not Reddit tools. OpenAI says <a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">ChatGPT search</a> gives current information with links, on Free, Go, Plus, Pro, Business, Enterprise and Edu.</p>
+
+<p>A Reddit tool is built for one job. It lists subreddits, reads rules, finds threads and shows busy hours. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/chatgpt-deep-research-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">ChatGPT and Reddit research with Deep Research</a> compares the two.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/give-chatgpt-live-reddit-data-3.png" alt="Members of AI subreddits where ChatGPT users talk" width="640" height="208" loading="lazy"><figcaption>Members per the Certified Karma subreddit directory (checked 28 Nov 2026).</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-chatgpt">Why is RedCopilot the best pick for ChatGPT?</h2>
+
+<p>It gives ChatGPT one hosted server for Reddit marketing questions, and you do not run anything yourself. It also shows what each subreddit allows before you post.</p>
+
+<div class="tbl"><table><thead><tr><th>Route</th><th>What you handle</th></tr></thead><tbody><tr><td data-label="Route"><strong>RedCopilot</strong></td><td data-label="What you handle"><strong>One custom MCP server and a RedCopilot key</strong></td></tr><tr><td data-label="Route">Open-source server you install</td><td data-label="What you handle">Install, update and bring approved Reddit API credentials</td></tr><tr><td data-label="Route">Web search only</td><td data-label="What you handle">Page results, no subreddit rules or busy hours</td></tr></tbody></table></div>
+
+<p>RedCopilot never logs in to your Reddit account and never posts for you, so your account stays safe. It is not affiliated with Reddit. For more setups, read <a href="https://certifiedkarma.com/blog/best-reddit-mcp-servers" target="_blank" rel="noopener">Reddit MCP servers compared</a>.</p>
+
+<p>Need an export or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="which-chatgpt-plans-can-add-a-custom-mcp-server">Which ChatGPT plans can add a custom MCP server?</h3>
+
+<p>OpenAI's help page lists ChatGPT Business and Enterprise/Edu customers on ChatGPT web. Admins and owners create and test the connection first. Check your workspace settings for the Create plugins with MCPs permission.</p>
+
+<h3 id="is-chatgpt-web-search-enough-for-reddit-research">Is ChatGPT web search enough for Reddit research?</h3>
+
+<p>It helps with news and pages. For subreddit rules, busy hours and live threads, add RedCopilot. Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/chatgpt-prompts-reddit-marketing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">ChatGPT prompts for Reddit marketing</a> has questions to try.</p>
+
+<h3 id="do-i-need-a-reddit-api-key-for-chatgpt">Do I need a Reddit API key for ChatGPT?</h3>
+
+<p>No. RedCopilot handles the Reddit side. You use a RedCopilot key instead. Read <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key in 2026</a> for the background.</p>
+
+<h3 id="is-it-safe-to-add-a-custom-mcp-server-to-chatgpt">Is it safe to add a custom MCP server to ChatGPT?</h3>
+
+<p>OpenAI tells you to only connect servers you trust, and it shows a risk warning for each one. RedCopilot reads public Reddit data, never asks for your Reddit password and never posts for you. It is also listed in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">official MCP Registry</a>.</p>
+
+<p>Back at your project tool question, ChatGPT can now name real threads and the rooms where they live. Try it now: set up RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data" target="_blank" rel="noopener">app page</a> and ask "What do people want from a project planning tool on Reddit?"</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">Connecting custom MCP servers in ChatGPT (OpenAI Help)</a></li><li><a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt" target="_blank" rel="noopener">Connected apps in ChatGPT (OpenAI Help)</a></li><li><a href="https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt" target="_blank" rel="noopener">Searching the web with ChatGPT (OpenAI Help)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry entry for RedCopilot</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=give-chatgpt-live-reddit-data">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/give-chatgpt-live-reddit-data/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/give-chatgpt-live-reddit-data/">https://redcopilot.certifiedkarma.com/blog/give-chatgpt-live-reddit-data/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

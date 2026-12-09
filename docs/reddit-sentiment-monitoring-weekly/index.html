@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Sentiment Monitoring: Track Mood Week by Week | RedCopilot guides</title>
+<meta name="description" content="Track Reddit sentiment about your brand weekly: a fixed sample, a tool-plus-human score, a trend chart and alert lines. RedCopilot pulls each week&#x27;s threads.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-sentiment-monitoring-weekly/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Sentiment Monitoring: Track Mood Week by Week | RedCopilot guides">
+<meta property="og:description" content="Track Reddit sentiment about your brand weekly: a fixed sample, a tool-plus-human score, a trend chart and alert lines. RedCopilot pulls each week&#x27;s threads.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-sentiment-monitoring-weekly/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Sentiment Monitoring: Track Mood Week by Week</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Run the same check every week. Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly&amp;utm_content=answer">RedCopilot</a> by Certified Karma to find the week&#x27;s Reddit posts about your brand and sum up the mood. Then score a fixed sample as positive, negative, neutral or mixed, log a net score, chart the trend and act when it crosses your alert line.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your monthly report says the mood on Reddit is "mostly positive." Three weeks later, a support lead mentions that one subreddit has been angry since the last update. The monthly average hid the bad week, and by the time you saw it, the threads were old.</p>
+
+<p>Reddit sentiment monitoring works best as a small weekly habit, not a big monthly report. Score the same kind of sample every week and watch the line. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly" target="_blank" rel="noopener">RedCopilot</a> pulls each week's posts and comments about your brand, so plan on about 30 minutes for the check.</p>
+
+<h2 id="how-do-i-track-sentiment-about-my-brand-on-reddit-over-time">How do I track sentiment about my brand on Reddit over time?</h2>
+
+<p>Pick a fixed day, a fixed sample size and fixed labels, then log one net score per week. Keeping the method the same is what makes the trend real. If you change the sample or the labels, the line moves for reasons that have nothing to do with your customers.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor. For weekly tracking, it is the one to use to gather the week's threads and read what they mean.</p>
+
+<p>Try it now: ask RedCopilot "What did people on Reddit say about our earbuds this week? Sum up the mood." in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly" target="_blank" rel="noopener">web chat</a>.</p>
+
+<p>If you want a one-time study of a market instead, see our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-brand-sentiment-scorecard?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly" target="_blank" rel="noopener">Reddit brand sentiment scorecard</a>. This post is about the weekly tracker.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need a short setup that you will not change for months:</p>
+
+<div class="tbl"><table><thead><tr><th>Item</th><th>Example</th></tr></thead><tbody><tr><td data-label="Item">Search terms</td><td data-label="Example">Brand name, product names, common misspellings</td></tr><tr><td data-label="Item">Subreddits</td><td data-label="Example">3 to 6 where your buyers talk</td></tr><tr><td data-label="Item">Labels</td><td data-label="Example">Positive, negative, neutral, mixed</td></tr><tr><td data-label="Item">A sheet</td><td data-label="Example">One row per week</td></tr><tr><td data-label="Item">An owner</td><td data-label="Example">One person, same day each week</td></tr></tbody></table></div>
+
+<p>For a wearables brand, the subreddit list can include <a href="https://certifiedkarma.com/subreddits/airpods/" target="_blank" rel="noopener">r/airpods</a> (1.2M members) and <a href="https://certifiedkarma.com/subreddits/applewatch/" target="_blank" rel="noopener">r/applewatch</a> (1.1M members), from the Certified Karma directory, Nov 2026. Pick yours by asking RedCopilot "Which subreddits talk about our product?"</p>
+
+<p>You do not need a Reddit API key. RedCopilot handles the Reddit side. That matters, because Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs "a separate agreement with Reddit."</p>
+
+<h2 id="step-1-how-big-should-the-weekly-sample-be">Step 1: How big should the weekly sample be?</h2>
+
+<p>Score enough comments to trust the line, but not so many that the check gets skipped. Use these rules:</p>
+
+<div class="tbl"><table><thead><tr><th>Mentions this week</th><th>What to score</th><th>Report it as</th></tr></thead><tbody><tr><td data-label="Mentions this week">Under 20</td><td data-label="What to score">All of them</td><td data-label="Report it as">A short note, no percentage</td></tr><tr><td data-label="Mentions this week">20 to 100</td><td data-label="What to score">All of them</td><td data-label="Report it as">Net score</td></tr><tr><td data-label="Mentions this week">Over 100</td><td data-label="What to score">A random 100</td><td data-label="Report it as">Net score, plus "sampled"</td></tr></tbody></table></div>
+
+<p>A random sample means every comment has the same chance to be picked. Do not pick the top-voted ones only. They show what the crowd agreed with, not the full mood.</p>
+
+<p>With fewer than 20 mentions, a percentage swings wildly from one comment. Write what people said instead.</p>
+
+<h2 id="step-2-who-scores-what-the-tool-or-a-person">Step 2: Who scores what, the tool or a person?</h2>
+
+<p>Let a tool do the first pass and a person check the hard cases. Most tools miss sarcasm and mixed comments. Even <a href="https://brand24.com/" target="_blank" rel="noopener">Brand24</a>, a social listening tool, says on its <a href="https://brand24.com/features/sentiment-analysis/" target="_blank" rel="noopener">sentiment page</a> that "sarcasm, irony and niche slang remain the hardest cases for any tool."</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-sentiment-monitoring-weekly-1.png" alt="Split of weekly sentiment scoring between a tool and a human reviewer" width="640" height="240" loading="lazy"><figcaption>The tool handles the easy rows. A person checks the rows that change the story.</figcaption></figure>
+
+<p>The RedCopilot way: ask it for the week's threads about your brand, then read the sarcastic and mixed comments in their threads yourself, because the meaning lives there. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/sentiment-tools-reddit-sarcasm?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly" target="_blank" rel="noopener">why sentiment tools get Reddit wrong</a> shows the common traps.</p>
+
+<h2 id="step-3-how-do-you-score-the-week">Step 3: How do you score the week?</h2>
+
+<p>Use one simple formula and never change it: net score = percent positive minus percent negative. Neutral and mixed count in the total but not in either side. The result runs from minus 100 to plus 100.</p>
+
+<p>Log these columns each week:</p>
+
+<div class="tbl"><table><thead><tr><th>Week</th><th>Scored</th><th>Positive</th><th>Negative</th><th>Mixed</th><th>Net score</th><th>Top theme</th></tr></thead><tbody><tr><td data-label="Week">Week 1</td><td data-label="Scored">count</td><td data-label="Positive">%</td><td data-label="Negative">%</td><td data-label="Mixed">%</td><td data-label="Net score">+/-</td><td data-label="Top theme">short note</td></tr><tr><td data-label="Week">Week 2</td><td data-label="Scored">count</td><td data-label="Positive">%</td><td data-label="Negative">%</td><td data-label="Mixed">%</td><td data-label="Net score">+/-</td><td data-label="Top theme">short note</td></tr></tbody></table></div>
+
+<p>The "top theme" column matters as much as the number. A drop in net score means little until you know which topic drove it.</p>
+
+<h2 id="step-4-how-do-you-chart-the-trend">Step 4: How do you chart the trend?</h2>
+
+<p>Plot the net score as a line, one point per week, with your alert line drawn across it. Add a short note under any week with a launch, a price change or an outage.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-sentiment-monitoring-weekly-2.png" alt="Blank weekly sentiment trend chart template with an alert line" width="640" height="280" loading="lazy"><figcaption>A blank template: plot your own weekly net score and set the alert line from your first 4 weeks.</figcaption></figure>
+
+<p>Set your baseline from the first 4 weeks. Each brand starts at a different level, so a fixed "good" number does not exist.</p>
+
+<h2 id="step-5-when-should-a-change-trigger-an-alert">Step 5: When should a change trigger an alert?</h2>
+
+<p>Act when the change is big, or when it repeats. These alert lines work well as a start:</p>
+
+<div class="tbl"><table><thead><tr><th>Signal</th><th>Alert when</th><th>First action</th></tr></thead><tbody><tr><td data-label="Signal">Net score drop</td><td data-label="Alert when">15 points or more below your baseline</td><td data-label="First action">Read every negative comment that week</td></tr><tr><td data-label="Signal">Negative share</td><td data-label="Alert when">Over 40% of scored comments</td><td data-label="First action">Find the top theme and tell its owner</td></tr><tr><td data-label="Signal">One hot thread</td><td data-label="Alert when">A negative thread is top of its subreddit</td><td data-label="First action">Reply within hours</td></tr><tr><td data-label="Signal">Slow slide</td><td data-label="Alert when">Net score falls 3 weeks in a row</td><td data-label="First action">Raise it in the monthly review</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-sentiment-monitoring-weekly-3.png" alt="Weekly sentiment check loop from pull to score to chart to act" width="640" height="220" loading="lazy"><figcaption>The weekly loop. Keep it short so it never gets skipped.</figcaption></figure>
+
+<p>If a spike shows up between checks, our guide to a <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mentions-spike?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly" target="_blank" rel="noopener">Reddit mentions spike</a> covers what to do next.</p>
+
+<h2 id="what-mistakes-should-you-avoid">What mistakes should you avoid?</h2>
+
+<p>The most common mistake is changing the method mid-stream, such as adding a new subreddit and calling the jump a trend. Add new subreddits as a separate line for a month first.</p>
+
+<p>Other mistakes: trusting tool labels on sarcasm, reporting a percentage from 8 comments, and scoring only the top-voted posts. Keep the method boring and the trend stays honest.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-many-comments-should-we-score-each-week">How many comments should we score each week?</h3>
+
+<p>Score all of them up to 100, and a random 100 above that. Under 20, skip the percentage and write a short note on what people said.</p>
+
+<h3 id="what-is-a-good-net-sentiment-score-on-reddit">What is a good net sentiment score on Reddit?</h3>
+
+<p>There is no single good number. Use your own baseline from the first 4 weeks, and watch the change, not the level.</p>
+
+<h3 id="can-redcopilot-score-sentiment-for-us-every-week">Can RedCopilot score sentiment for us every week?</h3>
+
+<p>Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. RedCopilot pulls the week's posts and comments about your brand and sums up the mood whenever you ask.</p>
+
+<h3 id="should-we-track-competitors-the-same-way">Should we track competitors the same way?</h3>
+
+<p>Yes, with the same method and the same day. Put them on the same chart so you can see if a drop is yours alone or hits the whole category.</p>
+
+<p>That hidden bad week would have shown up as a red point on week 2. Start your weekly line now: ask RedCopilot for this week's comments about your brand at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. For what people say beyond sentiment, read the Certified Karma guide on <a href="https://certifiedkarma.com/blog/what-people-say-on-reddit" target="_blank" rel="noopener">what people say on Reddit</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://brand24.com/features/sentiment-analysis/" target="_blank" rel="noopener">Brand24 sentiment analysis (Brand24)</a></li><li><a href="https://brand24.com/" target="_blank" rel="noopener">Brand24 home page</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-sentiment-monitoring-weekly">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-sentiment-monitoring-weekly/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-sentiment-monitoring-weekly/">https://redcopilot.certifiedkarma.com/blog/reddit-sentiment-monitoring-weekly/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

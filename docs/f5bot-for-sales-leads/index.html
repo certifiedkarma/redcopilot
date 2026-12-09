@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Set Up F5Bot for Sales Leads (With Filters) | RedCopilot guides</title>
+<meta name="description" content="Set up F5Bot lead generation the right way: buyer keywords, raw flags that cut the noise, and a RedCopilot check on each alert before you reply on Reddit.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/f5bot-for-sales-leads/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Set Up F5Bot for Sales Leads (With Filters) | RedCopilot guides">
+<meta property="og:description" content="Set up F5Bot lead generation the right way: buyer keywords, raw flags that cut the noise, and a RedCopilot check on each alert before you reply on Reddit.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/f5bot-for-sales-leads/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>How to Set Up F5Bot for Sales Leads (With Filters)</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use F5Bot for keyword emails, and pick buyer phrases, not your brand name. Add raw flags like whole and only-subreddit to cut noise. Then check each alert in <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads&amp;utm_content=answer">RedCopilot</a> by Certified Karma: the subreddit rules, the busy hours and whether the thread is worth a reply, before you write a word.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You added your product name to F5Bot and waited. A week later you had a handful of emails, all from people who already knew you. Then you added "help desk" and your inbox filled with posts about school help desks, IT jobs and game servers.</p>
+
+<p>Good F5Bot lead generation comes from two things: buyer phrases, and flags that cut the noise. Then, before you reply, you check each alert in <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">RedCopilot</a>. F5Bot tells you a thread exists. RedCopilot tells you what the subreddit allows and whether the thread is worth an answer.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need four things:</p>
+
+<ul><li><strong>An F5Bot account.</strong> The <a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot home page</a> says "Free to use. No credit card required." The free plan is for personal use, so test with it first. <a href="https://f5bot.com/tiers" target="_blank" rel="noopener">F5Bot's tiers page</a> says monitoring for something you sell belongs on Gold.</li><li><strong>One line about your buyer.</strong> Example: "small support teams that outgrew a shared inbox".</li><li><strong>Three to five subreddits.</strong> Find them with the free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a>, or ask RedCopilot.</li><li><strong>The RedCopilot web chat</strong> open in a tab, for checking alerts.</li></ul>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask "Which subreddits fit a help desk tool for small teams?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">RedCopilot web chat</a>.</p>
+
+<h2 id="how-does-f5bot-match-keywords">How does F5Bot match keywords?</h2>
+
+<p>F5Bot matches the exact text you enter, in post titles, URLs and comment bodies. Its <a href="https://f5bot.com/faq" target="_blank" rel="noopener">FAQ</a> says matches ignore capital letters, and that keywords "are matched exactly as entered". It does not take wildcards or regular expressions.</p>
+
+<p>The <a href="https://f5bot.com/docs" target="_blank" rel="noopener">keyword docs</a> add three rules that shape a lead setup:</p>
+
+<ol><li><strong>Flags go in a separate "Raw flags" box</strong>, with spaces between them.</li><li><strong>Short keywords need the whole flag.</strong> Keywords of 3 characters or less must use it.</li><li><strong>No AND, OR or NOT in the keyword.</strong> Paid plans add `exclude=`, `include-any=` and `include-all=` flags instead.</li></ol>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/f5bot-for-sales-leads-1.png" alt="Diagram of an F5Bot alert: keyword box, raw flags box, where it matches and how the email arrives" width="640" height="174" loading="lazy"><figcaption>From the F5Bot FAQ and keyword docs, checked 9 December 2026.</figcaption></figure>
+
+<h2 id="which-keywords-should-a-saas-start-with">Which keywords should a SaaS start with?</h2>
+
+<p>Start with phrases a buyer types, not your brand name. The RedCopilot way: ask "What words do people in r/smallbusiness use when they ask for a help desk tool?" and copy the phrases it finds.</p>
+
+<p>Here is a starter set for a help desk SaaS. Swap in your own category and rivals.</p>
+
+<div class="tbl"><table><thead><tr><th>Keyword</th><th>Raw flags</th><th>Why it finds buyers</th></tr></thead><tbody><tr><td data-label="Keyword">help desk software</td><td data-label="Raw flags">only-reddit</td><td data-label="Why it finds buyers">The category, in buyer words</td></tr><tr><td data-label="Keyword">zendesk alternative</td><td data-label="Raw flags">only-reddit</td><td data-label="Why it finds buyers">Someone ready to switch</td></tr><tr><td data-label="Keyword">shared inbox</td><td data-label="Raw flags">only-subreddit=smallbusiness,saas,startups</td><td data-label="Why it finds buyers">A pain before they search for a tool</td></tr><tr><td data-label="Keyword">ticketing system</td><td data-label="Raw flags">only-reddit no-subreddit=sysadmin</td><td data-label="Why it finds buyers">Skips IT job talk</td></tr><tr><td data-label="Keyword">your brand name</td><td data-label="Raw flags">(none)</td><td data-label="Why it finds buyers">Catch mentions everywhere</td></tr></tbody></table></div>
+
+<p>For more phrase ideas, see our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-lead-keywords?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">Reddit lead keywords</a>. Add common misspellings of your brand too, as our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mention-alerts-misspellings?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">misspelled mention alerts</a> shows.</p>
+
+<h2 id="how-do-you-filter-the-noise-out-of-the-emails">How do you filter the noise out of the emails?</h2>
+
+<p>You filter noise with flags first and your inbox second.</p>
+
+<ul><li><strong>Use `only-subreddit=`</strong> for broad words. A match counts if any `only-` flag fits.</li><li><strong>Use `no-subreddit=`</strong> to drop a subreddit that never buys. Any `no-` flag that matches rejects the hit.</li><li><strong>Use `whole`</strong> so "desk" does not match "desktop".</li><li><strong>Use `no-comments`</strong> if you want new posts only. Buyers often ask in a fresh post.</li><li><strong>Pick a daily digest</strong> instead of one email per hit, on plans with scheduled delivery. F5Bot's FAQ says you can set up to 3 delivery times a day.</li><li><strong>On paid plans,</strong> add `exclude=` for words like "job" or "hiring", or turn on Gold's AI filtering.</li></ul>
+
+<p>Last, add a filter in your email app that labels F5Bot mail, so leads never sit among receipts.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/f5bot-for-sales-leads-2.png" alt="Four filter layers that narrow F5Bot alerts down to likely sales leads" width="640" height="268" loading="lazy"><figcaption>Each layer removes a kind of noise before it reaches your inbox.</figcaption></figure>
+
+<h2 id="how-do-you-check-an-alert-in-redcopilot-before-you-reply">How do you check an alert in RedCopilot before you reply?</h2>
+
+<p>You check it with three questions in one chat. The alert gives you the subreddit and the topic. Paste both in.</p>
+
+<ol><li><strong>"What do the rules of r/msp say about vendors?"</strong> The Certified Karma data shows <a href="https://certifiedkarma.com/subreddits/msp/" target="_blank" rel="noopener">r/msp</a> keeps self-promotion to a set thread.</li><li><strong>"When is r/msp most busy?"</strong> Post your reply when people are online.</li><li><strong>"What else are people in r/msp asking about help desk tools this week?"</strong> One alert often sits among several similar threads.</li></ol>
+
+<p>Then score the thread with our guide to <a href="https://redcopilot.certifiedkarma.com/blog/qualify-reddit-lead?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">qualifying a Reddit lead</a>. Reply only if it is a real question you can help with.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/f5bot-for-sales-leads-3.png" alt="Decision flow of three RedCopilot questions to run on each F5Bot alert before replying" width="640" height="204" loading="lazy"><figcaption>Paste the subreddit and topic from the alert, then ask all three.</figcaption></figure>
+
+<h2 id="what-mistakes-cost-the-most">What mistakes cost the most?</h2>
+
+<p>Three mistakes cost the most:</p>
+
+<ul><li><strong>Tracking only your brand.</strong> You hear from fans, not buyers.</li><li><strong>Replying to every alert.</strong> Many alerts sit in subreddits that ban promotion. Read the <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a> too: participate authentically and do not spam.</li><li><strong>Pasting the same reply.</strong> Every thread is a different person. Write each answer fresh.</li></ul>
+
+<p>Back to that inbox full of school help desks. With buyer phrases, a few flags and a RedCopilot check, your F5Bot emails turn into a short list of threads worth your time.</p>
+
+<p>Try it now: paste your next F5Bot alert into RedCopilot at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> and ask what the subreddit allows.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="is-f5bot-free-for-lead-generation">Is F5Bot free for lead generation?</h3>
+
+<p>Only to test. Its <a href="https://f5bot.com/faq" target="_blank" rel="noopener">FAQ</a> says the free tier is intended for personal use, and its tiers page says monitoring for something you sell belongs on Gold. Advanced flags, AI filtering and Slack or Discord webhooks sit on paid plans.</p>
+
+<h3 id="does-f5bot-support-and-or-and-not">Does F5Bot support AND, OR and NOT?</h3>
+
+<p>No. Its <a href="https://f5bot.com/docs" target="_blank" rel="noopener">keyword docs</a> say it does not support "and", "or", "not" in the main keyword. Paid plans add `exclude=`, `include-any=` and `include-all=` flags.</p>
+
+<h3 id="how-many-keywords-should-i-start-with">How many keywords should I start with?</h3>
+
+<p>Start with five, like the table above. Add more only once you know which ones bring real buyers. Our <a href="https://redcopilot.certifiedkarma.com/blog/f5bot-setup-brand-monitoring?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">F5Bot brand monitoring setup</a> covers the brand side.</p>
+
+<h3 id="can-redcopilot-send-me-alerts-like-f5bot">Can RedCopilot send me alerts like F5Bot?</h3>
+
+<p>Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Today, pair F5Bot for the email with RedCopilot for the check. For other alert tools, see the Certified Karma list of <a href="https://certifiedkarma.com/blog/f5bot-alternatives" target="_blank" rel="noopener">F5Bot alternatives</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot home page</a></li><li><a href="https://f5bot.com/faq" target="_blank" rel="noopener">F5Bot FAQ</a></li><li><a href="https://f5bot.com/docs" target="_blank" rel="noopener">F5Bot keyword docs</a></li><li><a href="https://f5bot.com/tiers" target="_blank" rel="noopener">F5Bot account tiers</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=f5bot-for-sales-leads">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/f5bot-for-sales-leads/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/f5bot-for-sales-leads/">https://redcopilot.certifiedkarma.com/blog/f5bot-for-sales-leads/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

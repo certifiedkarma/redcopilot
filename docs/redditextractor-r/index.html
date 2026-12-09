@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Data in R: RedditExtractoR Guide and Limits | RedCopilot guides</title>
+<meta name="description" content="RedditExtractoR gives R users four functions for Reddit threads. See install, find_thread_urls, get_thread_content, its limits and where RedCopilot helps.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/redditextractor-r/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Data in R: RedditExtractoR Guide and Limits | RedCopilot guides">
+<meta property="og:description" content="RedditExtractoR gives R users four functions for Reddit threads. See install, find_thread_urls, get_thread_content, its limits and where RedCopilot helps.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/redditextractor-r/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Data in R: RedditExtractoR Guide and Limits</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Install RedditExtractoR from CRAN and use find_thread_urls, then get_thread_content. Expect failures, because it calls Reddit with no token while Reddit closes public access. For quick answers on what people say, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r&amp;utm_content=answer">RedCopilot</a> by Certified Karma. For a full study, apply for proper access or use an archive.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your thesis chapter needs comments from r/AskHistorians, and your whole pipeline lives in R. A methods paper from a few years ago used RedditExtractoR, so you install it and run the example. The call returns an empty data frame, and your advisor meeting is on Monday.</p>
+
+<p>Here is how RedditExtractoR works, what changed, and what to do when it comes back empty. For a fast first look at what people say in a subreddit, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">RedCopilot</a> while you sort out data access.</p>
+
+<h2 id="what-is-redditextractor">What is RedditExtractoR?</h2>
+
+<p>RedditExtractoR is an R package from CRAN for pulling Reddit threads and comments into data frames. Its <a href="https://cran.r-project.org/package=RedditExtractoR" target="_blank" rel="noopener">CRAN page</a> describes it as "a collection of tools for extracting structured data from" Reddit. The current version is 3.0.9, published on 17 March 2023, under the GPL-3 license.</p>
+
+<p>It has four functions. The <a href="https://cran.r-project.org/web/packages/RedditExtractoR/RedditExtractoR.pdf" target="_blank" rel="noopener">reference manual</a> lists them:</p>
+
+<div class="tbl"><table><thead><tr><th>Function</th><th>What it returns</th></tr></thead><tbody><tr><td data-label="Function">`find&#95;thread&#95;urls()`</td><td data-label="What it returns">A data frame of thread URLs by keyword or subreddit</td></tr><tr><td data-label="Function">`get&#95;thread&#95;content()`</td><td data-label="What it returns">A list of two data frames: `threads` and `comments`</td></tr><tr><td data-label="Function">`find&#95;subreddits()`</td><td data-label="What it returns">Subreddits that match a keyword</td></tr><tr><td data-label="Function">`get&#95;user&#95;content()`</td><td data-label="What it returns">About, comments and threads for user names</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/redditextractor-r-1.png" alt="Four steps of a RedditExtractoR workflow from install to joined data frames" width="640" height="210" loading="lazy"><figcaption>The workflow from the RedditExtractoR reference manual on CRAN.</figcaption></figure>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need R 4.1 or newer, which the manual lists as a dependency. You also need a clear research purpose and a look at the rules. The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say research above the rate limits, or any commercial use, needs "a separate agreement with Reddit". They also say users, not Reddit, own what they post.</p>
+
+<p><strong>The RedCopilot way:</strong> for a first look, you need none of this. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<h2 id="how-do-i-install-it-and-find-threads">How do I install it and find threads?</h2>
+
+<p>Install from CRAN, then search by subreddit, sort and period:</p>
+
+<p>```r install.packages("RedditExtractoR") library(RedditExtractoR)</p>
+
+<p>urls <- find&#95;thread&#95;urls(subreddit = "AskHistorians", sort&#95;by = "top", period = "month") nrow(urls) head(urls$title) ```</p>
+
+<p>The manual sets the rules for `sort&#95;by`. With keywords it takes relevance, comments, new, hot or top. Without keywords it takes hot, new, top or rising. The `period` can be hour, day, week, month, year or all.</p>
+
+<p>You can also search across Reddit with `keywords = "primary sources"` and leave `subreddit` empty.</p>
+
+<h2 id="how-do-i-get-comments-with-get95thread95content">How do I get comments with get&#95;thread&#95;content?</h2>
+
+<p>Pass a vector of thread URLs and you get two data frames back. The manual says the URLs are kept in both, so you can join them:</p>
+
+<p>```r content  <- get&#95;thread&#95;content(urls$url[1:10]) threads  <- content$threads comments <- content$comments merged   <- merge(comments, threads[, c("url", "title")], by = "url") ```</p>
+
+<p>Start with ten URLs, not a thousand. Check that both frames have rows before you scale up.</p>
+
+<p>r/AskHistorians has 2,938,096 members on its <a href="https://certifiedkarma.com/subreddits/askhistorians/" target="_blank" rel="noopener">Certified Karma page</a>. Its threads are long, so ten threads already give you a lot of comments to read.</p>
+
+<p><strong>The RedCopilot way:</strong> ask "What topics are trending in r/AskHistorians this month?" to plan which threads to pull.</p>
+
+<h2 id="what-changed-after-reddits-api-rules">What changed after Reddit's API rules?</h2>
+
+<p>Reddit is closing public access, and RedditExtractoR depends on it. The manual says the package "uses Reddit API", yet none of its functions take a token or key. So it relies on public access. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says removal of unregistered access starts January 12, 2027, and remaining public API access ends in March 2027.</p>
+
+<p>We saw the effect early. In our 9 Dec 2026 checks, a public `.json` subreddit URL returned 403. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-json-url-trick?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">Reddit .json test</a> has the details. If your calls return empty frames, this is the likely cause, not your code.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/redditextractor-r-2.png" alt="Timeline table of dates that affect RedditExtractoR users, from 2023 to March 2027" width="640" height="234" loading="lazy"><figcaption>Dates from CRAN, our own check and Reddit's app registration page.</figcaption></figure>
+
+<h2 id="what-is-the-archive-route-when-the-package-hits-limits">What is the archive route when the package hits limits?</h2>
+
+<p>Use a dataset or archive built for research, and say so in your methods. Our guides to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-datasets-download?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">Reddit datasets you can download</a> and <a href="https://redcopilot.certifiedkarma.com/blog/what-happened-to-pushshift?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">what happened to Pushshift</a> list the options and their rules.</p>
+
+<p>Write the access route into your methods section. Reviewers will ask how you got the data and whether it matches the terms. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-for-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">Reddit API access for research</a> covers the formal route.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/redditextractor-r-3.png" alt="Decision flow for R users when RedditExtractoR stops returning data" width="640" height="288" loading="lazy"><figcaption>Pick the next step by what your study needs, and note it in your methods.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-the-first-look">Why is RedCopilot the best pick for the first look?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>For a researcher, that means scoping. Before you pull a single row, you can ask which subreddits discuss your topic, what was trending this month, and when a community is most active. That turns a vague question into a sampling plan.</p>
+
+<p>Need data in your own pipeline? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Try it now: ask "Which subreddits discuss primary sources for medieval history?" Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="what-mistakes-do-r-users-make-with-reddit-data">What mistakes do R users make with Reddit data?</h2>
+
+<ol><li><strong>Scaling before checking.</strong> Run ten URLs, check for rows, then grow.</li><li><strong>No access note.</strong> Record how and when you got the data.</li><li><strong>Profiling people.</strong> Study topics and threads, not private individuals.</li><li><strong>Ignoring deletions.</strong> Users can delete posts. Plan how you will handle that.</li></ol>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="is-redditextractor-still-maintained">Is RedditExtractoR still maintained?</h3>
+
+<p>It is still on CRAN, but the latest version is 3.0.9 from March 2023. Check the <a href="https://cran.r-project.org/package=RedditExtractoR" target="_blank" rel="noopener">CRAN page</a> for any newer release before you start.</p>
+
+<h3 id="does-redditextractor-need-a-reddit-api-key">Does RedditExtractoR need a Reddit API key?</h3>
+
+<p>No. None of its functions take a key or token. That makes it easy to start, and it is also why it depends on public access that Reddit is closing.</p>
+
+<h3 id="why-does-get95thread95content-return-empty-data-frames">Why does get&#95;thread&#95;content return empty data frames?</h3>
+
+<p>Most often the requests are blocked before data comes back. Test one thread URL in a browser, then check the steps in <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API Key in 2026</a> for registered access.</p>
+
+<h3 id="can-i-use-reddit-data-in-a-published-paper">Can I use Reddit data in a published paper?</h3>
+
+<p>Read the <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> and your ethics board's rules first. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/is-reddit-data-legal-for-research?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">whether Reddit data is legal for research</a> covers the common questions.</p>
+
+<p>Back to that empty data frame before Monday. Bring a scoped plan to the meeting: ask your first questions at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>, and show your advisor the access route you chose.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://cran.r-project.org/package=RedditExtractoR" target="_blank" rel="noopener">RedditExtractoR on CRAN</a></li><li><a href="https://cran.r-project.org/web/packages/RedditExtractoR/RedditExtractoR.pdf" target="_blank" rel="noopener">RedditExtractoR reference manual (PDF)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration and API access timeline</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=redditextractor-r">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/redditextractor-r/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/redditextractor-r/">https://redcopilot.certifiedkarma.com/blog/redditextractor-r/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

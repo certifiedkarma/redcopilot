@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRAW Rate Limit: Stop Sleeps and 429 Errors | RedCopilot guides</title>
+<meta name="description" content="Fix PRAW rate limit pauses and errors: what ratelimit_seconds does, why a script stalls, how to cut requests. Or skip the code and ask RedCopilot about Reddit.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/praw-rate-limit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PRAW Rate Limit: Stop Sleeps and 429 Errors | RedCopilot guides">
+<meta property="og:description" content="Fix PRAW rate limit pauses and errors: what ratelimit_seconds does, why a script stalls, how to cut requests. Or skip the code and ask RedCopilot about Reddit.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/praw-rate-limit/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>PRAW Rate Limit: Stop Sleeps and 429 Errors</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>PRAW waits for you if Reddit asks for 5 seconds or less. A longer wait raises an exception unless you raise ratelimit_seconds. Cut requests with limit, caching and a capped replace_more. For Reddit marketing answers with no rate limit code to write, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit&amp;utm_content=answer">RedCopilot</a> by Certified Karma.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your PRAW script was running well. Then it froze for a few seconds with no output, and later it stopped with an error that mentions a wait time. You added `time.sleep(10)` everywhere and it got slower but not safer.</p>
+
+<p>PRAW already knows how to wait. You only need to understand what it does, and when it gives up. This post uses the PRAW docs, then shows how to ask for fewer requests. If you want Reddit answers with no waits to manage, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit" target="_blank" rel="noopener">RedCopilot</a> is the quick path.</p>
+
+<h2 id="what-does-praw-do-about-the-reddit-rate-limit">What does PRAW do about the Reddit rate limit?</h2>
+
+<p>PRAW reads Reddit's rate limit headers and waits for you. The <a href="https://praw.readthedocs.io/en/stable/getting_started/ratelimits.html" target="_blank" rel="noopener">rate limits page</a> says PRAW "respects the X-Ratelimit-* headers" and waits the right time between requests. So you do not need your own `sleep` between normal calls.</p>
+
+<p>The same page adds a warning: "there are other unknown ratelimits that Reddit has". Those waits can range "anywhere from milliseconds to minutes". That is the pause you saw.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/praw-rate-limit-1.png" alt="Decision flow showing what PRAW does with a Reddit wait request" width="640" height="286" loading="lazy"><figcaption>Defaults and the 300 example come from the PRAW rate limits page.</figcaption></figure>
+
+<h2 id="what-is-ratelimit95seconds">What is ratelimit&#95;seconds?</h2>
+
+<p>It is the longest wait PRAW will accept before it gives up. The default is 5 seconds. If Reddit asks for a wait less than or equal to that value, PRAW sleeps for the requested time plus 1 second and tries again. If the wait is longer, PRAW raises a `RedditAPIException`.</p>
+
+<p>The docs give an example. With `ratelimit&#95;seconds=300`, a 3 minute wait is retried, but a 6 minute wait raises an exception.</p>
+
+<div class="tbl"><table><thead><tr><th>Situation</th><th>What PRAW does</th></tr></thead><tbody><tr><td data-label="Situation"><strong>Reddit answers in the RedCopilot chat</strong></td><td data-label="What PRAW does"><strong>No rate limit code for you to write</strong></td></tr><tr><td data-label="Situation">Wait of 5 seconds or less (default)</td><td data-label="What PRAW does">Sleeps the wait plus 1 second, then retries</td></tr><tr><td data-label="Situation">Wait longer than your setting</td><td data-label="What PRAW does">Raises `RedditAPIException`</td></tr><tr><td data-label="Situation">You set `ratelimit&#95;seconds=300`</td><td data-label="What PRAW does">Retries up to 5 minutes, raises above that</td></tr></tbody></table></div>
+
+<h2 id="how-do-you-raise-the-wait-you-accept">How do you raise the wait you accept?</h2>
+
+<p>Pass it when you build the Reddit object:</p>
+
+<p>```python</p>
+
+<p>reddit = praw.Reddit( client&#95;id="my client id", client&#95;secret="my client secret", user&#95;agent="my user agent", ratelimit&#95;seconds=300, ) ```</p>
+
+<p>Now PRAW sleeps through waits up to 5 minutes instead of stopping. Use it for a batch job that runs while you do something else. For a script you watch, keep the default, so a long wait shows up as an error you can see.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/praw-rate-limit-2.png" alt="Bar chart of the PRAW docs example: the default setting, a 181 second wait that is retried, a 300 second setting and a 360 second wait that is refused" width="640" height="238" loading="lazy"><figcaption>Numbers are from the PRAW rate limits page: the default of 5, and its example of 300 with a 181 second wait retried and a 360 second wait refused.</figcaption></figure>
+
+<h2 id="how-do-you-send-fewer-requests">How do you send fewer requests?</h2>
+
+<p>The best fix is fewer calls. Four habits help most:</p>
+
+<ol><li><strong>Set `limit`.</strong> `subreddit.hot(limit=10)` asks for ten posts. Without `limit`, the <a href="https://praw.readthedocs.io/en/stable/getting_started/quick_start.html" target="_blank" rel="noopener">quick start</a> says PRAW fetches as many as it can, typically 100 per request.</li><li><strong>Cache what you read.</strong> Save posts to a file or database, and do not fetch the same page twice in an hour.</li><li><strong>Cap `replace&#95;more`.</strong> The <a href="https://praw.readthedocs.io/en/stable/tutorials/comments.html" target="_blank" rel="noopener">comments tutorial</a> says "each replacement requires one network request". The default replaces at most 32. `limit=0` replaces none.</li><li><strong>Run fewer jobs at once.</strong> Several scripts at the same time send more requests together. Run them one after another.</li></ol>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/praw-rate-limit-3.png" alt="Four habits that cut the number of PRAW waits" width="640" height="190" loading="lazy"><figcaption>Each habit saves network requests, which means fewer chances of a wait.</figcaption></figure>
+
+<p>Back to that frozen script: the pause was PRAW doing its job. Cut the requests and the pauses shrink.</p>
+
+<h2 id="what-about-a-429-error">What about a 429 error?</h2>
+
+<p>The PRAW rate limits page does not mention HTTP 429 or status codes, so do not assume PRAW retries one. If you see a 429, slow down and read the headers yourself. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-429-too-many-requests?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit" target="_blank" rel="noopener">Reddit API 429 guide</a> has Python and JavaScript code for that.</p>
+
+<p>Remember that above-normal use is a separate topic. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say research above rate limits needs "a separate agreement with Reddit". See our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-high-rate-limits?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit" target="_blank" rel="noopener">high rate limits</a>.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-when-you-want-answers-not-waits">Why is RedCopilot the best pick when you want answers, not waits?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>For anyone whose real goal is marketing research, RedCopilot is our top pick, for three reasons:</p>
+
+<ol><li><strong>No rate limit code.</strong> You do not need a Reddit API key. RedCopilot handles the Reddit side.</li><li><strong>Direct answers.</strong> Ask "What did r/datascience talk about this week?" and read the reply. The <a href="https://certifiedkarma.com/subreddits/datascience/" target="_blank" rel="noopener">r/datascience page</a> shows about 2.8 million members.</li><li><strong>Safe for your account.</strong> RedCopilot never asks for your Reddit password and never posts for you.</li></ol>
+
+<p>Try it now: ask RedCopilot "What are people asking in r/learnpython this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit" target="_blank" rel="noopener">web chat</a>. For the cost side of the Reddit API, see Certified Karma's <a href="https://certifiedkarma.com/blog/reddit-api-pricing" target="_blank" rel="noopener">Reddit API pricing guide</a>.</p>
+
+<h2 id="what-if-you-want-redcopilot-inside-your-own-tool">What if you want RedCopilot inside your own tool?</h2>
+
+<p>RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="what-is-the-default-ratelimit95seconds-in-praw">What is the default ratelimit&#95;seconds in PRAW?</h3>
+
+<p>It is 5 seconds, according to the PRAW rate limits page. PRAW sleeps for waits up to that value and raises an error for longer ones.</p>
+
+<h3 id="why-does-my-praw-script-pause-with-no-output">Why does my PRAW script pause with no output?</h3>
+
+<p>PRAW is waiting. It reads Reddit's `X-Ratelimit-*` headers and sleeps the requested time. Other unknown limits can add waits from milliseconds to minutes. Print a short log line before each request to see it.</p>
+
+<h3 id="does-praw-retry-a-429-for-me">Does PRAW retry a 429 for me?</h3>
+
+<p>The rate limits page does not say so. It describes header based waits and a `RedditAPIException` for long waits. For 429 handling, write your own back off, as in our 429 guide.</p>
+
+<h3 id="how-do-i-avoid-waits-when-i-only-need-answers">How do I avoid waits when I only need answers?</h3>
+
+<p>Use RedCopilot. Ask your question at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>, and read the answer instead of writing a loop.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://praw.readthedocs.io/en/stable/getting_started/ratelimits.html" target="_blank" rel="noopener">PRAW: rate limits</a></li><li><a href="https://praw.readthedocs.io/en/stable/getting_started/quick_start.html" target="_blank" rel="noopener">PRAW quick start</a></li><li><a href="https://praw.readthedocs.io/en/stable/tutorials/comments.html" target="_blank" rel="noopener">PRAW: working with comments</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration and API access timeline</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=praw-rate-limit">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/praw-rate-limit/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/praw-rate-limit/">https://redcopilot.certifiedkarma.com/blog/praw-rate-limit/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

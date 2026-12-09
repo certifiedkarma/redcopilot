@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Every Reddit Mention to Google Sheets Automatically | RedCopilot guides</title>
+<meta name="description" content="Save every Reddit mention of your brand in Google Sheets: a column template, 3 ways to fill it, dedupe formulas, and RedCopilot to sum up what the log says.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mentions-to-google-sheets/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Log Every Reddit Mention to Google Sheets Automatically | RedCopilot guides">
+<meta property="og:description" content="Save every Reddit mention of your brand in Google Sheets: a column template, 3 ways to fill it, dedupe formulas, and RedCopilot to sum up what the log says.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mentions-to-google-sheets/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Log Every Reddit Mention to Google Sheets Automatically</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Build a mention log in Google Sheets with 8 columns, fill it from an alert tool through Zapier, Make, n8n or an Apps Script web app, and stop repeats with COUNTIF. Then ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets&amp;utm_content=answer">RedCopilot</a> by Certified Karma what the month&#x27;s mentions say, so your report has answers, not just rows.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your manager asks a simple question in Monday's meeting: how many times did people mention us on Reddit last month, and were they happy? You scroll back through a Slack channel full of alert links. Half are repeats, nobody marked which ones got a reply, and you cannot answer.</p>
+
+<p>The fix is a mention log, not more alerts. This reddit to Google Sheets guide gives you a column template, three ways to fill it and the formulas that stop repeats. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">RedCopilot</a> then tells you what people said this month and what it means.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="why-log-reddit-mentions-in-a-sheet-instead-of-a-chat-channel">Why log Reddit mentions in a sheet instead of a chat channel?</h2>
+
+<p>A sheet keeps every mention in one row with a status, so you can count, filter and report. A chat channel is good for "look now". It is bad for "what happened in March".</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Chat alerts</th><th>Sheet log</th></tr></thead><tbody><tr><td data-label="Need"><strong>See what a mention means</strong></td><td data-label="Chat alerts"><strong>Ask RedCopilot</strong></td><td data-label="Sheet log"><strong>Ask RedCopilot</strong></td></tr><tr><td data-label="Need">Know about a mention today</td><td data-label="Chat alerts">Good</td><td data-label="Sheet log">Fine</td></tr><tr><td data-label="Need">Count mentions per month</td><td data-label="Chat alerts">Hard</td><td data-label="Sheet log">One formula</td></tr><tr><td data-label="Need">Track who replied</td><td data-label="Chat alerts">Lost in threads</td><td data-label="Sheet log">Status column</td></tr><tr><td data-label="Need">Share with a manager</td><td data-label="Chat alerts">Screenshots</td><td data-label="Sheet log">A link or a chart</td></tr></tbody></table></div>
+
+<p>Try it now: ask RedCopilot "What did people say about meal planning apps on Reddit this month?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">web chat</a>. That answer is the summary line your report starts with.</p>
+
+<h2 id="what-columns-should-a-reddit-mention-log-have">What columns should a Reddit mention log have?</h2>
+
+<p>Use eight columns, in this order. Each one answers a question your manager will ask.</p>
+
+<div class="tbl"><table><thead><tr><th>Column</th><th>Example</th><th>Why it is there</th></tr></thead><tbody><tr><td data-label="Column">A. Date</td><td data-label="Example">2026-12-02</td><td data-label="Why it is there">Monthly counts</td></tr><tr><td data-label="Column">B. Subreddit</td><td data-label="Example">MealPrepSunday</td><td data-label="Why it is there">Where you are talked about</td></tr><tr><td data-label="Column">C. URL</td><td data-label="Example">link to the post or comment</td><td data-label="Why it is there">Unique key for dedupe</td></tr><tr><td data-label="Column">D. Type</td><td data-label="Example">post or comment</td><td data-label="Why it is there">Shows where the talk happens</td></tr><tr><td data-label="Column">E. Sentiment</td><td data-label="Example">positive, neutral, negative</td><td data-label="Why it is there">The "were they happy" answer</td></tr><tr><td data-label="Column">F. Owner</td><td data-label="Example">support, marketing, founder</td><td data-label="Why it is there">Who acts</td></tr><tr><td data-label="Column">G. Status</td><td data-label="Example">new, replied, skipped</td><td data-label="Why it is there">Proof of follow-up</td></tr><tr><td data-label="Column">H. Reply link</td><td data-label="Example">link to your reply</td><td data-label="Why it is there">The receipt</td></tr></tbody></table></div>
+
+<p>Columns A to D come from your tool. E to H are filled by people, or by an AI step if you add one.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mentions-to-google-sheets-1.png" alt="Eight column template for a Reddit mention log split into automatic and team columns" width="640" height="200" loading="lazy"><figcaption>Four columns come in on their own. Four are your team's work.</figcaption></figure>
+
+<h2 id="what-are-3-ways-to-fill-the-sheet-automatically">What are 3 ways to fill the sheet automatically?</h2>
+
+<p>All three start with an alert tool that watches Reddit, and Reddit's own RSS feeds are ending. The <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README</a> gives 2026-11-13 as the date Reddit ended RSS feed support. Pick the way that fits your skills.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mentions-to-google-sheets-2.png" alt="Three ways to fill a Reddit mention sheet ranked by setup skill" width="640" height="230" loading="lazy"><figcaption>Start at the top. Move down only if you need more control.</figcaption></figure>
+
+<h3 id="way-1-a-no-code-tool-adds-a-row">Way 1: a no-code tool adds a row</h3>
+
+<p>Zapier, Make or n8n each have a Google Sheets step that adds a row. Point the alert tool's webhook or feed at the flow, then map date, subreddit, URL and type. Our <a href="https://redcopilot.certifiedkarma.com/blog/monitor-reddit-with-zapier?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">Zapier keyword Zap</a> and <a href="https://redcopilot.certifiedkarma.com/blog/make-reddit-keyword-alerts?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">Make keyword alerts</a> guides show the trigger side.</p>
+
+<h3 id="way-2-importfeed-pulls-a-feed-into-a-tab">Way 2: IMPORTFEED pulls a feed into a tab</h3>
+
+<p>If your alert tool gives an RSS feed, Google Sheets can read it with no other tool. The <a href="https://support.google.com/docs/answer/3093337" target="_blank" rel="noopener">IMPORTFEED help page</a> says it imports a feed in RSS or Atom format.</p>
+
+<p>Put it on a raw tab, then copy new rows into the log, since the raw tab changes as the feed changes. <a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot</a> lists RSS feeds on its Gold plan.</p>
+
+<h3 id="way-3-an-apps-script-web-app-catches-a-webhook">Way 3: an Apps Script web app catches a webhook</h3>
+
+<p>For tools that POST, a small script can be the receiver. Google's <a href="https://developers.google.com/apps-script/guides/web" target="_blank" rel="noopener">web apps guide</a> says "When a program sends the app an HTTP POST request, Apps Script runs doPost instead."</p>
+
+<p>Read the body, append a row, and deploy as a web app. <a href="https://syften.com/" target="_blank" rel="noopener">Syften</a> says you can send matches to your own tools with webhooks. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-webhooks?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">Reddit webhooks guide</a> covers retries.</p>
+
+<p>The RedCopilot way: whichever you pick, keep RedCopilot open to read any row that looks important.</p>
+
+<h2 id="how-do-i-stop-duplicate-mentions-with-formulas">How do I stop duplicate mentions with formulas?</h2>
+
+<p>Use the URL as the key and let a formula flag repeats. Alert tools resend, flows overlap, and the same thread gets caught by two keywords.</p>
+
+<div class="tbl"><table><thead><tr><th>Goal</th><th>Formula</th><th>Where</th></tr></thead><tbody><tr><td data-label="Goal">Flag a repeat</td><td data-label="Formula">`=IF(COUNTIF($C$2:C2, C2)>1, "dup", "")`</td><td data-label="Where">Helper column I, row 2, fill down</td></tr><tr><td data-label="Goal">List each URL once</td><td data-label="Formula">`=UNIQUE(C2:C)`</td><td data-label="Where">A new tab</td></tr><tr><td data-label="Goal">Count this month's mentions</td><td data-label="Formula">`=COUNTIFS(A2:A, ">="&DATE(2026,12,1), I2:I, "")`</td><td data-label="Where">A summary cell</td></tr></tbody></table></div>
+
+<p>The <a href="https://support.google.com/docs/answer/3093480" target="_blank" rel="noopener">COUNTIF help page</a> says it "Returns a conditional count across a range". The <a href="https://support.google.com/docs/answer/10522653" target="_blank" rel="noopener">UNIQUE help page</a> says it "Returns unique rows in the provided source range, discarding duplicates." Filter column I to hide "dup" rows, or delete them once a week.</p>
+
+<h2 id="how-do-i-turn-the-log-into-a-monthly-report">How do I turn the log into a monthly report?</h2>
+
+<p>Add a summary tab with four numbers: total mentions, share that are comments, share negative, and share replied. A pivot table by subreddit shows where you are talked about most.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mentions-to-google-sheets-3.png" alt="Flow from raw mention rows to a monthly Reddit report with RedCopilot summary" width="640" height="210" loading="lazy"><figcaption>The sheet counts. RedCopilot explains the count.</figcaption></figure>
+
+<p>The numbers say what happened. They do not say why. For that, ask RedCopilot about the subreddit that shows up most in your log, such as "What do people in r/MealPrepSunday want from a meal planning app?" Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mentions-monthly-report?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">monthly Reddit mentions report guide</a> shows a full layout.</p>
+
+<h2 id="what-mistakes-ruin-a-mention-log">What mistakes ruin a mention log?</h2>
+
+<p>Watch for these four:</p>
+
+<ul><li><strong>No key.</strong> Without the URL column, dedupe is guesswork.</li><li><strong>Editing the raw tab.</strong> IMPORTFEED rewrites it. Copy rows out first.</li><li><strong>Empty status.</strong> A log with no status cannot prove follow-up.</li><li><strong>Logging only posts.</strong> Many product questions sit in comments, so pick a tool that tracks them.</li></ul>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-the-report-step">Why is RedCopilot the best pick for the report step?</h2>
+
+<p>RedCopilot is our top pick because a sheet of 200 rows is still 200 links nobody reads. RedCopilot searches the same subreddits and gives you the story.</p>
+
+<p>Ask "What were the main complaints about meal planning apps on Reddit this month?" and get themes, the subreddits they came from and the threads worth a reply. It also shows trending posts in each subreddit, so you can spot what is next. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<p>Back in Monday's meeting, you now have a count, a share and a sentence on why. That is a report.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-google-sheets-pull-reddit-mentions-on-its-own">Can Google Sheets pull Reddit mentions on its own?</h3>
+
+<p>Only from a feed. IMPORTFEED reads RSS or Atom feeds, so point it at an alert tool's feed, not at Reddit.</p>
+
+<h3 id="how-do-i-stop-the-same-mention-showing-up-twice">How do I stop the same mention showing up twice?</h3>
+
+<p>Use the URL as the key and the COUNTIF helper column above. Filter out rows marked "dup".</p>
+
+<h3 id="who-should-own-the-status-column">Who should own the status column?</h3>
+
+<p>The person who replies. Support owns complaints, marketing owns questions. For safe reply habits, see the <a href="https://certifiedkarma.com/blog/topic/marketing" target="_blank" rel="noopener">Certified Karma marketing guides</a>.</p>
+
+<h3 id="can-redcopilot-fill-the-sheet-for-me">Can RedCopilot fill the sheet for me?</h3>
+
+<p>Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Meanwhile, RedCopilot reads and sums up your rows: try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>, and find more places to watch with the <a href="https://certifiedkarma.com/subreddits/" target="_blank" rel="noopener">subreddit directory</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://support.google.com/docs/answer/3093337" target="_blank" rel="noopener">IMPORTFEED (Google Docs Editors Help)</a></li><li><a href="https://support.google.com/docs/answer/3093480" target="_blank" rel="noopener">COUNTIF (Google Docs Editors Help)</a></li><li><a href="https://support.google.com/docs/answer/10522653" target="_blank" rel="noopener">UNIQUE (Google Docs Editors Help)</a></li><li><a href="https://developers.google.com/apps-script/guides/web" target="_blank" rel="noopener">Web apps (Google Apps Script)</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README (GitHub)</a></li><li><a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot</a></li><li><a href="https://syften.com/" target="_blank" rel="noopener">Syften</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mentions-to-google-sheets">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mentions-to-google-sheets/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mentions-to-google-sheets/">https://redcopilot.certifiedkarma.com/blog/reddit-mentions-to-google-sheets/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

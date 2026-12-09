@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Historical Data: Get Old Posts by Date Range | RedCopilot guides</title>
+<meta name="description" content="Get old Reddit posts for a date range: why the API stops at 1,000 items, how dumps fix it and when RedCopilot answers faster. Steps and a date filter inside.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-historical-data/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Historical Data: Get Old Posts by Date Range | RedCopilot guides">
+<meta property="og:description" content="Get old Reddit posts for a date range: why the API stops at 1,000 items, how dumps fix it and when RedCopilot answers faster. Steps and a date filter inside.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-historical-data/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Historical Data: Get Old Posts by Date Range</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Reddit lists show about 1,000 items, so old posts need a dump or an archive, filtered on created_utc. For fresh questions about a niche, such as what changed this month, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data&amp;utm_content=answer">RedCopilot</a> by Certified Karma and skip building a date range pipeline.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want every post r/startups got in March 2019. You write a loop, ask for the newest posts and page backward. After 1,000 posts it stops, and you are still stuck in this year.</p>
+
+<p>Reddit historical data is reachable, but not through the front door. The listing pages give you the recent end only. Old posts live in dump files and public archives, and you cut them by date yourself. If your question is "what do people say now," ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data" target="_blank" rel="noopener">RedCopilot</a> and skip the pipeline.</p>
+
+<h2 id="why-cant-i-page-back-to-old-posts">Why can't I page back to old posts?</h2>
+
+<p>Because each Reddit listing holds about 1,000 items. The <a href="https://praw.readthedocs.io/en/stable/code_overview/other/listinggenerator.html" target="_blank" rel="noopener">PRAW docs</a> say "Most of Reddit's listings contain a maximum of 1000 items, and are returned 100 at a time."</p>
+
+<p>That is a tiny slice. <a href="https://certifiedkarma.com/subreddits/startups/" target="_blank" rel="noopener">r/startups</a> has 283,561 posts in the Certified Karma directory, since 25 Jan 2008. One listing reaches 0.35% of them. Our guide to the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-1000-limit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data" target="_blank" rel="noopener">1000 item limit</a> shows the maths for more subreddits.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-historical-data-1.png" alt="Bar chart of years since the first post in r/startups, r/Entrepreneur, r/SaaS, r/learnpython and r/LocalLLaMA" width="640" height="258" loading="lazy"><figcaption>Years from the first archived post to Nov 2026, from the Certified Karma subreddit directory.</figcaption></figure>
+
+<h2 id="which-source-fits-which-date-range">Which source fits which date range?</h2>
+
+<p>Match the size of the range to the source. A short range needs a live look. A long one needs files.</p>
+
+<div class="tbl"><table><thead><tr><th>Range</th><th>Best source</th><th>Effort</th></tr></thead><tbody><tr><td data-label="Range"><strong>Last days or weeks</strong></td><td data-label="Best source"><strong>RedCopilot web chat</strong></td><td data-label="Effort">One question</td></tr><tr><td data-label="Range">Last month in one subreddit</td><td data-label="Best source">RedCopilot, ask for trending and top posts</td><td data-label="Effort">One question</td></tr><tr><td data-label="Range">A year or more</td><td data-label="Best source">A dump file read in Python</td><td data-label="Effort">A script and disk space</td></tr><tr><td data-label="Range">Every post ever</td><td data-label="Best source">Dumps for research, under Reddit's terms</td><td data-label="Effort">Heavy</td></tr></tbody></table></div>
+
+<p>The <a href="https://arxiv.org/abs/2001.08435" target="_blank" rel="noopener">Pushshift dataset paper</a> describes the best known archive. Its abstract says the data includes "historical data back to Reddit's inception" and that monthly dumps are available. Check our post on <a href="https://redcopilot.certifiedkarma.com/blog/what-happened-to-pushshift?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data" target="_blank" rel="noopener">what happened to Pushshift</a> before you use any copy.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-historical-data-2.png" alt="Decision flow matching a date range to a source of old Reddit posts" width="640" height="280" loading="lazy"><figcaption>Match the size of the date range to the source before you write any code.</figcaption></figure>
+
+<p><strong>The RedCopilot way:</strong> ask "What was trending in r/startups this month?" You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<h2 id="how-do-i-turn-a-date-range-into-a-filter">How do I turn a date range into a filter?</h2>
+
+<p>Convert your dates to unix seconds, then compare them with the `created&#95;utc` field. Reddit stores each post time as a number of seconds since 1 Jan 1970, in UTC.</p>
+
+<p>```python from datetime import datetime, timezone</p>
+
+<p>start = datetime(2019, 3, 1, tzinfo=timezone.utc).timestamp() end = datetime(2019, 4, 1, tzinfo=timezone.utc).timestamp()</p>
+
+<p>def in&#95;range(post): return start <= int(post["created&#95;utc"]) < end ```</p>
+
+<p>Use "less than" on the end date, so April 1 stays out. Always set the zone to UTC. A local zone moves posts across the month line.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-historical-data-3.png" alt="Four steps converting a calendar date range into created&#95;utc filter values" width="640" height="190" loading="lazy"><figcaption>Reddit stores post times as unix seconds in UTC, so convert your dates first.</figcaption></figure>
+
+<h2 id="how-do-i-read-the-old-posts-from-a-dump">How do I read the old posts from a dump?</h2>
+
+<p>Stream the file and keep only lines that pass `in&#95;range`. Our step by step guide to <a href="https://redcopilot.certifiedkarma.com/blog/read-reddit-zst-files?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data" target="_blank" rel="noopener">reading .zst dump files</a> has the full reader. Add one test to it:</p>
+
+<p>```python for line in read&#95;lines("startups&#95;posts.zst"): post = json.loads(line) if post.get("subreddit") == "startups" and in&#95;range(post): keep.append(post) ```</p>
+
+<p>Then check your count. Compare it with the lifetime total and the subreddit age from the <a href="https://certifiedkarma.com/subreddits/startups/" target="_blank" rel="noopener">Certified Karma directory</a>. If the numbers look off, your date math is the first suspect.</p>
+
+<h2 id="is-old-reddit-data-free-to-use">Is old Reddit data free to use?</h2>
+
+<p>Having the file is one thing. Using it is another. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use or "any use not expressly allowed" needs "a separate agreement with Reddit". The same page says users own their content, not Reddit.</p>
+
+<p>For a school project, say where your data came from in your methods. For a product, read the terms first. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-history-timeline?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data" target="_blank" rel="noopener">API history timeline</a> lists the dates that changed the rules, and Certified Karma explains the cost side in <a href="https://certifiedkarma.com/blog/reddit-api-pricing" target="_blank" rel="noopener">Reddit API Pricing 2026</a>.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-recent-history">Why is RedCopilot the best pick for recent history?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>For most marketing questions, you want the last few weeks, not 2008. RedCopilot is the one to use for that: trending posts for today, this week or this month, subreddit activity with posts per day and busy hours, and thread history from a public archive.</p>
+
+<p>That archive can be a few hours behind. RedCopilot never logs in, posts, comments or votes for you.</p>
+
+<p>Need an exact date range, a bulk export or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Paid plans also include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly.</p>
+
+<p>Try it now: ask RedCopilot "What was trending in r/startups this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-mistakes-ruin-a-date-range-pull">What mistakes ruin a date range pull?</h2>
+
+<ol><li><strong>Local time zones.</strong> Posts slide into the wrong month. Use UTC.</li><li><strong>An inclusive end date.</strong> You count the first day of the next range twice.</li><li><strong>Trusting one listing.</strong> It only holds about 1,000 items.</li><li><strong>No sanity check.</strong> Compare your count with a known total.</li></ol>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-get-reddit-posts-from-a-specific-date">Can I get Reddit posts from a specific date?</h3>
+
+<p>Yes, from a dump or an archive, by filtering `created&#95;utc`. The live listings only reach the recent end. For this month, ask RedCopilot.</p>
+
+<h3 id="why-does-my-loop-stop-at-1000-posts">Why does my loop stop at 1,000 posts?</h3>
+
+<p>Reddit caps each listing near 1,000 items. The next page comes back empty. Use a dump for older posts.</p>
+
+<h3 id="what-is-created95utc-in-reddit-data">What is created&#95;utc in Reddit data?</h3>
+
+<p>It is the post time as unix seconds in UTC. Convert your dates to the same unit before you compare them.</p>
+
+<h3 id="is-old-reddit-data-free-to-use">Is old Reddit data free to use?</h3>
+
+<p>The files may cost nothing, but use is set by Reddit's terms. Commercial use can need an agreement. Read the Data API Terms before a product launch.</p>
+
+<p>Back to March 2019 in r/startups. Pick a dump, filter on `created&#95;utc`, and check the count. For anything from this month, one question in the chat is quicker.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://praw.readthedocs.io/en/stable/code_overview/other/listinggenerator.html" target="_blank" rel="noopener">PRAW ListingGenerator docs</a></li><li><a href="https://arxiv.org/abs/2001.08435" target="_blank" rel="noopener">The Pushshift Reddit Dataset (arXiv, 2020)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-historical-data">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-historical-data/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-historical-data/">https://redcopilot.certifiedkarma.com/blog/reddit-historical-data/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

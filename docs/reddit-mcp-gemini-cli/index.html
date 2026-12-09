@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit MCP in Gemini CLI: Settings and a Test Run | RedCopilot guides</title>
+<meta name="description" content="Add a Reddit MCP server to Gemini CLI with one command or a settings.json entry. RedCopilot is our top pick for subreddits, threads and rules. Test run inside.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-gemini-cli/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit MCP in Gemini CLI: Settings and a Test Run | RedCopilot guides">
+<meta property="og:description" content="Add a Reddit MCP server to Gemini CLI with one command or a settings.json entry. RedCopilot is our top pick for subreddits, threads and rules. Test run inside.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-gemini-cli/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit MCP in Gemini CLI: Settings and a Test Run</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli&amp;utm_content=answer">RedCopilot</a> by Certified Karma. In Gemini CLI, run gemini mcp add with the http transport and the address from the RedCopilot app page, check it with gemini mcp list, sign in with /mcp auth, then ask a Reddit question. You do not need a Reddit API key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You are in your terminal at 11 at night, fixing a bug in a small Go tool. You wonder whether other developers hit the same wall and what they did. You ask Gemini CLI to check Reddit. It answers from what it knows, and you cannot open a single thread to check.</p>
+
+<p>One MCP server changes that. For Gemini CLI, our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">RedCopilot</a>. You add it with one command, and the CLI can read public Reddit while you stay in your shell.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor. It also works with VS Code, Windsurf and Gemini CLI.</p>
+
+<p>Try it now: ask RedCopilot "What are Go developers talking about in r/golang this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-do-you-need-before-you-add-it-to-gemini-cli">What do you need before you add it to Gemini CLI?</h2>
+
+<p>You need Gemini CLI installed, a RedCopilot key and the server address from the app page.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Detail</th></tr></thead><tbody><tr><td data-label="Need"><strong>RedCopilot key</strong></td><td data-label="Detail"><strong>Comes with Starter ($19 a month) and Pro ($49 a month)</strong></td></tr><tr><td data-label="Need">Gemini CLI</td><td data-label="Detail">Installed, run from your project folder</td></tr><tr><td data-label="Need">Reddit API key</td><td data-label="Detail">Not needed. RedCopilot handles the Reddit side</td></tr><tr><td data-label="Need">Reddit password</td><td data-label="Detail">Never asked for</td></tr></tbody></table></div>
+
+<p>The free plan is $0 and lets you try the web chat. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli#pricing" target="_blank" rel="noopener">plans section</a> when you want a key. The <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">app page</a> shows the current address, because we keep it off blog posts.</p>
+
+<h2 id="how-do-you-add-redcopilot-with-one-command">How do you add RedCopilot with one command?</h2>
+
+<p>Run gemini mcp add with the http transport, a name and the address. The <a href="https://geminicli.com/docs/tools/mcp-server/" target="_blank" rel="noopener">Gemini CLI docs</a> give this shape: `gemini mcp add --transport http <name> <url>`.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-gemini-cli-1.png" alt="Four commands to add and test RedCopilot in Gemini CLI" width="640" height="150" loading="lazy"><figcaption>The commands come from the Gemini CLI docs. The address comes from the RedCopilot app page.</figcaption></figure>
+
+<p>Use redcopilot as the name and paste the address from the app page. The default scope is project, which writes to .gemini/settings.json in your folder. Add `-s user` to save it in ~/.gemini/settings.json for every project instead.</p>
+
+<p>Then run `gemini mcp list`. It shows each server with its connection status. You want to see Connected next to redcopilot.</p>
+
+<h2 id="how-do-you-add-it-by-hand-in-settingsjson">How do you add it by hand in settings.json?</h2>
+
+<p>Add an entry under mcpServers with an httpUrl field. The docs say httpUrl is the HTTP streaming address, and url is for SSE.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-gemini-cli-2.png" alt="Which Gemini CLI field matches which kind of server" width="640" height="202" loading="lazy"><figcaption>Field meanings as the Gemini CLI docs describe them.</figcaption></figure>
+
+<p>Fields you may care about are headers, timeout, includeTools and excludeTools. The timeout default is 10 minutes. With includeTools you list only the tools you want the model to see, so you can start with a small set such as find&#95;subreddits and subreddit&#95;rules.</p>
+
+<p>Keep any key out of files you commit. The docs show environment variable references in the config, so use those. Follow the sign-in or key step on the RedCopilot app page.</p>
+
+<h2 id="what-does-the-trust-setting-do">What does the trust setting do?</h2>
+
+<p>It decides whether Gemini CLI asks you before it calls a tool. The docs say trust set to true bypasses all tool call confirmations for that server, and the default is false. Leave it false for your first week.</p>
+
+<p>That gives you one more look at each call. You see which tool the model picked and with what question. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-for-ai-agents?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">Reddit MCP for coding agents</a> explains why that pause is worth keeping.</p>
+
+<h2 id="how-do-you-sign-in-and-run-a-test">How do you sign in and run a test?</h2>
+
+<p>Type /mcp auth in a session, then run a small question. The docs say /mcp auth lists servers that need sign-in, and /mcp auth followed by the server name starts it. The sign-in uses a local callback on your own machine, so keep the browser on the same computer.</p>
+
+<p>Test with: "Use RedCopilot to list subreddits that fit a Go command line tool." The tool call should show find&#95;subreddits. Type /mcp to see the server and its tools.</p>
+
+<p>The seven tools are account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. Account checks, rules and subreddit search are live. Thread search, history and activity use a public archive and can be a few hours behind.</p>
+
+<h2 id="what-can-you-ask-from-the-terminal">What can you ask from the terminal?</h2>
+
+<p>Ask for the right room, its rules and the open threads, in that order.</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th>Tool</th></tr></thead><tbody><tr><td data-label="Question">Which subreddits fit my CLI tool?</td><td data-label="Tool">find&#95;subreddits</td></tr><tr><td data-label="Question">What do people say about config files in Go?</td><td data-label="Tool">search&#95;threads</td></tr><tr><td data-label="Question">What is trending in r/rust today?</td><td data-label="Tool">trending&#95;posts</td></tr><tr><td data-label="Question">What does r/devops allow?</td><td data-label="Tool">subreddit&#95;rules</td></tr><tr><td data-label="Question">When is r/node busiest?</td><td data-label="Tool">subreddit&#95;activity</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-gemini-cli-3.png" alt="Members of subreddits where command line developers talk" width="640" height="208" loading="lazy"><figcaption>Members per the Certified Karma subreddit directory (checked 28 Nov 2026).</figcaption></figure>
+
+<p>Rules differ even among similar rooms. r/devops has 523K members in the <a href="https://certifiedkarma.com/subreddits/devops/" target="_blank" rel="noopener">Certified Karma directory</a>, and its rules say to add your own thoughts when posting a link and to avoid vendor spam.</p>
+
+<p>r/golang asks you to check for answers first. r/rust wants questions in the stickied Q&A thread. Ask for the rules before you post. Our free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a> lists close rooms.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-gemini-cli">Why is RedCopilot the best pick for Gemini CLI?</h2>
+
+<p>It is one hosted server and one key, so you keep your shell clean. There is no package to patch and no Reddit app to register.</p>
+
+<div class="tbl"><table><thead><tr><th>Route</th><th>What you handle</th></tr></thead><tbody><tr><td data-label="Route"><strong>RedCopilot</strong></td><td data-label="What you handle"><strong>One HTTP server entry and a RedCopilot key</strong></td></tr><tr><td data-label="Route">Open-source server you install</td><td data-label="What you handle">Install, update and bring approved Reddit API credentials</td></tr><tr><td data-label="Route">Your own script</td><td data-label="What you handle">Write, host and fix it yourself</td></tr></tbody></table></div>
+
+<p>If you like to self-host, the open-source <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy</a> is built for that. For the terminal in another tool, see our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-codex-cli?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">Codex CLI guide</a> and the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-claude-code?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">Claude Code guide</a>. RedCopilot never logs in to your Reddit account and never posts for you. It is not affiliated with Reddit.</p>
+
+<p>Need something the chat does not do today, such as a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="which-gemini-cli-setting-holds-a-remote-reddit-server">Which Gemini CLI setting holds a remote Reddit server?</h3>
+
+<p>An entry under mcpServers in settings.json, with an httpUrl field for HTTP streaming. The user file is ~/.gemini/settings.json and the project file is .gemini/settings.json, per the <a href="https://geminicli.com/docs/tools/mcp-server/" target="_blank" rel="noopener">Gemini CLI docs</a>.</p>
+
+<h3 id="what-does-the-trust-setting-do-in-gemini-cli">What does the trust setting do in Gemini CLI?</h3>
+
+<p>When trust is true, Gemini CLI skips the confirmation prompts for that server. The default is false, so you approve each call. Keep it false until you know the server well.</p>
+
+<h3 id="how-do-i-list-tools-and-check-the-connection">How do I list tools and check the connection?</h3>
+
+<p>Run `gemini mcp list` in the shell to see the connection status. Inside a session, type /mcp to see servers and their tools. Connected means the server answered.</p>
+
+<h3 id="can-gemini-cli-read-reddit-without-an-mcp-server">Can Gemini CLI read Reddit without an MCP server?</h3>
+
+<p>An MCP server is the clean way to give it Reddit tools such as subreddit rules and busy hours. Our post <a href="https://redcopilot.certifiedkarma.com/blog/can-gemini-access-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">can Gemini access Reddit</a> explains the options, and <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">RedCopilot</a> is the one to use.</p>
+
+<p>Back at that Go bug, the question about what others did now has a real answer. Try it now: add RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli" target="_blank" rel="noopener">app page</a> and ask Gemini CLI "What do Go developers say about this error on Reddit?"</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://geminicli.com/docs/tools/mcp-server/" target="_blank" rel="noopener">MCP servers with the Gemini CLI (official docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry entry for RedCopilot</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-gemini-cli">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-gemini-cli/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-gemini-cli/">https://redcopilot.certifiedkarma.com/blog/reddit-mcp-gemini-cli/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

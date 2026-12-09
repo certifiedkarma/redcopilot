@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit API Search: Query Posts by Keyword in Code | RedCopilot guides</title>
+<meta name="description" content="Reddit API search in code: q, restrict_sr, sort, t and syntax, the title: and author: operators that work, and what search misses. Or ask RedCopilot in words.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-search-endpoint/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit API Search: Query Posts by Keyword in Code | RedCopilot guides">
+<meta property="og:description" content="Reddit API search in code: q, restrict_sr, sort, t and syntax, the title: and author: operators that work, and what search misses. Or ask RedCopilot in words.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-search-endpoint/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit API Search: Query Posts by Keyword in Code</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Call oauth.reddit.com/r/name/search with q for your keyword, restrict_sr=1 to stay in that subreddit, plus sort and t. Put operators like title: or author: inside q. Search returns posts, capped near 1000. To find threads about your brand or topic without code, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint&amp;utm_content=answer">RedCopilot</a> by Certified Karma and ask.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want every r/webdev post that asks for a hosting tip. You send "hosting" to the search endpoint and get back a pile of old, loosely related posts. Half the useful threads you saw by hand are missing, and none of the comments show up at all.</p>
+
+<p>Reddit API search works when you set five parameters on purpose and put operators inside the query. This guide shows each one and the gaps no setting fixes. If you only want the threads about your keyword, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint" target="_blank" rel="noopener">RedCopilot</a> "Who is asking about hosting in r/webdev this month?"</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-to-call-reddit-search-from-code">What do you need to call Reddit search from code?</h2>
+
+<p>You need an OAuth token, a User-Agent in Reddit's format and a subreddit name. Token calls go to oauth.reddit.com, as Reddit's archived <a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 guide</a> says. Our guide on how to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint" target="_blank" rel="noopener">get subreddit posts with the API</a> walks through the token step.</p>
+
+<p>New keys are scarce in 2026. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says unregistered apps start losing access on 12 January 2027. Remaining public API access ends in March 2027.</p>
+
+<p>The RedCopilot way: no key. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<h2 id="which-parameters-does-the-search-endpoint-take">Which parameters does the search endpoint take?</h2>
+
+<p>The search endpoint takes q, restrict&#95;sr, sort, t and syntax. PRAW, the main Python wrapper, sends exactly these five. Its <a href="https://github.com/praw-dev/praw/blob/main/praw/models/reddit/subreddit/subreddit.py" target="_blank" rel="noopener">subreddit source code</a> passes q, restrict&#95;sr, sort and syntax, and adds t for the time filter.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-search-endpoint-1.png" alt="The parts of a Reddit API search call: path, q, restrict&#95;sr, sort, t and syntax" width="640" height="250" loading="lazy"><figcaption>One search call, five knobs. Each one changes which posts come back.</figcaption></figure>
+
+<div class="tbl"><table><thead><tr><th>Parameter</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td data-label="Parameter">q</td><td data-label="Values">Your words and operators</td><td data-label="What it does">The search text</td></tr><tr><td data-label="Parameter">restrict&#95;sr</td><td data-label="Values">1 or 0</td><td data-label="What it does">1 keeps results in the subreddit in the path</td></tr><tr><td data-label="Parameter">sort</td><td data-label="Values">relevance, hot, top, new, comments</td><td data-label="What it does">Order of results</td></tr><tr><td data-label="Parameter">t</td><td data-label="Values">hour, day, week, month, year, all</td><td data-label="What it does">Time window</td></tr><tr><td data-label="Parameter">syntax</td><td data-label="Values">cloudsearch, lucene, plain</td><td data-label="What it does">How Reddit reads q; lucene is the default</td></tr></tbody></table></div>
+
+<p>The sort, t and syntax values come from the <a href="https://praw.readthedocs.io/en/stable/code_overview/models/subreddit.html" target="_blank" rel="noopener">PRAW subreddit docs</a>. Pick sort=new for threads you can still answer, and sort=top with t=year for the best threads on a topic.</p>
+
+<h2 id="how-do-you-write-the-search-call-in-python">How do you write the search call in Python?</h2>
+
+<p>Build the URL from the subreddit, pass the five parameters, then page with after like any listing.</p>
+
+<p>```python H = {"Authorization": f"bearer {token}", "User-Agent": UA} params = {"q": 'title:hosting self:true', "restrict&#95;sr": 1, "sort": "new", "t": "month", "syntax": "lucene", "limit": 100} r = requests.get("https://oauth.reddit.com/r/webdev/search", params=params, headers=H) for child in r.json()["data"]["children"]: p = child["data"] print(p["created&#95;utc"], p["num&#95;comments"], p["title"]) ```</p>
+
+<p>To search all of Reddit, PRAW uses the subreddit name "all" and leaves restrict&#95;sr off. Then results come from every public subreddit.</p>
+
+<p>The RedCopilot way: ask "Find posts about cheap hosting in r/webdev" and get the threads with links.</p>
+
+<h2 id="which-query-operators-still-work-inside-q">Which query operators still work inside q?</h2>
+
+<p>The operators people type in Reddit's search bar also go inside q. How-To Geek listed them in a <a href="https://www.howtogeek.com/reddits-search-is-not-good-but-these-tricks-will-help/" target="_blank" rel="noopener">2024 guide</a>, with one rule: no space after the colon.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-search-endpoint-2.png" alt="Six Reddit search operators with an example of each to put inside the q parameter" width="640" height="270" loading="lazy"><figcaption>Stack them in one q, like title:hosting self:true. Operators from How-To Geek, 2024.</figcaption></figure>
+
+<p>Quotes around words ask for an exact phrase, the same guide says. The Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-advanced-search" target="_blank" rel="noopener">Reddit advanced search</a> covers each operator with examples. Our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-boolean-search-queries?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint" target="_blank" rel="noopener">Reddit boolean search queries</a> adds AND, OR and NOT.</p>
+
+<h2 id="what-does-reddit-api-search-miss">What does Reddit API search miss?</h2>
+
+<p>Search misses comments, old posts past the cap, exact date ranges and full phrase counts. No parameter fixes these four.</p>
+
+<div class="tbl"><table><thead><tr><th>Gap</th><th>Why it happens</th><th>What to do</th></tr></thead><tbody><tr><td data-label="Gap">Comments</td><td data-label="Why it happens">PRAW types search results as posts (Submission) only</td><td data-label="What to do">See our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-comment-search-api?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint" target="_blank" rel="noopener">comment search APIs</a></td></tr><tr><td data-label="Gap">Old posts past the cap</td><td data-label="Why it happens">PRAW's docs say most listings hold at most 1000 items</td><td data-label="What to do">Split by t window or use an archive</td></tr><tr><td data-label="Gap">Exact dates</td><td data-label="Why it happens">t takes fixed windows, from hour to all</td><td data-label="What to do">Filter on created&#95;utc in your code</td></tr><tr><td data-label="Gap">Every use of a phrase</td><td data-label="Why it happens">Results are ranked and capped, so you see a sample</td><td data-label="What to do">Treat counts as a sample, not a total</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-search-endpoint-3.png" alt="What Reddit API search returns compared with what it misses" width="640" height="220" loading="lazy"><figcaption>Search is a good sample of posts. It is never the full record.</figcaption></figure>
+
+<p>The cap matters most for busy communities. Our explainer on the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-1000-limit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint" target="_blank" rel="noopener">Reddit API 1000 limit</a> shows the ways past it.</p>
+
+<h2 id="what-mistakes-make-search-results-look-wrong">What mistakes make search results look wrong?</h2>
+
+<p>Four slips cause most bad results.</p>
+
+<ul><li><strong>Leaving restrict&#95;sr off.</strong> Without it, a call to /r/webdev/search can return posts from other subreddits.</li><li><strong>A space after the colon.</strong> "title: hosting" stops being an operator.</li><li><strong>Trusting relevance for fresh threads.</strong> Use sort=new when you want posts you can still reply to.</li><li><strong>Using results in a product with no deal.</strong> The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs "a separate agreement with Reddit."</li></ul>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-keyword-search-on-reddit">Why is RedCopilot the best pick for keyword search on Reddit?</h2>
+
+<p>RedCopilot is our top pick when you want the threads about a keyword, not a search pipeline. It searches threads by keyword, so you ask "What are people saying about website builders in r/webdev?" and get the posts with links. It also finds posts about your brand, your topic or your rivals, with no key and no paging code.</p>
+
+<p>Try it now: ask RedCopilot "Who asked about hosting in r/webdev this week?" at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="does-the-reddit-api-search-comments">Does the Reddit API search comments?</h3>
+
+<p>No. Its search returns posts. Need comments by keyword? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="how-do-i-search-all-of-reddit-instead-of-one-subreddit">How do I search all of Reddit instead of one subreddit?</h3>
+
+<p>Call search on the subreddit name "all" and leave restrict&#95;sr off, as PRAW does. Expect the same 1000 result cap.</p>
+
+<h3 id="can-i-search-reddit-by-exact-date-through-the-api">Can I search Reddit by exact date through the API?</h3>
+
+<p>Not with t, which takes fixed windows. Pull a wide window, then keep posts whose created&#95;utc falls in your range. The Certified Karma guide on how to <a href="https://certifiedkarma.com/blog/search-within-subreddit" target="_blank" rel="noopener">search within a subreddit</a> shows the Google date trick too.</p>
+
+<h3 id="which-syntax-value-should-i-use">Which syntax value should I use?</h3>
+
+<p>Use lucene, the default in PRAW, unless you have a clear reason to change it. Test your operators on a small query first.</p>
+
+<p>Back to those hosting threads. You now set restrict&#95;sr, sort and t on purpose, and you know comments need another route. Or you ask RedCopilot and read the r/webdev threads.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 (Reddit's archived wiki on GitHub)</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://praw.readthedocs.io/en/stable/code_overview/models/subreddit.html" target="_blank" rel="noopener">PRAW: Subreddit</a></li><li><a href="https://github.com/praw-dev/praw/blob/main/praw/models/reddit/subreddit/subreddit.py" target="_blank" rel="noopener">PRAW source: subreddit.py (GitHub)</a></li><li><a href="https://www.howtogeek.com/reddits-search-is-not-good-but-these-tricks-will-help/" target="_blank" rel="noopener">How-To Geek: Reddit search tricks (2024)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-search-endpoint">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-search-endpoint/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-search-endpoint/">https://redcopilot.certifiedkarma.com/blog/reddit-api-search-endpoint/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

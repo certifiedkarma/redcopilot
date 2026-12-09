@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit MCP in Windsurf: Add Reddit Data to Cascade | RedCopilot guides</title>
+<meta name="description" content="Add Reddit data to Windsurf with a remote MCP server. RedCopilot is our top pick for subreddits, threads, rules and trends. Config options and a first test.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-windsurf/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit MCP in Windsurf: Add Reddit Data to Cascade | RedCopilot guides">
+<meta property="og:description" content="Add Reddit data to Windsurf with a remote MCP server. RedCopilot is our top pick for subreddits, threads, rules and trends. Config options and a first test.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-windsurf/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit MCP in Windsurf: Add Reddit Data to Cascade</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf&amp;utm_content=answer">RedCopilot</a> by Certified Karma. In Windsurf, open the Customize page, go to MCPs and add a remote server with the address from the RedCopilot app page, or add a url entry to your MCP config file. Sign in once, then ask your agent a Reddit question.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>It is late, and you are deep in a side project inside Windsurf. You wonder if people on Reddit already complain about the thing you are building. You ask the agent. It talks about general trends, with no thread to open and no date to check.</p>
+
+<p>A Reddit MCP server gives the agent real reading. For Windsurf, our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf" target="_blank" rel="noopener">RedCopilot</a>. You add one remote server, and the agent can look at public Reddit in the same chat where you write code.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor. It also works with VS Code, Windsurf and Gemini CLI.</p>
+
+<p>Try it now: ask RedCopilot "What are developers asking about in r/opensource this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-should-you-know-about-windsurfs-mcp-docs">What should you know about Windsurf's MCP docs?</h2>
+
+<p>The Windsurf docs link for MCP now opens a page in the Devin docs, where Cascade is listed as legacy. Names in your editor may differ, so read the page yourself. This post follows <a href="https://docs.windsurf.com/windsurf/cascade/mcp" target="_blank" rel="noopener">that page</a> and its <a href="https://docs.devin.ai/cli/extensibility/mcp/configuration" target="_blank" rel="noopener">config guide</a>.</p>
+
+<p>The page says the agent supports stdio, Streamable HTTP and SSE, with OAuth for each. A remote server such as RedCopilot is a web address, so you paste it once and sign in once.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need Windsurf, a RedCopilot key and the server address from the app page.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Detail</th></tr></thead><tbody><tr><td data-label="Need"><strong>RedCopilot key</strong></td><td data-label="Detail"><strong>Comes with Starter ($19 a month) and Pro ($49 a month)</strong></td></tr><tr><td data-label="Need">Windsurf</td><td data-label="Detail">Open with a project folder</td></tr><tr><td data-label="Need">Reddit API key</td><td data-label="Detail">Not needed. RedCopilot handles the Reddit side</td></tr><tr><td data-label="Need">Reddit password</td><td data-label="Detail">Never asked for</td></tr></tbody></table></div>
+
+<p>The free plan is $0 and lets you try the web chat. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf#pricing" target="_blank" rel="noopener">plans section</a> when you want a key. The app page shows the current address, because we keep it off blog posts.</p>
+
+<h2 id="how-do-you-add-redcopilot-from-the-customize-page">How do you add RedCopilot from the Customize page?</h2>
+
+<p>Open Customize in the Agents window, click MCPs, pick a scope and add the server. The docs say the Install MCPs for selector sets the scope, for example This computer.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-windsurf-1.png" alt="Choose how to add RedCopilot in Windsurf" width="640" height="170" loading="lazy"><figcaption>The docs offer both routes. Pick one and keep the key private.</figcaption></figure>
+
+<p>On the page, This computer lists the servers your agent loads for the open folders. You can toggle a server on or off, open its config file or refresh the list. When a sign-in expires, the server shows Needs authentication. Click Authenticate to run the browser sign-in again.</p>
+
+<h2 id="how-do-you-add-redcopilot-with-a-config-file">How do you add RedCopilot with a config file?</h2>
+
+<p>Add a server entry with a url field to an mcp&#95;config.json file. The config guide lists url as the only required field for a remote server. It also lists a transport field, where http is the default.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-windsurf-2.png" alt="Three places the config file can live in the Windsurf docs" width="640" height="200" loading="lazy"><figcaption>File locations from the docs page that Windsurf&#x27;s MCP link now opens.</figcaption></figure>
+
+<p>Use the local override file for anything private. It is gitignored, so a key in it never reaches the repo. The guide also has a command line route: `devin mcp add <name> <URL>`, with `devin mcp login <name>` for OAuth. Never commit a key to the project file.</p>
+
+<h2 id="does-the-agent-ask-before-it-calls-a-tool">Does the agent ask before it calls a tool?</h2>
+
+<p>Yes. By default the agent prompts for approval before it calls any MCP tool, says the docs. Approve only what you understand.</p>
+
+<p>That is a good habit for a first test. Ask: "Use RedCopilot to list subreddits for a developer tool, and change no files." The approval prompt names the tool. You should see find&#95;subreddits.</p>
+
+<p>The seven tools are account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. Account checks, rules and subreddit search are live. Thread search, history and activity use a public archive and can be a few hours behind.</p>
+
+<h2 id="what-can-you-ask-once-it-works">What can you ask once it works?</h2>
+
+<p>Ask for rooms, rules and threads before you post anything. Here are questions for a developer tool.</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th>Tool</th></tr></thead><tbody><tr><td data-label="Question">Which subreddits fit my open source tool?</td><td data-label="Tool">find&#95;subreddits</td></tr><tr><td data-label="Question">What do people want from agents in editors?</td><td data-label="Tool">search&#95;threads</td></tr><tr><td data-label="Question">What is trending in r/artificial today?</td><td data-label="Tool">trending&#95;posts</td></tr><tr><td data-label="Question">What does r/selfhosted allow?</td><td data-label="Tool">subreddit&#95;rules</td></tr><tr><td data-label="Question">When is r/opensource busiest?</td><td data-label="Tool">subreddit&#95;activity</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mcp-windsurf-3.png" alt="Members of subreddits that fit tool builders" width="640" height="208" loading="lazy"><figcaption>Members per the Certified Karma subreddit directory (checked 28 Nov 2026).</figcaption></figure>
+
+<p>Size is not the same as welcome. r/selfhosted has 875K members and its rules ask you to be honest about your own products, per the <a href="https://certifiedkarma.com/subreddits/selfhosted/" target="_blank" rel="noopener">Certified Karma directory</a>. r/artificial has 1.4M, and its rules say not to promote yourself unless you take part regularly. r/opensource asks for no excessive self-promotion. Ask for the rules first.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-windsurf">Why is RedCopilot the best pick for Windsurf?</h2>
+
+<p>It is one hosted server, so the agent gets live Reddit research without code on your machine. The setup is one address and one sign-in.</p>
+
+<div class="tbl"><table><thead><tr><th>Route</th><th>What you handle</th></tr></thead><tbody><tr><td data-label="Route"><strong>RedCopilot</strong></td><td data-label="What you handle"><strong>One remote server and a RedCopilot key</strong></td></tr><tr><td data-label="Route">Open-source server you install</td><td data-label="What you handle">Install, update and bring approved Reddit API credentials</td></tr><tr><td data-label="Route">Your own script</td><td data-label="What you handle">Write, host and fix it yourself</td></tr></tbody></table></div>
+
+<p>If you like to self-host, the open-source <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy</a> is made for that. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-cursor?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf" target="_blank" rel="noopener">Cursor guide</a> and <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-vs-code?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf" target="_blank" rel="noopener">VS Code guide</a> cover the same idea in other editors. RedCopilot never logs in to your Reddit account and never posts for you. It is not affiliated with Reddit.</p>
+
+<p>Need a feature that is not in the chat today? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="where-does-the-windsurf-mcp-config-file-live">Where does the Windsurf MCP config file live?</h3>
+
+<p>The docs list three places: .devin/mcp&#95;config.json for a project.devin/mcp&#95;config.local.json for a private local override and ~/.config/devin/mcp&#95;config.json for your user. The local override is gitignored.</p>
+
+<h3 id="does-windsurf-ask-before-it-calls-a-reddit-tool">Does Windsurf ask before it calls a Reddit tool?</h3>
+
+<p>Yes, by default. The agent asks for approval before it calls any MCP tool. You can then allow a tool or a server, as the permissions section of the docs explains.</p>
+
+<h3 id="which-transport-should-i-use-for-a-remote-reddit-server">Which transport should I use for a remote Reddit server?</h3>
+
+<p>Streamable HTTP, which is the default for a server with a url. The docs say the agent falls back to SSE if the server answers with certain errors. RedCopilot is a remote server, so you do not run anything.</p>
+
+<h3 id="do-i-need-a-reddit-api-key-in-windsurf">Do I need a Reddit API key in Windsurf?</h3>
+
+<p>No. RedCopilot handles the Reddit side. You use a RedCopilot key instead. Read <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key in 2026</a> for the background.</p>
+
+<p>Back at your late-night side project, the question about what Reddit says now has a real answer. Try it now: add RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf" target="_blank" rel="noopener">app page</a> and ask your agent "What do developers complain about in this kind of tool?"</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://docs.windsurf.com/windsurf/cascade/mcp" target="_blank" rel="noopener">MCP servers in the Windsurf docs (now in Devin docs)</a></li><li><a href="https://docs.devin.ai/cli/extensibility/mcp/configuration" target="_blank" rel="noopener">MCP configuration (Devin docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mcp-windsurf">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-windsurf/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-windsurf/">https://redcopilot.certifiedkarma.com/blog/reddit-mcp-windsurf/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perplexity API Reddit-Only Search: Domain Filter Setup | RedCopilot guides</title>
+<meta name="description" content="Set up Perplexity API Reddit search with search_domain_filter and a recency filter. Then add RedCopilot for subreddit rules, trends and live Reddit research.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/perplexity-api-reddit-search/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Perplexity API Reddit-Only Search: Domain Filter Setup | RedCopilot guides">
+<meta property="og:description" content="Set up Perplexity API Reddit search with search_domain_filter and a recency filter. Then add RedCopilot for subreddit rules, trends and live Reddit research.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/perplexity-api-reddit-search/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Perplexity API Reddit-Only Search: Domain Filter Setup</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Send a Perplexity Search API request with search_domain_filter set to reddit.com and a recency filter to get Reddit pages for any query. For subreddits, rules, trends and busy hours in your AI app, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search&amp;utm_content=answer">RedCopilot</a> by Certified Karma: 7 Reddit tools, no Reddit API key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You are building a small tool that shows what people say about a product on Reddit. You call a search API with your query, and the results are blogs, listicles and shops. The real answers sit in Reddit threads, but they are buried on page three. You need the search to look at Reddit and nothing else.</p>
+
+<p>Perplexity's Search API has a setting for that. This guide shows the setup, and where a Reddit research tool does the next step better. For that next step, our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search" target="_blank" rel="noopener">RedCopilot</a>.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What do people say about note-taking apps in r/productivity this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search" target="_blank" rel="noopener">web chat</a> to see the shape of a finished answer.</p>
+
+<h2 id="what-do-you-need-for-a-perplexity-api-reddit-search">What do you need for a Perplexity API Reddit search?</h2>
+
+<p>You need a Perplexity API key and a way to send a POST request. The <a href="https://docs.perplexity.ai/api-reference/search-post" target="_blank" rel="noopener">Search API reference</a> gives the endpoint as `POST https://api.perplexity.ai/search`, with an `Authorization: Bearer` header.</p>
+
+<p>Only `query` is required. The docs add that you should not send `model` or `messages`, because the Search API does not use them.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Detail</th></tr></thead><tbody><tr><td data-label="Need">Perplexity API key</td><td data-label="Detail">Sent as a Bearer token</td></tr><tr><td data-label="Need">One request field</td><td data-label="Detail">`query`</td></tr><tr><td data-label="Need">The Reddit setting</td><td data-label="Detail">`search&#95;domain&#95;filter`</td></tr><tr><td data-label="Need">A Reddit API key</td><td data-label="Detail">Not needed for this route</td></tr><tr><td data-label="Need"><strong>Reddit research inside your AI app</strong></td><td data-label="Detail"><strong>RedCopilot, with a RedCopilot key</strong></td></tr></tbody></table></div>
+
+<h2 id="how-does-search95domain95filter-work">How does search&#95;domain&#95;filter work?</h2>
+
+<p>It is an array of domains. The docs say it can "include or exclude up to 200 domains or URLs, each up to 253 characters." An entry with no prefix is included. An entry with a `-` in front is excluded.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/perplexity-api-reddit-search-1.png" alt="How entries in search&#95;domain&#95;filter behave" width="640" height="202" loading="lazy"><figcaption>From the Perplexity Search API reference. Mixing includes and excludes is not covered in the docs.</figcaption></figure>
+
+<p>So `["reddit.com"]` asks the search to include Reddit. A list such as `["-pinterest.com"]` removes a site. The docs do not say whether you can mix included and excluded entries in one array, so test that before you rely on it.</p>
+
+<h2 id="how-do-you-write-the-request">How do you write the request?</h2>
+
+<p>Send the query, the filter and a result count. The code below follows the Python example in the docs, using the `perplexity` package.</p>
+
+<p>```python from perplexity import Perplexity</p>
+
+<p>client = Perplexity() search = client.search.create( query="note-taking app complaints", search&#95;domain&#95;filter=["reddit.com"], search&#95;recency&#95;filter="month", max&#95;results=10, )</p>
+
+<p>for r in search.results: print(r.title, r.url, r.date) ```</p>
+
+<p>Each result has a `title`, a `url`, a `snippet` and an optional `date`. The snippet is text from the page that fits your query, not the full page.</p>
+
+<p>Check the SDK method names against the reference page for your version before you ship. The docs may change as the package grows.</p>
+
+<h2 id="how-do-you-limit-the-results-to-recent-threads">How do you limit the results to recent threads?</h2>
+
+<p>Use `search&#95;recency&#95;filter`. It takes one of `hour`, `day`, `week`, `month` or `year`. Date filters also exist, such as `search&#95;after&#95;date&#95;filter` in MM/DD/YYYY form.</p>
+
+<p>One rule matters: the docs say `search&#95;recency&#95;filter` cannot be combined with a publication date filter, and that combination returns a 400. Pick one style per request.</p>
+
+<p>Other settings help with cost and noise. `max&#95;results` defaults to 10 and goes from 1 to 20 for `web` and `fast` searches. `max&#95;tokens&#95;per&#95;page` caps how much page text lands in each snippet.</p>
+
+<h2 id="how-do-you-check-the-results-are-useful">How do you check the results are useful?</h2>
+
+<p>Run a small test on your own queries and read the output. Do not trust a setting until you see it work. Here is a plan you can run in an hour.</p>
+
+<ol><li>Pick 10 questions your users ask about your niche.</li><li>Run each one with the Reddit filter and a month recency filter.</li><li>Mark each result as useful, off topic or out of date.</li><li>Count the marks and keep the settings that give the most useful results.</li></ol>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/perplexity-api-reddit-search-2.png" alt="Four steps to test Reddit search settings on your own queries" width="640" height="170" loading="lazy"><figcaption>Your own counts beat any claim. Record them to compare later.</figcaption></figure>
+
+<p>Your own counts will tell you more than any claim from us. Write them down so you can compare settings later.</p>
+
+<h2 id="why-add-redcopilot-to-a-search-api">Why add RedCopilot to a search API?</h2>
+
+<p>Because a search returns pages, and marketing needs more. A page snippet cannot tell you what a subreddit allows, when it is busiest or which subreddits fit a product. RedCopilot is built for those questions.</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th>Search API with Reddit filter</th><th><strong>RedCopilot</strong></th></tr></thead><tbody><tr><td data-label="Question">What do people say about X?</td><td data-label="Search API with Reddit filter">Pages and snippets</td><td data-label="**RedCopilot**"><strong>search&#95;threads</strong></td></tr><tr><td data-label="Question">Which subreddits fit my product?</td><td data-label="Search API with Reddit filter">Pages that mention one</td><td data-label="**RedCopilot**"><strong>find&#95;subreddits</strong></td></tr><tr><td data-label="Question">What does r/learnpython allow?</td><td data-label="Search API with Reddit filter">A page that may quote rules</td><td data-label="**RedCopilot**"><strong>subreddit&#95;rules</strong></td></tr><tr><td data-label="Question">What is trending this week?</td><td data-label="Search API with Reddit filter">Pages by recency</td><td data-label="**RedCopilot**"><strong>trending&#95;posts</strong></td></tr><tr><td data-label="Question">When is a subreddit busiest?</td><td data-label="Search API with Reddit filter">Not a page question</td><td data-label="**RedCopilot**"><strong>subreddit&#95;activity</strong></td></tr></tbody></table></div>
+
+<p>The <a href="https://certifiedkarma.com/subreddits/learnpython/" target="_blank" rel="noopener">r/learnpython page</a> in the Certified Karma directory shows 1.1M members and a no self-promotion rule. RedCopilot gives that kind of answer in chat, with the rules.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/perplexity-api-reddit-search-3.png" alt="Decision flow: search API or RedCopilot" width="640" height="170" loading="lazy"><figcaption>Use both: the search feeds a pipeline, RedCopilot plans the next step.</figcaption></figure>
+
+<p>RedCopilot works inside Claude, ChatGPT and Cursor, and in the web chat. Keys come with Starter at $19 a month, or Pro at $49 a month. See the <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search#pricing" target="_blank" rel="noopener">plans</a>. Account checks, rules and subreddit search are live. Thread search, history and activity use a public archive and can be a few hours behind. It is not affiliated with Reddit.</p>
+
+<h2 id="how-do-you-use-both-together">How do you use both together?</h2>
+
+<p>Use the search API to feed a pipeline and RedCopilot to plan and act. A common loop is simple: search for threads, then ask RedCopilot which subreddits and rules apply to what you found.</p>
+
+<p>Need bulk data or a custom feed? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Ask for more at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. For the wider choice, read our post on <a href="https://redcopilot.certifiedkarma.com/blog/exa-tavily-reddit-search?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search" target="_blank" rel="noopener">Exa and Tavily for Reddit search</a> and <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-vs-mcp?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search" target="_blank" rel="noopener">Reddit API vs MCP</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-many-domains-can-the-filter-hold">How many domains can the filter hold?</h3>
+
+<p>The docs say up to 200 domains or URLs, each up to 253 characters. For Reddit you need one entry. Check the <a href="https://docs.perplexity.ai/api-reference/search-post" target="_blank" rel="noopener">Search API reference</a> for the current limit.</p>
+
+<h3 id="how-do-i-get-only-the-last-week-of-reddit-results">How do I get only the last week of Reddit results?</h3>
+
+<p>Set `search&#95;recency&#95;filter` to `week`. Do not add a publication date filter in the same request, because that returns a 400.</p>
+
+<h3 id="does-the-perplexity-api-need-a-reddit-api-key">Does the Perplexity API need a Reddit API key?</h3>
+
+<p>You send a Perplexity key, not a Reddit key. If you want Reddit's own data access, read the <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key guide</a>. RedCopilot also needs no Reddit API key.</p>
+
+<h3 id="when-should-i-use-redcopilot-instead-of-a-search-api">When should I use RedCopilot instead of a search API?</h3>
+
+<p>Use it when your question is about subreddits, rules, trends or busy hours. Add it from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search" target="_blank" rel="noopener">app page</a> to Claude, ChatGPT or Cursor. The Pro plan gives unlimited chats, with fair use, in the web chat, ChatGPT, Claude and Cursor.</p>
+
+<p>Back to your tool. The search now looks at Reddit, and the next step is knowing where to post and what is allowed. Try it now: ask RedCopilot "Which subreddits fit my product, and what are the rules?" from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search" target="_blank" rel="noopener">app page</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://docs.perplexity.ai/api-reference/search-post" target="_blank" rel="noopener">Perplexity Search API reference</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry entry for RedCopilot</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=perplexity-api-reddit-search">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/perplexity-api-reddit-search/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/perplexity-api-reddit-search/">https://redcopilot.certifiedkarma.com/blog/perplexity-api-reddit-search/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

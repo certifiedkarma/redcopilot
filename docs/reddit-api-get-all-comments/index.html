@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Every Comment on a Reddit Post via the API | RedCopilot guides</title>
+<meta name="description" content="Get every comment on a Reddit post with the API: the comments call, more objects, morechildren in batches of 100 and continue this thread. Or ask RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-all-comments/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Get Every Comment on a Reddit Post via the API | RedCopilot guides">
+<meta property="og:description" content="Get every comment on a Reddit post with the API: the comments call, more objects, morechildren in batches of 100 and continue this thread. Or ask RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-all-comments/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Get Every Comment on a Reddit Post via the API</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Call the comments endpoint for the post, walk the tree, then send each more object&#x27;s ids to api/morechildren in batches of 100 until none are left. Expect the count to differ from num_comments. To read what a thread says without code, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments&amp;utm_content=answer">RedCopilot</a> by Certified Karma and ask for the thread.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You found a busy thread where your buyers argue about tools. Your script pulls the comments and saves them. Then you scroll the page and see whole branches your file never got, hidden behind "load more comments" links.</p>
+
+<p>To get all Reddit API comments on a post, you fetch the post's comment tree, then expand every "more" object with api/morechildren until nothing is left. This guide shows each step and a real count check. If you only want what the thread says, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments" target="_blank" rel="noopener">RedCopilot</a> "What are people saying in this thread?"</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-before-you-fetch-comments">What do you need before you fetch comments?</h2>
+
+<p>You need an OAuth token, an honest User-Agent and the post's id. The post id is the short code after /comments/ in a thread link. Our guide on how to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments" target="_blank" rel="noopener">get subreddit posts with the API</a> shows the token step in raw HTTP.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Why</th></tr></thead><tbody><tr><td data-label="Need">OAuth token</td><td data-label="Why">Token calls go to oauth.reddit.com, per Reddit's archived <a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 guide</a></td></tr><tr><td data-label="Need">User-Agent in Reddit's format</td><td data-label="Why">Default ones are "drastically limited", per the <a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">API rules page</a></td></tr><tr><td data-label="Need">Post id, like 1x5vy9i</td><td data-label="Why">The comments call is built from it</td></tr><tr><td data-label="Need">A pause between calls</td><td data-label="Why">The free tier was 100 queries a minute per client ID in 2023, per <a href="https://redditinc.com/news/apifacts" target="_blank" rel="noopener">Reddit's API facts</a></td></tr></tbody></table></div>
+
+<p>The RedCopilot way: no token and no Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<h2 id="how-do-you-call-the-comments-endpoint">How do you call the comments endpoint?</h2>
+
+<p>Send GET to /comments/ plus the post id. The reply is two listings: the post itself, then the comment tree. PRAW, the main Python wrapper, builds the same path and sends two parameters, limit and sort, as its <a href="https://github.com/praw-dev/praw/blob/main/praw/models/reddit/more.py" target="_blank" rel="noopener">source for more comments</a> shows.</p>
+
+<p>```python H = {"Authorization": f"bearer {token}", "User-Agent": UA} r = requests.get("https://oauth.reddit.com/comments/1x5vy9i", params={"limit": 500, "sort": "top"}, headers=H) post&#95;listing, comment&#95;listing = r.json() tree = comment&#95;listing["data"]["children"] ```</p>
+
+<p>Reddit's live docs also list a depth parameter that cuts the tree at a set level. We could not open those docs on 9 Dec 2026, so test depth on your own token before you rely on it. The safe plan is to ask for a lot and expand the rest.</p>
+
+<p>The RedCopilot way: paste the thread topic and ask "What do people here want?"</p>
+
+<h2 id="what-are-more-objects-and-why-do-they-appear">What are more objects and why do they appear?</h2>
+
+<p>A more object is a stand-in for comments Reddit did not send. Reddit's archived <a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">JSON docs</a> describe its children field as ids of comments "that can be downloaded but are not because there are too many to list."</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-get-all-comments-1.png" alt="A Reddit comment tree with real comments, a more object with ids and a continue this thread stub" width="640" height="260" loading="lazy"><figcaption>Two kinds of more object, two different fixes. The count of 37 is an example.</figcaption></figure>
+
+<p>The <a href="https://praw.readthedocs.io/en/stable/tutorials/comments.html" target="_blank" rel="noopener">PRAW comments tutorial</a> says these objects stand for the "load more comments" and "continue this thread" links you see on the site.</p>
+
+<h2 id="how-do-you-expand-more-objects-with-morechildren">How do you expand more objects with morechildren?</h2>
+
+<p>Collect the ids from each more object, then POST them to /api/morechildren with link&#95;id and sort. PRAW sends exactly children, link&#95;id and sort. Its <a href="https://praw.readthedocs.io/en/stable/code_overview/other/commentforest.html" target="_blank" rel="noopener">CommentForest docs</a> note each call finds "at most 100 new Comment instances", so send ids in batches of 100.</p>
+
+<p>```python def expand(link&#95;id, ids, sort="top"): got = [] for i in range(0, len(ids), 100): r = requests.post("https://oauth.reddit.com/api/morechildren", data={"api&#95;type": "json", "link&#95;id": link&#95;id, "children": ",".join(ids[i:i+100]), "sort": sort}, headers=H) got += r.json()["json"]["data"]["things"] time.sleep(1) return got ```</p>
+
+<p>The reply can hold new more objects. Put their ids back in the queue and loop until the queue is empty. Each loop costs one call, so a thread with thousands of comments takes many calls.</p>
+
+<h2 id="how-do-you-handle-continue-this-thread-links">How do you handle continue this thread links?</h2>
+
+<p>A more object with count 0 and no ids is a "continue this thread" stub. PRAW's source handles it by loading the parent comment directly, with the path /comments/ plus the post id, then /_/ plus the comment id. The reply is that comment with its deeper replies.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-get-all-comments-2.png" alt="Decision flow for each more object: ids go to morechildren, count zero loads the parent comment" width="640" height="220" loading="lazy"><figcaption>Every more object goes down one of these two paths until none are left.</figcaption></figure>
+
+<p>Our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-comment-tree-parsing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments" target="_blank" rel="noopener">Reddit comment tree parsing</a> shows how to rebuild parents and depth from the flat replies.</p>
+
+<h2 id="did-the-count-match-on-a-real-thread">Did the count match on a real thread?</h2>
+
+<p>No, and it almost never will. We checked one busy r/SaaS thread from October 2026, post id 1x5vy9i. Logged-out calls to Reddit sent us to a login page on 9 Dec 2026, so we read the thread from the public Arctic Shift archive, using its <a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/api/README.md" target="_blank" rel="noopener">comments tree API</a>.</p>
+
+<div class="tbl"><table><thead><tr><th>Check</th><th>Number</th></tr></thead><tbody><tr><td data-label="Check">num&#95;comments on the post</td><td data-label="Number">115</td></tr><tr><td data-label="Check">Comments our code walked in the tree</td><td data-label="Number">118</td></tr><tr><td data-label="Check">Of those, deleted or removed</td><td data-label="Number">21</td></tr><tr><td data-label="Check">Deepest reply level</td><td data-label="Number">12</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-get-all-comments-3.png" alt="Bar chart of a real r/SaaS thread: 115 comments on the post, 118 walked, 21 deleted or removed" width="640" height="220" loading="lazy"><figcaption>The post's own number and your code's number tell different stories.</figcaption></figure>
+
+<p>The PRAW tutorial explains why: num&#95;comments "includes deleted, removed, and spam comments," so it "may not match up 100%." The archive also keeps comments that were later removed. Count the comments that still have text, and report that number.</p>
+
+<h2 id="what-mistakes-leave-comments-out">What mistakes leave comments out?</h2>
+
+<p>Three slips cause most gaps.</p>
+
+<ul><li><strong>Skipping more objects.</strong> PRAW's replace&#95;more replaces at most 32 by default and removes the rest. Pass limit=None for all of them.</li><li><strong>Ignoring count 0 stubs.</strong> Those are the deepest replies, often the most specific ones.</li><li><strong>Keeping deleted text.</strong> Reddit's <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> say you must delete your copy of content removed from Reddit as soon as you can.</li></ul>
+
+<p>One more rule sits above all three. The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs "a separate agreement with Reddit."</p>
+
+<p>The Certified Karma <a href="https://certifiedkarma.com/tools/reddit-undelete/" target="_blank" rel="noopener">undelete tool</a> shows what a public archive saved, and the <a href="https://certifiedkarma.com/blog/reddit-api-pricing" target="_blank" rel="noopener">Reddit API pricing guide</a> covers what heavy comment pulls cost.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-reading-a-thread">Why is RedCopilot the best pick for reading a thread?</h2>
+
+<p>RedCopilot is the one to use when you want the meaning of a thread, not its tree. Ask "What features do people want in a CRM?" and get the threads and points. No token, no more objects and no batch loop. Try it now: ask RedCopilot about your busiest thread at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="why-does-my-comment-count-not-match-the-number-on-the-post">Why does my comment count not match the number on the post?</h3>
+
+<p>num&#95;comments counts deleted, removed and spam comments too. In our r/SaaS check, the post said 115 and the tree held 118.</p>
+
+<h3 id="how-many-comments-come-back-in-one-call">How many comments come back in one call?</h3>
+
+<p>PRAW's docs say one morechildren call finds at most 100 new comments. The first comments call sends as many as fit your limit.</p>
+
+<h3 id="what-is-a-more-object-with-count-0">What is a more object with count 0?</h3>
+
+<p>A "continue this thread" stub. Load the parent comment by its id to get the deeper replies.</p>
+
+<h3 id="can-i-export-a-whole-reddit-thread-to-a-spreadsheet">Can I export a whole Reddit thread to a spreadsheet?</h3>
+
+<p>Want a thread export or a custom report? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Our <a href="https://redcopilot.certifiedkarma.com/blog/export-reddit-comments-csv?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments" target="_blank" rel="noopener">CSV export guide</a> covers the do-it-yourself route.</p>
+
+<p>Back to that busy thread. Your file now holds every branch, and you know why its count differs from the page. Or you ask RedCopilot what the thread says and read the answer in a minute.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/reddit-archive/reddit/wiki/OAuth2" target="_blank" rel="noopener">OAuth2 (Reddit's archived wiki on GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/API" target="_blank" rel="noopener">API rules (Reddit's archived wiki on GitHub)</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">JSON (Reddit's archived wiki on GitHub)</a></li><li><a href="https://redditinc.com/news/apifacts" target="_blank" rel="noopener">Reddit API facts</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Reddit Developer Terms</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://praw.readthedocs.io/en/stable/tutorials/comments.html" target="_blank" rel="noopener">PRAW: Comment Extraction and Parsing</a></li><li><a href="https://praw.readthedocs.io/en/stable/code_overview/other/commentforest.html" target="_blank" rel="noopener">PRAW: CommentForest</a></li><li><a href="https://github.com/praw-dev/praw/blob/main/praw/models/reddit/more.py" target="_blank" rel="noopener">PRAW source: more.py (GitHub)</a></li><li><a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/api/README.md" target="_blank" rel="noopener">Arctic Shift API docs (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-get-all-comments">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-all-comments/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-all-comments/">https://redcopilot.certifiedkarma.com/blog/reddit-api-get-all-comments/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Reddit Keyword Monitor in Python With PRAW | RedCopilot guides</title>
+<meta name="description" content="A Reddit keyword monitor in Python: stream comments with PRAW, match words, skip repeats, post to Slack. Or skip the upkeep and ask RedCopilot each morning.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/python-reddit-keyword-monitor/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build a Reddit Keyword Monitor in Python With PRAW | RedCopilot guides">
+<meta property="og:description" content="A Reddit keyword monitor in Python: stream comments with PRAW, match words, skip repeats, post to Slack. Or skip the upkeep and ask RedCopilot each morning.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/python-reddit-keyword-monitor/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Build a Reddit Keyword Monitor in Python With PRAW</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use PRAW to stream new comments from your chosen subreddits, match your keywords with one regex, skip IDs you have seen and post each match to a Slack webhook. You need approved Reddit API credentials first. If you only want the mentions, <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor&amp;utm_content=answer">RedCopilot</a> by Certified Karma gives them with no key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your manager asks for a ping in Slack each time someone on Reddit names your product. You open a terminal and type `pip install praw`. Then you find that the script needs Reddit API credentials, and the form to get them is not what the old tutorials show.</p>
+
+<p>This post walks through a Reddit keyword monitor in Python, step by step: stream, match, skip repeats, post to Slack. It also shows when <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor" target="_blank" rel="noopener">RedCopilot</a> is the better choice, because the mentions are what you want, not the server.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-before-you-write-a-reddit-keyword-monitor-in-python">What do you need before you write a Reddit keyword monitor in Python?</h2>
+
+<p>You need approved Reddit API credentials, Python 3, the PRAW and requests packages and a Slack incoming webhook. The credentials are the hard part in 2026.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Where it comes from</th><th>Note</th></tr></thead><tbody><tr><td data-label="Need"><strong>RedCopilot (if you skip the script)</strong></td><td data-label="Where it comes from"><strong>The web chat at /app</strong></td><td data-label="Note"><strong>No Reddit key at all</strong></td></tr><tr><td data-label="Need">Reddit client ID and secret</td><td data-label="Where it comes from">Your Reddit app</td><td data-label="Note">Must be approved access</td></tr><tr><td data-label="Need">A user agent string</td><td data-label="Where it comes from">You write it</td><td data-label="Note">Name the script and your username</td></tr><tr><td data-label="Need">PRAW and requests</td><td data-label="Where it comes from">`pip install praw requests`</td><td data-label="Note">Free, open source</td></tr><tr><td data-label="Need">Slack webhook URL</td><td data-label="Where it comes from">Your Slack app settings</td><td data-label="Note">Treat it like a password</td></tr></tbody></table></div>
+
+<p><strong>The approval reality.</strong> The reddit-mcp-buddy <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">README</a> says Reddit stopped accepting new requests for public API access on 31 October 2026. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says that from 12 January 2027 it will begin removing access for apps that have not registered. Check where you stand before you write code. The Certified Karma post on the <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key</a> lists the routes.</p>
+
+<p>Got no key? Try it now: ask RedCopilot "Who mentioned my product on Reddit this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor" target="_blank" rel="noopener">web chat</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/python-reddit-keyword-monitor-1.png" alt="Pipeline of a Python Reddit keyword monitor from stream to Slack" width="640" height="200" loading="lazy"><figcaption>Four parts. The code is short. Keeping it running is the real work.</figcaption></figure>
+
+<h2 id="how-do-you-set-up-praw-and-your-credentials">How do you set up PRAW and your credentials?</h2>
+
+<p>Create a read-only Reddit instance with your client ID, secret and user agent, all read from environment variables. The <a href="https://praw.readthedocs.io/en/stable/getting_started/authentication.html" target="_blank" rel="noopener">PRAW authentication docs</a> say all app types support a read-only mode.</p>
+
+<p>Never paste secrets into the file. Set them in your shell or your host's settings. Slack's <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/" target="_blank" rel="noopener">webhook guide</a> warns that your webhook URL contains a secret and should never go into a public repo.</p>
+
+<p>New to PRAW? Our <a href="https://redcopilot.certifiedkarma.com/blog/praw-tutorial?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor" target="_blank" rel="noopener">PRAW tutorial</a> covers the first install.</p>
+
+<h2 id="how-do-you-stream-comments-and-match-keywords">How do you stream comments and match keywords?</h2>
+
+<p>Use `subreddit.stream.comments()` with `skip&#95;existing=True` and test each comment body with one regex. You can join subreddits with a plus sign to watch them in one stream.</p>
+
+<p>Here is the whole script:</p>
+
+<p>```python</p>
+
+<p>KEYWORDS = ["yourbrand", "your brand", "yourbrand app"] SUBREDDITS = "smallbusiness+freelance+Accounting" WEBHOOK = os.environ["SLACK&#95;WEBHOOK&#95;URL"] SEEN&#95;FILE = "seen&#95;ids.txt"</p>
+
+<p>reddit = praw.Reddit( client&#95;id=os.environ["REDDIT&#95;CLIENT&#95;ID"], client&#95;secret=os.environ["REDDIT&#95;CLIENT&#95;SECRET"], user&#95;agent="brand-monitor by u/your&#95;username", ) reddit.read&#95;only = True</p>
+
+<p>pattern = re.compile("|".join(re.escape(k) for k in KEYWORDS), re.IGNORECASE)</p>
+
+<p>seen = set() if os.path.exists(SEEN&#95;FILE): seen = set(open(SEEN&#95;FILE).read().split())</p>
+
+<p>def post&#95;to&#95;slack(comment): link = "https://www.reddit.com" + comment.permalink text = f"r/{comment.subreddit}: {comment.body[:200]}\n{link}" requests.post(WEBHOOK, json={"text": text}, timeout=10)</p>
+
+<p>stream = reddit.subreddit(SUBREDDITS).stream for comment in stream.comments(skip&#95;existing=True): if comment.id in seen: continue seen.add(comment.id) with open(SEEN&#95;FILE, "a") as f: f.write(comment.id + "\n") if pattern.search(comment.body): post&#95;to&#95;slack(comment) ```</p>
+
+<p>The <a href="https://praw.readthedocs.io/en/stable/code_overview/other/subredditstream.html" target="_blank" rel="noopener">PRAW stream docs</a> say a stream first returns up to 100 older items. `skip&#95;existing=True` starts from now, so a restart does not flood Slack with old comments.</p>
+
+<h2 id="how-do-you-stop-duplicate-alerts">How do you stop duplicate alerts?</h2>
+
+<p>Save every comment ID you handle and skip any ID you have seen. The script writes IDs to `seen&#95;ids.txt`, so the list survives a restart.</p>
+
+<p>The set grows each day. Trim the file each week, or move it to a small database when it gets big. Use `re.escape` on each keyword so a dot in a domain name does not match any letter.</p>
+
+<h2 id="how-do-you-post-matches-to-slack">How do you post matches to Slack?</h2>
+
+<p>Send a POST with a JSON body that has a `text` field to your webhook URL. Slack's guide shows exactly that shape. Keep the message short: subreddit, the first 200 characters and the link.</p>
+
+<p>Too many pings? Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mentions-to-slack?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor" target="_blank" rel="noopener">sending Reddit mentions to Slack</a> shows how to split urgent words into their own channel.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/python-reddit-keyword-monitor-2.png" alt="Checklist of five things to settle before running a Reddit monitor script" width="640" height="260" loading="lazy"><figcaption>Five checks that turn a weekend script into something you can trust.</figcaption></figure>
+
+<h2 id="how-do-you-keep-the-script-running">How do you keep the script running?</h2>
+
+<p>Run it on a machine that stays on, restart it when it stops and log every rate limit wait.</p>
+
+<p>PRAW's <a href="https://praw.readthedocs.io/en/stable/getting_started/ratelimits.html" target="_blank" rel="noopener">rate limit page</a> says it respects Reddit's limit headers and waits. For other limits it sleeps only when the wait is within its `ratelimit&#95;seconds` setting, which defaults to 5 seconds. Longer waits raise an error, so wrap the loop and restart it. Our post on the <a href="https://redcopilot.certifiedkarma.com/blog/praw-rate-limit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor" target="_blank" rel="noopener">PRAW rate limit</a> covers the settings.</p>
+
+<p>Follow the terms too. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use needs a separate agreement with Reddit.</p>
+
+<h2 id="when-is-a-hosted-tool-cheaper-than-running-it-yourself">When is a hosted tool cheaper than running it yourself?</h2>
+
+<p>A hosted tool saves money once the hours you spend on the script cost more than the tool. The script is free. The hours are not.</p>
+
+<div class="tbl"><table><thead><tr><th>Job</th><th>Your own script</th><th>RedCopilot</th></tr></thead><tbody><tr><td data-label="Job"><strong>Get started</strong></td><td data-label="Your own script"><strong>Approved credentials, then code</strong></td><td data-label="RedCopilot"><strong>Open /app and ask</strong></td></tr><tr><td data-label="Job">Read what a mention means</td><td data-label="Your own script">You read every comment</td><td data-label="RedCopilot">Short answer</td></tr><tr><td data-label="Job">Add a subreddit</td><td data-label="Your own script">Edit and restart</td><td data-label="RedCopilot">Name it in your question</td></tr><tr><td data-label="Job">Rate limits and restarts</td><td data-label="Your own script">Your job</td><td data-label="RedCopilot">Nothing to run</td></tr><tr><td data-label="Job">Stored data to clean up</td><td data-label="Your own script">Your job</td><td data-label="RedCopilot">Nothing stored on your side</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/python-reddit-keyword-monitor-3.png" alt="Comparison of jobs you own with a script versus with RedCopilot" width="640" height="230" loading="lazy"><figcaption>The script gives you a feed. RedCopilot gives you the meaning.</figcaption></figure>
+
+<p>Build the script when you need raw matches inside your own system. For the daily "who mentioned us and does it matter," RedCopilot is the one to use. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<h2 id="what-mistakes-break-a-python-reddit-monitor">What mistakes break a Python Reddit monitor?</h2>
+
+<p>Most breaks come from setup, not code. Watch for these:</p>
+
+<ul><li><strong>Secrets in the code.</strong> One public commit leaks your webhook and keys.</li><li><strong>No dedupe file.</strong> Every restart sends old matches again.</li><li><strong>Watching r/all.</strong> The PRAW docs warn that busy streams such as r/all may drop comments.</li><li><strong>Short keywords.</strong> A three-letter brand matches half of Reddit. Add a second word.</li><li><strong>No owner for the pings.</strong> If nobody reads the channel, the script is noise.</li></ul>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-monitor-all-of-reddit-with-one-praw-stream">Can I monitor all of Reddit with one PRAW stream?</h3>
+
+<p>Not well. The r/all stream is busy, and the PRAW docs say it may drop some comments. Pick the subreddits where your buyers talk.</p>
+
+<h3 id="does-the-script-catch-new-posts-as-well-as-comments">Does the script catch new posts as well as comments?</h3>
+
+<p>Not this one. Add a second loop with `stream.submissions()` and test the title and body with the same regex.</p>
+
+<h3 id="where-should-i-run-the-script">Where should I run the script?</h3>
+
+<p>Any machine that stays on: a small cloud server, a container service or a spare computer. Restart it on failure and keep secrets in environment variables.</p>
+
+<h3 id="can-redcopilot-send-matches-to-slack-for-me">Can RedCopilot send matches to Slack for me?</h3>
+
+<p>Ask for Slack delivery at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. You can already ask RedCopilot each morning "Who mentioned my product on Reddit yesterday?" and paste the answer into Slack. See the Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-monitoring-tools" target="_blank" rel="noopener">Reddit monitoring tools</a> for alert options.</p>
+
+<p>Back to that Slack request from your manager. You can ship the script, or you can answer it tomorrow morning with one question. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> and see who named your product this week.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://praw.readthedocs.io/en/stable/getting_started/authentication.html" target="_blank" rel="noopener">PRAW: Authentication</a></li><li><a href="https://praw.readthedocs.io/en/stable/code_overview/other/subredditstream.html" target="_blank" rel="noopener">PRAW: SubredditStream</a></li><li><a href="https://praw.readthedocs.io/en/stable/getting_started/ratelimits.html" target="_blank" rel="noopener">PRAW: Rate limits</a></li><li><a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/" target="_blank" rel="noopener">Slack: Sending messages using incoming webhooks</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README (GitHub)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=python-reddit-keyword-monitor">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/python-reddit-keyword-monitor/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/python-reddit-keyword-monitor/">https://redcopilot.certifiedkarma.com/blog/python-reddit-keyword-monitor/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

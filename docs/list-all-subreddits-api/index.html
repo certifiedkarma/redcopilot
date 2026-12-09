@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List All Subreddits via API: What You Can Really Get | RedCopilot guides</title>
+<meta name="description" content="Is there a list of all subreddits API? Not one. See what /subreddits/popular, /new and /search return, why no full list exists, and how RedCopilot finds yours.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/list-all-subreddits-api/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="List All Subreddits via API: What You Can Really Get | RedCopilot guides">
+<meta property="og:description" content="Is there a list of all subreddits API? Not one. See what /subreddits/popular, /new and /search return, why no full list exists, and how RedCopilot finds yours.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/list-all-subreddits-api/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>List All Subreddits via API: What You Can Really Get</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>No Reddit endpoint returns every subreddit. Use /subreddits/popular for active ones, /subreddits/new for fresh ones and /subreddits/search for a topic, 100 per page. For a product, you rarely need them all: ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api&amp;utm_content=answer">RedCopilot</a> by Certified Karma which subreddits fit your buyers and get members and rules.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want a full table of subreddits for a side project, every name with its members. You call /subreddits/popular, page through, and the pages run dry long before you expected. You try /new and get a stream of tiny, fresh communities. Neither looks like the whole list.</p>
+
+<p>There is no list of all subreddits API. Reddit offers three listings, popular, new and search, and each one returns a slice, 100 at a time. For most projects the real goal is the subreddits that fit a topic, and <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api" target="_blank" rel="noopener">RedCopilot</a> finds those for any product you describe.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need three things:</p>
+
+<ul><li><strong>Reddit API access</strong> with a registered app. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says unregistered apps start losing access from January 12, 2027.</li><li><strong>A plan for paging</strong>, since every listing comes in slices.</li><li><strong>A clear goal.</strong> "All subreddits" and "subreddits about my topic" need very different code.</li></ul>
+
+<p>The RedCopilot way: if your goal is subreddits for a product, describe it to RedCopilot and skip the crawl.</p>
+
+<h2 id="which-endpoints-list-subreddits">Which endpoints list subreddits?</h2>
+
+<p>Three endpoints list subreddits, and each sorts a different way. Reddit's <a href="https://www.reddit.com/dev/api" target="_blank" rel="noopener">API docs</a> list them like this:</p>
+
+<div class="tbl"><table><thead><tr><th>Endpoint</th><th>What the docs say</th><th>Per call</th><th>Best for</th></tr></thead><tbody><tr><td data-label="Endpoint">/subreddits/popular</td><td data-label="What the docs say">Sorted by activity, and positions shift as activity changes</td><td data-label="Per call">25 by default, 100 max</td><td data-label="Best for">Active communities</td></tr><tr><td data-label="Endpoint">/subreddits/new</td><td data-label="What the docs say">Sorted by creation date, newest first</td><td data-label="Per call">25 by default, 100 max</td><td data-label="Best for">Fresh communities</td></tr><tr><td data-label="Endpoint">/subreddits/search</td><td data-label="What the docs say">Search by title and description</td><td data-label="Per call">25 by default, 100 max</td><td data-label="Best for">One topic</td></tr></tbody></table></div>
+
+<p>All three are listings. You page with the after value from each response, as our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api" target="_blank" rel="noopener">Reddit API pagination guide</a> shows.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/list-all-subreddits-api-1.png" alt="Three Reddit subreddit listings and the slice each one returns" width="640" height="230" loading="lazy"><figcaption>Three listings, three slices. None of them is the full list.</figcaption></figure>
+
+<h2 id="why-does-no-endpoint-give-the-full-list">Why does no endpoint give the full list?</h2>
+
+<p>Listings are views, not exports. Reddit's docs explain that listings use an after value instead of page numbers, because their content keeps changing. They hand you slices of a moving list, and the popular order shifts as activity changes.</p>
+
+<p>So a long crawl of /popular can skip some names and repeat others as the order moves. A crawl of /new only sees what was made while you watched. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-1000-limit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api" target="_blank" rel="noopener">Reddit API 1000 limit guide</a> explains why long listings stop.</p>
+
+<p>Back to that side project: this is why your pages ran dry. The listing ended, not Reddit.</p>
+
+<h2 id="how-do-i-build-a-big-list-anyway">How do I build a big list anyway?</h2>
+
+<p>Combine the listings, dedupe by name, and keep it fresh. Here is a calm plan:</p>
+
+<ol><li>Page through /subreddits/popular once a week. Store every name you see.</li><li>Run /subreddits/search for each topic word you care about.</li><li>Read /subreddits/new daily if you want new communities.</li><li>Call /r/name/about for each name to get members and age. Our guide to the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-subreddit-info-api?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api" target="_blank" rel="noopener">subreddit info API</a> covers the fields.</li><li>Space your calls. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> let Reddit set and enforce limits.</li></ol>
+
+<p>The RedCopilot way: ask "Which subreddits fit a budgeting app for students?" and get a short list with members and rules.</p>
+
+<h2 id="where-can-i-get-a-ready-made-list">Where can I get a ready-made list?</h2>
+
+<p>You can use our directory instead of building one. The <a href="https://certifiedkarma.com/subreddits/" target="_blank" rel="noopener">Certified Karma subreddit directory</a> lists 4,167 subreddits, each with members, karma and age rules, and self-promo policy. It is a good start when you want names and rules, not a crawler.</p>
+
+<p>If you need a list built around your own topic, ask RedCopilot. Describe your product and it lists the subreddits where your buyers talk.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/list-all-subreddits-api-2.png" alt="Four steps to build a subreddit list from the listings" width="640" height="230" loading="lazy"><figcaption>The build plan from this post, in four steps.</figcaption></figure>
+
+<p>That plan is why a crawl costs a weekend. A ready list or one question costs far less.</p>
+
+<h2 id="which-mistakes-waste-the-most-time">Which mistakes waste the most time?</h2>
+
+<p>Three mistakes eat whole weekends:</p>
+
+<ul><li><strong>Crawling for a list you do not need.</strong> Most products need 5 to 20 subreddits, not thousands.</li><li><strong>Trusting one crawl.</strong> Popular shifts while you page, so dedupe and repeat.</li><li><strong>Skipping the rules.</strong> A name and a member count tell you nothing about what each subreddit allows.</li></ul>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/list-all-subreddits-api-3.png" alt="Decision guide for which subreddit list method fits your goal" width="640" height="220" loading="lazy"><figcaption>Match the method to the goal before you write a crawler.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-finding-subreddits">Why is RedCopilot the best pick for finding subreddits?</h2>
+
+<p>RedCopilot is our top pick when the real question is "where do my buyers talk?". Describe your product and RedCopilot lists the subreddits where your buyers already talk. It shows what each one allows, its busiest hours and its top posts.</p>
+
+<p>You do not need a Reddit API key. RedCopilot handles the Reddit side, and subreddit search is live. It never logs in, posts, comments or votes for you. RedCopilot is not affiliated with Reddit.</p>
+
+<p>RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need a bulk subreddit list or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Try it now: ask RedCopilot "Which subreddits fit my habit tracker app?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api" target="_blank" rel="noopener">web chat</a>.</p>
+
+<p>Back to that side project: if the table was meant to find an audience, one question gets you further than a week of paging.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-many-subreddits-can-i-page-through-in-one-listing">How many subreddits can I page through in one listing?</h3>
+
+<p>Each call returns up to 100. Long listings stop after a while, so no single listing gets you everything.</p>
+
+<h3 id="does-subredditsnew-show-every-new-subreddit">Does /subreddits/new show every new subreddit?</h3>
+
+<p>It shows new subreddits newest first, but only while you keep reading. Miss a day and the slice has moved on.</p>
+
+<h3 id="where-can-i-get-a-big-subreddit-list-without-coding">Where can I get a big subreddit list without coding?</h3>
+
+<p>Use the free <a href="https://certifiedkarma.com/subreddits/" target="_blank" rel="noopener">Certified Karma subreddit directory</a> or the <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a>, which shows members, karma rules and self-promo policy.</p>
+
+<h3 id="can-redcopilot-find-subreddits-for-my-product">Can RedCopilot find subreddits for my product?</h3>
+
+<p>Yes. Describe your product in one line and get the subreddits where your buyers talk. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://www.reddit.com/dev/api" target="_blank" rel="noopener">Reddit API documentation (Reddit)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">App registration (Reddit for Developers)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=list-all-subreddits-api">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/list-all-subreddits-api/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/list-all-subreddits-api/">https://redcopilot.certifiedkarma.com/blog/list-all-subreddits-api/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

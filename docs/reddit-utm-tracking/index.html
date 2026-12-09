@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit UTM Parameters: A Naming Template per Subreddit | RedCopilot guides</title>
+<meta name="description" content="A copyable Reddit UTM parameters template with the subreddit in utm_content, plus the GA4 channel rule that stops Reddit landing in Referral. With RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit UTM Parameters: A Naming Template per Subreddit | RedCopilot guides">
+<meta property="og:description" content="A copyable Reddit UTM parameters template with the subreddit in utm_content, plus the GA4 channel rule that stops Reddit landing in Referral. With RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit UTM Parameters: A Naming Template per Subreddit</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Tag every Reddit link with utm_source=reddit, a utm_medium of social, comment or paid_social, your campaign name, and the subreddit in utm_content. Then add a GA4 custom channel group with Reddit channels at the top. Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking&amp;utm_content=answer">RedCopilot</a> by Certified Karma first to check which subreddits allow links at all.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You shared a helpful link in a few subreddits last week, where the rules allowed it. GA4 shows a bump in visits. But some sit under Referral, some under Direct, and none of them say which subreddit sent the signups.</p>
+
+<p>Reddit UTM parameters fix that, as long as you name them the same way every time. Use the template below, put the subreddit in `utm&#95;content`, and add one GA4 rule. Before you post any link, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking" target="_blank" rel="noopener">RedCopilot</a> which of your subreddits allow links at all.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-before-you-tag-reddit-links">What do you need before you tag Reddit links?</h2>
+
+<p>You need three things:</p>
+
+<ul><li><strong>Access to GA4 Admin</strong>, so you can add a channel group under Data display.</li><li><strong>Google's <a href="https://ga-dev-tools.google/campaign-url-builder/" target="_blank" rel="noopener">Campaign URL Builder</a></strong>, or a sheet that joins the parts for you.</li><li><strong>A list of the subreddits you will post in</strong>, with their link rules checked.</li></ul>
+
+<p>Google says you "should always use utm&#95;source, utm&#95;medium, and utm&#95;campaign," and that values are case sensitive: "utm&#95;source=google is different from utm&#95;source=Google" (<a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener">Google Analytics help</a>). So pick lowercase and never change it.</p>
+
+<p>Try it now: ask RedCopilot "Can I share a link in r/smallbusiness? What are the rules?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="how-should-you-name-each-reddit-utm-parameter">How should you name each Reddit UTM parameter?</h2>
+
+<p>Keep source fixed, use medium for the type of placement, and put the subreddit in content. Copy this table.</p>
+
+<div class="tbl"><table><thead><tr><th>Parameter</th><th>Organic post</th><th>Comment</th><th>Paid ad</th></tr></thead><tbody><tr><td data-label="Parameter">`utm&#95;source`</td><td data-label="Organic post">reddit</td><td data-label="Comment">reddit</td><td data-label="Paid ad">reddit</td></tr><tr><td data-label="Parameter">`utm&#95;medium`</td><td data-label="Organic post">social</td><td data-label="Comment">comment</td><td data-label="Paid ad">paid&#95;social</td></tr><tr><td data-label="Parameter">`utm&#95;campaign`</td><td data-label="Organic post">your campaign, such as launch-dec-2026</td><td data-label="Comment">same as the post</td><td data-label="Paid ad">your ad campaign name</td></tr><tr><td data-label="Parameter">`utm&#95;content`</td><td data-label="Organic post">the subreddit, such as smallbusiness</td><td data-label="Comment">the subreddit, such as smallbusiness</td><td data-label="Paid ad">the subreddit or ad set</td></tr><tr><td data-label="Parameter">`utm&#95;term`</td><td data-label="Organic post">leave empty</td><td data-label="Comment">leave empty</td><td data-label="Paid ad">the interest or keyword you target</td></tr></tbody></table></div>
+
+<p>Write the subreddit in lowercase, with no "r/". That matches how our <a href="https://certifiedkarma.com/subreddits/smallbusiness/" target="_blank" rel="noopener">subreddit directory</a> names its pages, so you can join the two later.</p>
+
+<p>A full tagged link looks like this (your own domain in front):</p>
+
+<p>`yoursite.com/pricing?utm&#95;source=reddit&utm&#95;medium=comment&utm&#95;campaign=launch-dec-2026&utm&#95;content=smallbusiness`</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-utm-tracking-1.png" alt="Diagram of a tagged Reddit link split into its four UTM parts" width="640" height="230" loading="lazy"><figcaption>Four parts, four questions answered: where, how, why and which subreddit.</figcaption></figure>
+
+<h2 id="why-does-utm95medium-decide-the-ga4-channel">Why does utm&#95;medium decide the GA4 channel?</h2>
+
+<p>GA4's default channels read the medium. Google's <a href="https://support.google.com/analytics/answer/9756891" target="_blank" rel="noopener">default channel group</a> puts traffic in Organic Social when the medium is one of "social", "social-network", "social-media", "sm", "social network" or "social media". Paid Social needs a social source and a medium that matches `^(.<em>cp.</em>|ppc|retargeting|paid.*)$`.</p>
+
+<p>Referral catches a medium of "referral", "app" or "link". Direct means the source is "(direct)" and the medium is "(none)" or "(not set)". That is where your missing Reddit visits went.</p>
+
+<p>Our "comment" medium matches none of those lists. That is on purpose. It lets you split comments from posts, and the custom channel group below puts both in one Reddit bucket.</p>
+
+<h2 id="how-do-you-build-the-ga4-custom-channel-group">How do you build the GA4 custom channel group?</h2>
+
+<p>Go to Admin, then Data display, then Channel groups, and click "Create new channel group." Google starts you from a copy of the default group (<a href="https://support.google.com/analytics/answer/13051316" target="_blank" rel="noopener">custom channel groups</a>).</p>
+
+<p>Add three channels and drag them to the top:</p>
+
+<ol><li><strong>Reddit Paid:</strong> source exactly matches `reddit` AND medium matches regex `^paid.*`.</li><li><strong>Reddit Organic:</strong> source exactly matches `reddit` AND medium is one of `social`, `comment`.</li><li><strong>Reddit Untagged:</strong> source contains `reddit`.</li></ol>
+
+<p>Order matters. Google says "Traffic is included in the first channel whose definition it matches." Put Paid first, Organic second and Untagged third, above every default channel.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-utm-tracking-2.png" alt="Decision flow showing how GA4 sorts a visit through the Reddit channels in order" width="640" height="270" loading="lazy"><figcaption>GA4 checks channels top to bottom and stops at the first match.</figcaption></figure>
+
+<p>Two more facts from Google's page help. Custom channel groups "can be applied to your reports retroactively," and a standard property can have 2 custom groups. So one Reddit-aware group is enough.</p>
+
+<h2 id="which-subreddits-allow-your-link-at-all">Which subreddits allow your link at all?</h2>
+
+<p>Check the rules before you tag anything, because many subreddits remove link posts. In Certified Karma's own count of all posts from 27 Oct to 26 Nov 2026, these shares of posts were removed by moderators or Reddit's filters. It covers every kind of post, not only links:</p>
+
+<div class="tbl"><table><thead><tr><th>Subreddit</th><th>Posts read</th><th>Removed</th></tr></thead><tbody><tr><td data-label="Subreddit">r/socialmedia</td><td data-label="Posts read">600</td><td data-label="Removed">48%</td></tr><tr><td data-label="Subreddit">r/ecommerce</td><td data-label="Posts read">566</td><td data-label="Removed">64%</td></tr><tr><td data-label="Subreddit">r/SEO</td><td data-label="Posts read">600</td><td data-label="Removed">68%</td></tr></tbody></table></div>
+
+<p>The <a href="https://certifiedkarma.com/tools/founder-kit/" target="_blank" rel="noopener">founder kit</a> lists which subreddits allow self-promotion. Reddit asks users to "participate authentically" and not to spam (<a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a>). A tagged link in a thread that bans links does not get tracked; it gets removed.</p>
+
+<p><strong>The RedCopilot way:</strong> ask "What are the link rules in r/ecommerce and r/socialmedia?" before you build a single URL.</p>
+
+<h2 id="how-do-you-check-that-tracking-works">How do you check that tracking works?</h2>
+
+<p>Click your own tagged link and look for it in GA4's live report of current visitors. A day later, open the traffic acquisition report and switch the channel group to your new one. Your visit should sit under Reddit Organic.</p>
+
+<p>Then look at the content dimension. Each subreddit should show up as its own row. If you see "SmallBusiness" and "smallbusiness" as two rows, someone broke the lowercase rule.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-utm-tracking-3.png" alt="Comparison of untagged Reddit visits spread over channels and tagged visits in one channel" width="640" height="220" loading="lazy"><figcaption>The same visits, sorted so you can act on them.</figcaption></figure>
+
+<h2 id="what-mistakes-break-reddit-utm-tracking">What mistakes break Reddit UTM tracking?</h2>
+
+<p>Four mistakes undo the work:</p>
+
+<ol><li><strong>Mixed case.</strong> "Reddit" and "reddit" become two sources.</li><li><strong>Tagging links on your own site.</strong> Internal UTM tags overwrite the real source of the visit.</li><li><strong>A new name for every post.</strong> Reuse campaign names so a month adds up.</li><li><strong>Long links in comments.</strong> Link to a clean, helpful page, and keep the tag short.</li></ol>
+
+<p>For paid campaigns, the <a href="https://www.business.reddit.com/advertise" target="_blank" rel="noopener">Reddit Ads</a> dashboard shows spend and clicks; your tags show what happened after the click. Feed both into a <a href="https://redcopilot.certifiedkarma.com/blog/reddit-marketing-dashboard?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking" target="_blank" rel="noopener">Reddit marketing dashboard</a>, and read <a href="https://redcopilot.certifiedkarma.com/blog/track-reddit-lead-attribution?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking" target="_blank" rel="noopener">tracking Reddit lead attribution</a> for the sales side. Certified Karma's <a href="https://certifiedkarma.com/blog/reddit-analytics-tracking" target="_blank" rel="noopener">Reddit analytics guide</a> covers the wider picture.</p>
+
+<p>Back to that bump in GA4 with no names on it. Next week, every visit will carry its subreddit. Start by asking RedCopilot which of your subreddits allow links, in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="should-the-subreddit-go-in-utm95content-or-utm95campaign">Should the subreddit go in utm&#95;content or utm&#95;campaign?</h3>
+
+<p>Put it in `utm&#95;content`. The campaign is the push, such as a launch. The subreddit is where that push showed up, so it belongs one level down.</p>
+
+<h3 id="do-utm-tags-look-spammy-in-reddit-comments">Do UTM tags look spammy in Reddit comments?</h3>
+
+<p>Long tags can look odd. Link only where the rules allow it and the link truly helps. Keep the tag short, and use a clean page as the target.</p>
+
+<h3 id="will-the-ga4-channel-group-fix-my-old-data">Will the GA4 channel group fix my old data?</h3>
+
+<p>The grouping, yes. Google says custom channel groups apply to reports retroactively. Tags you never added cannot be added back, so old visits stay in Reddit Untagged at best.</p>
+
+<h3 id="what-about-reddit-clicks-that-have-no-tags">What about Reddit clicks that have no tags?</h3>
+
+<p>The "source contains reddit" channel catches visits where GA4 sees a Reddit source. Visits that arrive with no source at all still land in Direct. Want help finding where untagged visits came from? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://support.google.com/analytics/answer/10917952" target="_blank" rel="noopener">Google Analytics: URL builders and campaign data</a></li><li><a href="https://support.google.com/analytics/answer/9756891" target="_blank" rel="noopener">Google Analytics: default channel group</a></li><li><a href="https://support.google.com/analytics/answer/13051316" target="_blank" rel="noopener">Google Analytics: custom channel groups</a></li><li><a href="https://ga-dev-tools.google/campaign-url-builder/" target="_blank" rel="noopener">Campaign URL Builder (Google)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li><li><a href="https://www.business.reddit.com/advertise" target="_blank" rel="noopener">Reddit Ads (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-utm-tracking">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking/">https://redcopilot.certifiedkarma.com/blog/reddit-utm-tracking/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

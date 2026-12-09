@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Mention Alerts That Catch Typos and Nicknames | RedCopilot guides</title>
+<meta name="description" content="Build Reddit mention alerts that catch typos, nicknames and old names. Use a worksheet of 15 to 30 variants, then test each one in RedCopilot before loading it.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-mention-alerts-misspellings/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Mention Alerts That Catch Typos and Nicknames | RedCopilot guides">
+<meta property="og:description" content="Build Reddit mention alerts that catch typos, nicknames and old names. Use a worksheet of 15 to 30 variants, then test each one in RedCopilot before loading it.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-mention-alerts-misspellings/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Mention Alerts That Catch Typos and Nicknames</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings&amp;utm_content=answer">RedCopilot</a> by Certified Karma to test your spelling list before you build alerts. Write 15 to 30 variants of your brand: typos, spaced and joined forms, short names, old names, your domain and your handle. Ask RedCopilot which variants real threads use, then load only those into your alert tool.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You set up a Reddit alert for your brand name last month. It stayed quiet, so you assumed nobody was talking. Then a customer sent you a long thread about your product. Every comment spelled your name with a space in the middle, and your alert never saw one of them.</p>
+
+<p>Reddit mention alerts only catch the exact strings you give them. People type fast, on phones, from memory. So the fix is a list of spelling variants, tested against real threads, before any alert goes live. Use <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings" target="_blank" rel="noopener">RedCopilot</a> to test that list: ask it to search threads for each spelling and keep only the ones people really use.</p>
+
+<h2 id="what-do-you-need-before-you-build-the-list">What do you need before you build the list?</h2>
+
+<p>You need three things, and all of them are free to start:</p>
+
+<ul><li><strong>Your brand name, every product name and any old names.</strong> Write down names you dropped, too. People remember them for years.</li><li><strong>Your domain and your social handles.</strong> People paste links and tag accounts.</li><li><strong>A chat that reads Reddit.</strong> RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</li></ul>
+
+<p>Back to that quiet alert. The problem was never the tool. It was a list with one line on it.</p>
+
+<p>Try it now: ask RedCopilot "Search r/SaaS for posts that say red copilot or redcopilot" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings" target="_blank" rel="noopener">web chat</a>, using your own brand in place of ours.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mention-alerts-misspellings-1.png" alt="Six sources of brand spelling variants feeding one tested alert list" width="640" height="250" loading="lazy"><figcaption>Six places variants come from. Only the tested ones go into the alert.</figcaption></figure>
+
+<h2 id="how-do-you-find-the-typos-people-really-make">How do you find the typos people really make?</h2>
+
+<p>Start with four kinds of slip, because most typos fall into one of them. Write each one out for your own name:</p>
+
+<ul><li><strong>Dropped letter.</strong> One letter goes missing, often a double letter.</li><li><strong>Swapped letters.</strong> Two letters trade places in the middle of the word.</li><li><strong>Neighbor key.</strong> A finger hits the key next door on the keyboard.</li><li><strong>Sound-alike.</strong> People spell what they heard on a podcast or video.</li></ul>
+
+<p>Then test each guess. Ask RedCopilot to search two or three subreddits where your buyers talk for that spelling. If a typo never shows up, drop it. A list full of unused typos only slows your review.</p>
+
+<p><strong>The RedCopilot way:</strong> one question per spelling, such as "search r/startups for posts that mention redcopliot".</p>
+
+<h2 id="how-do-you-cover-spaced-joined-and-hyphen-forms">How do you cover spaced, joined and hyphen forms?</h2>
+
+<p>Write every way the words can touch. A two-part name has at least four forms: joined, spaced, hyphen and camel case. F5Bot ignores case, but spaces and hyphens can change what matches.</p>
+
+<p>Here is where alert tools differ. F5Bot's own <a href="https://f5bot.com/docs" target="_blank" rel="noopener">keyword docs</a> say keywords match on titles, URLs and comment bodies. They also say F5Bot "does not currently support fuzzy matching or Regex", and symbols match literally. So each form needs its own line.</p>
+
+<p><a href="https://syften.com/documentation" target="_blank" rel="noopener">Syften's documentation</a> says it uses fuzzy matching by default and ignores special characters. So a hyphen form and a spaced form can match the same filter there.</p>
+
+<div class="tbl"><table><thead><tr><th>Tool</th><th>Typos fixed for you?</th><th>Wildcards</th><th>Many terms in one alert</th></tr></thead><tbody><tr><td data-label="Tool"><strong>RedCopilot</strong></td><td data-label="Typos fixed for you?">You ask, so list every spelling in one question</td><td data-label="Wildcards">Not needed</td><td data-label="Many terms in one alert">Yes, in one chat message</td></tr><tr><td data-label="Tool">F5Bot</td><td data-label="Typos fixed for you?">No fuzzy matching or regex, per its docs</td><td data-label="Wildcards">No</td><td data-label="Many terms in one alert">One keyword per line; paid flags such as include-any=</td></tr><tr><td data-label="Tool">Syften</td><td data-label="Typos fixed for you?">Ignores special characters by default</td><td data-label="Wildcards">A * at the start or end of a word</td><td data-label="Many terms in one alert">Separate filter lines for alternatives</td></tr></tbody></table></div>
+
+<p><strong>The RedCopilot way:</strong> ask "search r/Entrepreneur for red copilot, red-copilot or redcopilot" and compare what comes back.</p>
+
+<h2 id="which-short-names-old-names-and-handles-belong-on-the-list">Which short names, old names and handles belong on the list?</h2>
+
+<p>Add any name a fan or a critic would type without looking it up. That covers four groups:</p>
+
+<ul><li><strong>Short names.</strong> Initials and clipped names. Short ones match inside other words, so F5Bot requires its "whole" flag for keywords of 3 characters or less.</li><li><strong>Old names.</strong> Your name before a rebrand, and old product names.</li><li><strong>Your domain.</strong> Syften matches a bare domain, its subdomains and forms like example[.]com, per its docs.</li><li><strong>Your handle.</strong> Both the Reddit username of your brand account and the one on other sites.</li></ul>
+
+<p>Below is a real worksheet, built for our own brand. Copy the shape for yours.</p>
+
+<div class="tbl"><table><thead><tr><th>#</th><th>Variant type</th><th>Variant</th><th>Keep it?</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="Variant type">Main name</td><td data-label="Variant">redcopilot</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">2</td><td data-label="Variant type">Spaced</td><td data-label="Variant">red copilot</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">3</td><td data-label="Variant type">Hyphen</td><td data-label="Variant">red-copilot</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">4</td><td data-label="Variant type">Three words</td><td data-label="Variant">red co pilot</td><td data-label="Keep it?">Test</td></tr><tr><td data-label="#">5</td><td data-label="Variant type">Camel case</td><td data-label="Variant">RedCoPilot</td><td data-label="Keep it?">Covered by 1</td></tr><tr><td data-label="#">6</td><td data-label="Variant type">Dropped letter</td><td data-label="Variant">redcopilt</td><td data-label="Keep it?">Test</td></tr><tr><td data-label="#">7</td><td data-label="Variant type">Swapped letters</td><td data-label="Variant">redcopliot</td><td data-label="Keep it?">Test</td></tr><tr><td data-label="#">8</td><td data-label="Variant type">Neighbor key</td><td data-label="Variant">redcopiloy</td><td data-label="Keep it?">Test</td></tr><tr><td data-label="#">9</td><td data-label="Variant type">Sound-alike</td><td data-label="Variant">read copilot</td><td data-label="Keep it?">Test with context</td></tr><tr><td data-label="#">10</td><td data-label="Variant type">Plural</td><td data-label="Variant">redcopilots</td><td data-label="Keep it?">Test</td></tr><tr><td data-label="#">11</td><td data-label="Variant type">Possessive</td><td data-label="Variant">redcopilot's</td><td data-label="Keep it?">Covered by 1 in most tools</td></tr><tr><td data-label="#">12</td><td data-label="Variant type">Domain</td><td data-label="Variant">redcopilot.certifiedkarma.com</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">13</td><td data-label="Variant type">Parent brand</td><td data-label="Variant">certified karma</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">14</td><td data-label="Variant type">Parent joined</td><td data-label="Variant">certifiedkarma</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">15</td><td data-label="Variant type">Parent domain</td><td data-label="Variant">certifiedkarma.com</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">16</td><td data-label="Variant type">Short name</td><td data-label="Variant">CK</td><td data-label="Keep it?">Only with the whole flag and context words</td></tr><tr><td data-label="#">17</td><td data-label="Variant type">Registry name</td><td data-label="Variant">com.certifiedkarma/redcopilot</td><td data-label="Keep it?">Yes</td></tr><tr><td data-label="#">18</td><td data-label="Variant type">Sister product</td><td data-label="Variant">karmavital</td><td data-label="Keep it?">Yes</td></tr></tbody></table></div>
+
+<p>Eighteen lines from one name. A brand with old names and several products lands nearer 30.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mention-alerts-misspellings-2.png" alt="Which forms of one brand name exact matching and fuzzy matching catch" width="640" height="230" loading="lazy"><figcaption>No matching style catches a real typo. Typos need their own line on the list.</figcaption></figure>
+
+<h2 id="how-do-you-load-the-variants-into-an-alert-tool">How do you load the variants into an alert tool?</h2>
+
+<p>Load only the lines marked "Yes" after testing, one per keyword. Then add context where a variant is risky. A sound-alike like "read copilot" needs a second word, such as a product word, before it earns an alert. Our guide to a <a href="https://redcopilot.certifiedkarma.com/blog/brand-name-common-word-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings" target="_blank" rel="noopener">brand name that is a common word</a> covers context words in depth.</p>
+
+<p>For the exact syntax each tool accepts, see our list of <a href="https://redcopilot.certifiedkarma.com/blog/reddit-boolean-search-queries?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings" target="_blank" rel="noopener">Boolean queries for Reddit monitoring</a>. For a wider view of alert tools, the Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-monitoring-tools" target="_blank" rel="noopener">Reddit monitoring tools</a> compares them by job.</p>
+
+<p><strong>The RedCopilot way:</strong> before you save, ask RedCopilot to search one more subreddit for the full list. If a new spelling shows up in the results, add it.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-mention-alerts-misspellings-3.png" alt="Decision flow for whether a spelling variant earns its own alert" width="640" height="260" loading="lazy"><figcaption>Three questions per variant. Most typos stop at the first one.</figcaption></figure>
+
+<h2 id="what-mistakes-make-variant-alerts-noisy-or-blind">What mistakes make variant alerts noisy or blind?</h2>
+
+<p>Four mistakes cause most trouble:</p>
+
+<ol><li><strong>Only the official spelling.</strong> This is the quiet alert from the start of this post.</li><li><strong>Short names with no guard.</strong> Two or three letters match inside other words all day.</li><li><strong>Typos you never tested.</strong> They fill the list and catch nothing.</li><li><strong>No review date.</strong> Names drift. A product launch or a nickname adds new forms. Check the list every quarter.</li></ol>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-many-spelling-variants-should-one-brand-track">How many spelling variants should one brand track?</h3>
+
+<p>Write 15 to 30, then keep the ones real threads use. A one-word brand with no history ends near 15. A brand with old names, several products and a parent company ends near 30.</p>
+
+<h3 id="do-reddit-alert-tools-fix-typos-on-their-own">Do Reddit alert tools fix typos on their own?</h3>
+
+<p>Most do not. F5Bot says it has no fuzzy matching. Syften ignores special characters, which helps with hyphens and spaces, but a swapped letter is still a different word. Typos need their own line.</p>
+
+<h3 id="should-i-track-my-domain-as-well-as-my-name">Should I track my domain as well as my name?</h3>
+
+<p>Yes. People paste links without typing your name. Track the bare domain and any subdomains. The Certified Karma <a href="https://certifiedkarma.com/blog/reddit-advanced-search" target="_blank" rel="noopener">Reddit advanced search guide</a> shows the site: operator for link posts.</p>
+
+<h3 id="can-redcopilot-send-me-alerts-for-every-variant">Can RedCopilot send me alerts for every variant?</h3>
+
+<p>RedCopilot tests every variant against real threads in one chat, which is the step most teams skip. For scheduled alerts on your list, ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. For a free keyword email today, our <a href="https://redcopilot.certifiedkarma.com/blog/f5bot-setup-brand-monitoring?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings" target="_blank" rel="noopener">F5Bot setup guide</a> walks through it.</p>
+
+<p>Remember that quiet alert from last month? With a tested list, the next thread with a space in your name lands in your inbox. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>: paste your list and ask which spellings people use.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot home page</a></li><li><a href="https://f5bot.com/docs" target="_blank" rel="noopener">F5Bot keyword matching docs</a></li><li><a href="https://syften.com/" target="_blank" rel="noopener">Syften home page</a></li><li><a href="https://syften.com/documentation" target="_blank" rel="noopener">Syften documentation</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-mention-alerts-misspellings">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mention-alerts-misspellings/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mention-alerts-misspellings/">https://redcopilot.certifiedkarma.com/blog/reddit-mention-alerts-misspellings/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

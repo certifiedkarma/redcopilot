@@ -70,11 +70,11 @@ footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;pa
 
 <h2 id="what-do-best-top-new-controversial-and-rising-do">What do Best, Top, New, Controversial and Rising do?</h2>
 
-<p>Each sort answers a different question. Here is each one in plain words.</p>
+<p>Each sort answers a different question. Here is each one.</p>
 
 <h3 id="best">Best</h3>
 
-<p>In the published code, Best (named "confidence" there) is the <a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/models/account.py" target="_blank" rel="noopener">default sort for comments</a>. It does not rank by raw score. It ranks by the lower bound of a <a href="https://www.evanmiller.org/how-not-to-sort-by-average-rating.html" target="_blank" rel="noopener">Wilson score interval</a>. In plain words, it asks how sure we can be, given the votes so far, that people like the comment. Reddit's code uses 80% confidence.</p>
+<p>In the published code, Best (named "confidence" there) is the <a href="https://github.com/reddit-archive/reddit/blob/master/r2/r2/models/account.py" target="_blank" rel="noopener">default sort for comments</a>. It does not rank by raw score. It ranks by the lower bound of a <a href="https://www.evanmiller.org/how-not-to-sort-by-average-rating.html" target="_blank" rel="noopener">Wilson score interval</a>. Simply put, it asks how sure we can be, given the votes so far, that people like the comment. Reddit's code uses 80% confidence.</p>
 
 <p>Worked from that code: a comment with 10 upvotes and 0 downvotes scores about 0.86. A comment with 40 up and 20 down scores about 0.59. So the comment with the lower net score (10 against 20) ranks higher, because every vote it got was positive.</p>
 

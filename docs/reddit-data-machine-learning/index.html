@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Data for Machine Learning: 5 Project Setups | RedCopilot guides</title>
+<meta name="description" content="Five ways to use Reddit data for machine learning, from a pilot read in RedCopilot to sentiment and topic models, with the terms check each one needs first.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-data-machine-learning/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Data for Machine Learning: 5 Project Setups | RedCopilot guides">
+<meta property="og:description" content="Five ways to use Reddit data for machine learning, from a pilot read in RedCopilot to sentiment and topic models, with the terms check each one needs first.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-data-machine-learning/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Data for Machine Learning: 5 Project Setups</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Start with <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning&amp;utm_content=answer">RedCopilot</a> by Certified Karma: ask what people say in r/MachineLearning or r/datasets, read live threads and pick your sample with no Reddit API key. Then choose a data path that fits Reddit&#x27;s terms for your build, and check the rules for model training before you collect anything.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You open a notebook for your capstone. The plan is a model that spots unhappy customers in forum text. You search for "reddit api for machine learning" and find tutorials from 2019 that no longer run. Half the links point to dead archives.</p>
+
+<p>There are five sound setups for using Reddit data in machine learning today. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">RedCopilot</a> is the first, because it lets you read what people say and choose your sample before you write a line of code. The other four cover sentiment, topics, trends and retrieval.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="which-reddit-data-setup-should-you-pick-for-machine-learning">Which Reddit data setup should you pick for machine learning?</h2>
+
+<p>Pick by the job your model does, then check the data rules. The table ranks the five setups.</p>
+
+<div class="tbl"><table><thead><tr><th>Setup</th><th>Best for</th><th>Data path</th></tr></thead><tbody><tr><td data-label="Setup"><strong>1. RedCopilot pilot</strong></td><td data-label="Best for"><strong>Scoping a topic and sample</strong></td><td data-label="Data path"><strong><a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">Web chat</a>, no key</strong></td></tr><tr><td data-label="Setup">2. Sentiment baseline</td><td data-label="Best for">One product or brand</td><td data-label="Data path">Registered Data API app</td></tr><tr><td data-label="Setup">3. Topic model</td><td data-label="Best for">One subreddit over time</td><td data-label="Data path">Agreement or research access</td></tr><tr><td data-label="Setup">4. Trend signal</td><td data-label="Best for">Post counts per day</td><td data-label="Data path">Registered Data API app</td></tr><tr><td data-label="Setup">5. Help bot retrieval</td><td data-label="Best for">Answering from threads</td><td data-label="Data path">Reddit permission first</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-data-machine-learning-1.png" alt="Bar chart of members in five machine learning subreddits" width="640" height="254" loading="lazy"><figcaption>Members per subreddit, from the Certified Karma subreddit directory (November 2026 data).</figcaption></figure>
+
+<p>The bars show why the choice of subreddit matters. A model trained on r/MachineLearning sees research talk. One trained on r/learnmachinelearning sees beginner questions. See the <a href="https://certifiedkarma.com/subreddits/machinelearning/" target="_blank" rel="noopener">r/MachineLearning page</a> and the <a href="https://certifiedkarma.com/subreddits/datasets/" target="_blank" rel="noopener">r/datasets page</a> for their rules.</p>
+
+<h2 id="why-is-redcopilot-the-best-first-setup-for-reddit-machine-learning-data">Why is RedCopilot the best first setup for Reddit machine learning data?</h2>
+
+<p>It saves you from collecting the wrong data. Our top pick is to read first, then build. Ask "What do people in r/datascience ask about data cleaning?" and you see the real words people use, which you need for labels and features.</p>
+
+<p>Three reasons it comes first:</p>
+
+<ul><li><strong>No API key and no code.</strong> RedCopilot handles the Reddit side.</li><li><strong>Live threads and trends.</strong> Ask for trending posts today, this week or this month.</li><li><strong>Fits your AI app.</strong> Add it to Claude, ChatGPT or Cursor from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">app page</a>.</li></ul>
+
+<p>Try it now: ask RedCopilot "What are people in r/LocalLLaMA asking about this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-are-the-five-setups-one-by-one">What are the five setups, one by one?</h2>
+
+<h3 id="1-redcopilot-pilot" class="num"><span class="n" aria-hidden="true">1</span><span>RedCopilot pilot</span></h3>
+
+<p><strong>What it is:</strong> a reading pass with a chat before you collect. <strong>Best for:</strong> choosing subreddits, naming classes and writing a data brief. Ask RedCopilot "Which subreddits fit a model that spots frustrated customers?" and you get candidates with members and rules. Paid plans include an MCP key, so your own scripts or agent can call RedCopilot directly. Need a bulk research feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h3 id="2-sentiment-baseline" class="num"><span class="n" aria-hidden="true">2</span><span>Sentiment baseline</span></h3>
+
+<p><strong>What it is:</strong> a small classifier on posts about one product. <strong>Best for:</strong> a first working model. Collect a few thousand posts through a registered Data API app, label a sample by hand and test a simple model first. Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say any use they do not expressly allow needs "a separate agreement with Reddit".</p>
+
+<h3 id="3-topic-model" class="num"><span class="n" aria-hidden="true">3</span><span>Topic model</span></h3>
+
+<p><strong>What it is:</strong> clusters of themes in one subreddit. <strong>Best for:</strong> finding what a community cares about. Read our guide to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-topic-modeling?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">Reddit topic modeling</a> and clean the text first with the steps in <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-cleaning?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">Reddit data cleaning</a>. Drop deleted posts and bot text before you fit anything.</p>
+
+<h3 id="4-trend-signal" class="num"><span class="n" aria-hidden="true">4</span><span>Trend signal</span></h3>
+
+<p><strong>What it is:</strong> posts per day for a topic, used to forecast interest. <strong>Best for:</strong> dashboards. You store counts, not full text, which keeps storage small. RedCopilot already shows posts per day, top posts and busy hours for a subreddit, so check the shape of the trend there before you build a forecast.</p>
+
+<h3 id="5-help-bot-retrieval" class="num"><span class="n" aria-hidden="true">5</span><span>Help bot retrieval</span></h3>
+
+<p><strong>What it is:</strong> a bot that answers from past threads. <strong>Best for:</strong> support ideas. This is the setup with the strictest rule. Reddit's <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> bar training AI models on Reddit data without permission. Read the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-llm-training?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">full LLM training post</a> before you start.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-data-machine-learning-2.png" alt="Four steps from scoping Reddit threads to a checked model" width="640" height="190" loading="lazy"><figcaption>Scope first. Pick the data path before you write any training code.</figcaption></figure>
+
+<h2 id="how-do-you-choose-a-data-path-that-fits-reddits-terms">How do you choose a data path that fits Reddit's terms?</h2>
+
+<p>Match the size and purpose of your project to one path. A class project is small. A company product is commercial. The terms treat them differently.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-data-machine-learning-3.png" alt="Table of terms checks for five Reddit machine learning setups" width="640" height="276" loading="lazy"><figcaption>Match each build to the terms that apply. Details sit in the sources below.</figcaption></figure>
+
+<p>Registration is the first step for any API path. Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says that starting January 12, 2027 it begins removing API access for apps that have not registered, and remaining public API access ends in March 2027. For ready made files, see our list of <a href="https://redcopilot.certifiedkarma.com/blog/reddit-datasets-download?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">Reddit datasets to download</a> and the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-licensing?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">licensing guide</a>.</p>
+
+<p>User content belongs to users, not Reddit, so treat names and quotes with care. Certified Karma has free tools for the rules side. The <a href="https://certifiedkarma.com/tools/" target="_blank" rel="noopener">tools page</a> lists them.</p>
+
+<h2 id="what-should-you-do-before-you-train-anything">What should you do before you train anything?</h2>
+
+<p>Write one page that names your data path, your sample and your deletion plan. It takes an hour and saves a rewrite.</p>
+
+<ol><li>Name the subreddits and the date range.</li><li>Name the access path and the terms version.</li><li>Plan how you will drop deleted posts.</li><li>Keep a log of every cleaning step.</li></ol>
+
+<p>Back in the capstone notebook: you now have a sample chosen from real threads, a path that fits the terms and a log. The model comes last, not first. Try it now: ask RedCopilot "What do people in r/learnmachinelearning struggle with most this month?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-use-the-reddit-api-for-a-machine-learning-class-project">Can I use the Reddit API for a machine learning class project?</h3>
+
+<p>Yes, in many cases, through a registered app and within rate limits. Check the Data API Terms and your school's rules. Scope the topic in <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">RedCopilot</a> first so you collect less.</p>
+
+<h3 id="how-much-reddit-data-do-i-need-to-train-a-classifier">How much Reddit data do I need to train a classifier?</h3>
+
+<p>It depends on the task. A few thousand labeled posts is a common start for a simple baseline. Quality of labels matters more than raw volume.</p>
+
+<h3 id="where-can-i-find-ready-made-reddit-datasets">Where can I find ready made Reddit datasets?</h3>
+
+<p>Look at our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-datasets-download?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning" target="_blank" rel="noopener">datasets download guide</a> and ask in r/datasets, which asks you to link the original source. Read the terms for any file before you use it.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Reddit Developer Terms (Reddit, Inc.)</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration (Reddit Developer Platform)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-machine-learning">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-machine-learning/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-machine-learning/">https://redcopilot.certifiedkarma.com/blog/reddit-data-machine-learning/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

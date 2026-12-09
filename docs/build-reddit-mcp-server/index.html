@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Reddit MCP Server in Python: Starter Guide | RedCopilot guides</title>
+<meta name="description" content="Build a small Reddit MCP server in Python with the official SDK, then compare the cost to using RedCopilot, our top pick for ready-made Reddit research.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/build-reddit-mcp-server/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build a Reddit MCP Server in Python: Starter Guide | RedCopilot guides">
+<meta property="og:description" content="Build a small Reddit MCP server in Python with the official SDK, then compare the cost to using RedCopilot, our top pick for ready-made Reddit research.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/build-reddit-mcp-server/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Build a Reddit MCP Server in Python: Starter Guide</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>To build a Reddit MCP server, install the official Python MCP SDK, expose one tool and run it over streamable HTTP. For Reddit research without the build, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server&amp;utm_content=answer">RedCopilot</a> by Certified Karma: 7 tools for subreddits, threads, rules and trends, with no Reddit API key.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want your AI app to read Reddit. You search GitHub, find a dozen servers and none fit your exact job. So you decide to write your own. The first hour goes well, because the MCP part is short. Then you reach the question that takes the rest of the week: where does the Reddit data come from?</p>
+
+<p>This guide builds the MCP part in Python and shows where that question lands. If you want Reddit tools working today, our top pick is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">RedCopilot</a>. If you want to learn how a server works, or you need a custom tool, read on.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "Which subreddits fit a Python linter, and what is trending there?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">web chat</a> to see what a finished server answers.</p>
+
+<h2 id="what-is-an-mcp-server">What is an MCP server?</h2>
+
+<p>It is a small program that offers tools to an AI app. MCP is "an open-source standard for connecting AI applications to external systems," per the <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">MCP introduction</a>.</p>
+
+<p>The <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">architecture page</a> says the AI app is the host and connects to servers, one client for each. Tools are "model-controlled," so the AI decides when to call yours, as the <a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank" rel="noopener">server concepts page</a> explains.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/build-reddit-mcp-server-1.png" alt="An MCP server offers tools, takes inputs and returns answers to an AI app" width="640" height="170" loading="lazy"><figcaption>The server sits between the AI app and the data. The data side is the hard part.</figcaption></figure>
+
+<p>Your server only has to do three things. Say which tools it has, take their inputs and return an answer. The hard part is the data behind the answer.</p>
+
+<h2 id="what-do-you-need-to-build-one">What do you need to build one?</h2>
+
+<p>You need Python, the official SDK and a data source you are allowed to use. The <a href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noopener">Python SDK on GitHub</a> installs with `uv add "mcp[cli]"` or `pip install "mcp[cli]"`.</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Note</th></tr></thead><tbody><tr><td data-label="Need">Python and uv or pip</td><td data-label="Note">Any recent version</td></tr><tr><td data-label="Need">The official SDK</td><td data-label="Note">`mcp[cli]`</td></tr><tr><td data-label="Need">A Reddit data source</td><td data-label="Note">The hard part</td></tr><tr><td data-label="Need">A way to test</td><td data-label="Note">The MCP Inspector or an AI app</td></tr><tr><td data-label="Need"><strong>Or skip all four</strong></td><td data-label="Note"><strong>Add RedCopilot as a remote server</strong></td></tr></tbody></table></div>
+
+<p>Reddit's own rules shape the data source. The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use or any use not expressly allowed needs "a separate agreement with Reddit." Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says that from January 12, 2027 it will begin removing API access for apps that have not registered, and that remaining public API access ends in March 2027.</p>
+
+<h2 id="how-do-you-write-the-first-tool">How do you write the first tool?</h2>
+
+<p>Create a server, add one function and mark it as a tool. This follows the quickstart on the SDK page.</p>
+
+<p>```python from mcp.server import MCPServer</p>
+
+<p>mcp = MCPServer("Reddit helper")</p>
+
+<p>@mcp.tool() def top&#95;threads(subreddit: str, limit: int = 5) -> list[dict]: """Return top threads for a subreddit.""" return fetch&#95;threads(subreddit, limit) ```</p>
+
+<p>The SDK README shows `MCPServer` as the entry point when we read it on 9 December 2026. Check the README for your installed version, because names can change between releases.</p>
+
+<p>The function name and the docstring matter. The AI reads both to decide when to call the tool. Write the docstring as a plain sentence about what comes back.</p>
+
+<p>Here `fetch&#95;threads` is yours to write. It is where you add an approved Reddit data source. Keep it small, return plain dictionaries and cap `limit`, so a model cannot ask for a thousand threads in one call.</p>
+
+<h2 id="how-do-you-run-it-and-test-it">How do you run it and test it?</h2>
+
+<p>Run it over streamable HTTP, then try it with an inspector before you add it to an AI app. The SDK page gives this command.</p>
+
+<p>```bash uv run mcp run server.py --transport streamable-http ```</p>
+
+<p>The page's client example connects to a local address on port 8000, and notes that "A URL means Streamable HTTP, the transport you deploy." For a remote server that is the one to pick. Our post on the <a href="https://redcopilot.certifiedkarma.com/blog/test-reddit-mcp-inspector?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">MCP Inspector</a> shows how to test calls one by one.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/build-reddit-mcp-server-2.png" alt="Four steps to build and test a Reddit MCP server" width="640" height="170" loading="lazy"><figcaption>Run command from the Python SDK page: uv run mcp run server.py --transport streamable-http.</figcaption></figure>
+
+<p>Test three things. Does the tool list show up? Does a good input return clean data? Does a bad input return a clear error instead of a crash? Fix those before you connect Claude, Cursor or ChatGPT.</p>
+
+<h2 id="what-does-it-cost-to-build-compared-with-using-redcopilot">What does it cost to build compared with using RedCopilot?</h2>
+
+<p>Building is cheap in code and costly in upkeep. The server is a few dozen lines. The data source, the hosting, the rate limits and the fixes are the real work.</p>
+
+<div class="tbl"><table><thead><tr><th>Task</th><th>Build it yourself</th><th><strong>RedCopilot</strong></th></tr></thead><tbody><tr><td data-label="Task">Write the MCP code</td><td data-label="Build it yourself">You</td><td data-label="**RedCopilot**"><strong>Done: 7 tools</strong></td></tr><tr><td data-label="Task">Get Reddit data</td><td data-label="Build it yourself">You, with approved access</td><td data-label="**RedCopilot**"><strong>Handled for you</strong></td></tr><tr><td data-label="Task">Host the server</td><td data-label="Build it yourself">You</td><td data-label="**RedCopilot**"><strong>Hosted</strong></td></tr><tr><td data-label="Task">Add subreddit rules and trends</td><td data-label="Build it yourself">You write each tool</td><td data-label="**RedCopilot**"><strong>find&#95;subreddits, subreddit&#95;rules, trending&#95;posts</strong></td></tr><tr><td data-label="Task">Keep it working</td><td data-label="Build it yourself">You</td><td data-label="**RedCopilot**"><strong>The Certified Karma team</strong></td></tr></tbody></table></div>
+
+<p>RedCopilot's 7 tools are account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts. You do not need a Reddit API key. RedCopilot handles the Reddit side, and the key you use comes with Starter at $19 a month or Pro at $49 a month. See <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server#pricing" target="_blank" rel="noopener">plans</a>.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/build-reddit-mcp-server-3.png" alt="Decision flow: build your own server or use RedCopilot" width="640" height="170" loading="lazy"><figcaption>Build for private jobs. Use a hosted server for common ones.</figcaption></figure>
+
+<p>Account checks, rules and subreddit search are live. Thread search, history and activity use a public archive and can be a few hours behind. RedCopilot is not affiliated with Reddit.</p>
+
+<h2 id="when-should-you-build-and-when-should-you-use-a-hosted-server">When should you build, and when should you use a hosted server?</h2>
+
+<p>Build when the tool is yours alone. Use a hosted server when the job is already done. A tool that reads your private database is a good build. A tool that reads public Reddit for marketing is already built.</p>
+
+<p>Our post on <a href="https://redcopilot.certifiedkarma.com/blog/self-hosted-vs-hosted-reddit-mcp?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">self-hosted vs hosted Reddit MCP</a> goes through that choice in detail. You can also read how <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-vs-mcp?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">Reddit API vs MCP</a> differ, or see the field in <a href="https://certifiedkarma.com/blog/best-reddit-mcp-servers" target="_blank" rel="noopener">Reddit MCP servers compared</a>.</p>
+
+<p>Need a custom feed or bulk data for your own pipeline? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Ask for more at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="do-i-need-reddit-api-access-to-build-a-reddit-mcp-server">Do I need Reddit API access to build a Reddit MCP server?</h3>
+
+<p>You need some approved way to get Reddit data. That is the part Reddit's terms control. With RedCopilot you skip it, because it handles the Reddit side and needs no Reddit API key. Read the <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key guide</a> for more.</p>
+
+<h3 id="which-transport-should-my-server-use">Which transport should my server use?</h3>
+
+<p>Use streamable HTTP for a server you deploy, and stdio for one that runs on your own machine. The Python SDK page calls streamable HTTP the transport you deploy.</p>
+
+<h3 id="how-do-i-test-the-server-before-connecting-an-ai-app">How do I test the server before connecting an AI app?</h3>
+
+<p>Run it, then call each tool with a good input and a bad one. Use an inspector tool so you see raw requests and answers. Only then add it to an AI app.</p>
+
+<h3 id="when-is-it-better-to-use-a-hosted-server-than-to-build-one">When is it better to use a hosted server than to build one?</h3>
+
+<p>When the job is common and the data is hard to get. RedCopilot is listed in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">official MCP Registry</a> and works inside Claude, ChatGPT and Cursor. You add it from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">app page</a> and skip the build.</p>
+
+<p>Back to that week of searching GitHub. You now know the MCP part is an afternoon, and the data part is the project. Try it now: add RedCopilot from the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server" target="_blank" rel="noopener">app page</a> and ask it "What is trending in r/Python this week?" before you write another line.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture (official docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/learn/server-concepts" target="_blank" rel="noopener">MCP server concepts (official docs)</a></li><li><a href="https://github.com/modelcontextprotocol/python-sdk" target="_blank" rel="noopener">MCP Python SDK (GitHub)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms (Reddit, Inc.)</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration (Reddit Developer Platform)</a></li><li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=redcopilot" target="_blank" rel="noopener">MCP Registry entry for RedCopilot</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=build-reddit-mcp-server">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/build-reddit-mcp-server/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/build-reddit-mcp-server/">https://redcopilot.certifiedkarma.com/blog/build-reddit-mcp-server/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

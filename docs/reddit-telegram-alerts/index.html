@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Telegram Alerts: Bots and Setup Steps for 2026 | RedCopilot guides</title>
+<meta name="description" content="Get Reddit keyword alerts on Telegram with a BotFather bot, an n8n flow and a feed of matches, plus mute rules for groups. RedCopilot judges each thread.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-telegram-alerts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Telegram Alerts: Bots and Setup Steps for 2026 | RedCopilot guides">
+<meta property="og:description" content="Get Reddit keyword alerts on Telegram with a BotFather bot, an n8n flow and a feed of matches, plus mute rules for groups. RedCopilot judges each thread.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-telegram-alerts/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Telegram Alerts: Bots and Setup Steps for 2026</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Make a bot with BotFather, add it to a team group, then use an n8n flow to send each Reddit match from your alert tool&#x27;s feed to that group. Send urgent words with sound and the rest silently. Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts&amp;utm_content=answer">RedCopilot</a> by Certified Karma to read each thread and see what your community says on Reddit this week.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your web3 team works out of one Telegram group. Late on a Sunday, a holder posts in r/CryptoCurrency that your token's bridge is stuck. The thread fills with worried replies. Your team learns about it hours later, when a community mod forwards a screenshot into the group.</p>
+
+<p>Reddit telegram alerts put those posts in front of your team without anyone having to watch Reddit. You need a bot, a feed of Reddit matches and a small n8n flow. <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">RedCopilot</a> handles the next step: reading the thread and telling you what people are worried about.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Try it now: ask RedCopilot "What are people in r/ethereum saying about layer 2 bridges this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-do-you-need-for-reddit-telegram-alerts">What do you need for Reddit Telegram alerts?</h2>
+
+<p>You need a Telegram bot, a group for alerts, a feed of Reddit matches and a place to run n8n. Here is the full list.</p>
+
+<div class="tbl"><table><thead><tr><th>Part</th><th>What it does</th><th>Where you get it</th></tr></thead><tbody><tr><td data-label="Part"><strong>RedCopilot</strong></td><td data-label="What it does"><strong>Reads each thread and says if it needs a reply</strong></td><td data-label="Where you get it"><strong><a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">Web chat</a></strong></td></tr><tr><td data-label="Part">A Telegram bot</td><td data-label="What it does">Posts the alerts</td><td data-label="Where you get it">BotFather in Telegram</td></tr><tr><td data-label="Part">A team group</td><td data-label="What it does">Where alerts land</td><td data-label="Where you get it">Telegram</td></tr><tr><td data-label="Part">A feed of Reddit matches</td><td data-label="What it does">The input</td><td data-label="Where you get it">Your alert tool's RSS feed</td></tr><tr><td data-label="Part">n8n</td><td data-label="What it does">Moves each match to Telegram</td><td data-label="Where you get it">Cloud or self-hosted</td></tr></tbody></table></div>
+
+<p><strong>Which feed?</strong> The <a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README</a> says Reddit set 13 November 2026 as the date for ending RSS feed support. So use an alert tool's own feed. <a href="https://syften.com/" target="_blank" rel="noopener">Syften</a> says you can read matches through RSS, and <a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot</a> lists RSS feeds on its Gold plan. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-rss-feeds-for-alerts?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">Reddit RSS feeds guide</a> covers what still works.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-telegram-alerts-1.png" alt="Five steps to set up Reddit keyword alerts in a Telegram group" width="640" height="210" loading="lazy"><figcaption>Bot first, then the group, then the flow.</figcaption></figure>
+
+<h2 id="how-do-you-create-a-telegram-bot-with-botfather">How do you create a Telegram bot with BotFather?</h2>
+
+<p>Message @BotFather in Telegram, send `/newbot` and follow its steps until it gives you a token. Telegram's <a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">bot tutorial</a> says the token authenticates your bot, not your account.</p>
+
+<ol><li>Open Telegram and search for @BotFather.</li><li>Send `/newbot`.</li><li>Pick a name, such as "Reddit Watch", and a username for the bot.</li><li>Copy the token BotFather sends you.</li></ol>
+
+<p>The tutorial says to treat the token "like a password" and not share it with anyone. If it leaks, you can revoke it in BotFather. Store it in n8n's credentials, never in a shared doc.</p>
+
+<p>The RedCopilot way: before you pick keywords, ask RedCopilot "What words do people in r/solana use when a wallet or bridge breaks?"</p>
+
+<h2 id="how-do-you-add-the-bot-to-a-group-and-find-the-chat-id">How do you add the bot to a group and find the chat ID?</h2>
+
+<p>Add the bot to your alert group, send one message in the group, then read the chat ID from the bot's updates. Telegram's <a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Bot API docs</a> explain that `getUpdates` returns recent messages, and each one carries the chat's ID.</p>
+
+<ol><li>Make a group, such as "Reddit Alerts".</li><li>Add your bot as a member.</li><li>Send "hello" in the group.</li><li>Call `getUpdates` for your bot and find `message.chat.id`.</li></ol>
+
+<p>Do this soon after you send "hello". The Bot API docs say updates are kept for no longer than 24 hours.</p>
+
+<h2 id="how-do-you-build-the-n8n-flow">How do you build the n8n flow?</h2>
+
+<p>Use three nodes: RSS Feed Trigger, IF and Telegram. The flow checks your feed, drops noise and sends the rest.</p>
+
+<ol><li><strong>RSS Feed Trigger.</strong> n8n's <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.rssfeedreadtrigger/" target="_blank" rel="noopener">RSS Feed Trigger docs</a> say it starts a flow when a new feed item appears. Set it to run every X minutes.</li><li><strong>IF node.</strong> Stop items whose title holds a noise word, such as "price prediction" or "airdrop giveaway".</li><li><strong>Telegram node.</strong> n8n's <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/" target="_blank" rel="noopener">Telegram node docs</a> list a Send Message operation. Add your bot credential and the chat ID. The bot must be in the group first.</li></ol>
+
+<p>Our <a href="https://redcopilot.certifiedkarma.com/blog/n8n-reddit-mention-monitor?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">n8n Reddit mention monitor</a> post has a full flow you can copy.</p>
+
+<p>Format each alert so people can act on it from the phone screen:</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-telegram-alerts-2.png" alt="Sample Telegram message layout for a Reddit keyword alert" width="640" height="210" loading="lazy"><figcaption>Urgency first, then where, the title, the words and the link.</figcaption></figure>
+
+<p>The RedCopilot way: when an urgent alert lands, paste the title into RedCopilot and ask "How many people in this thread report the same problem?"</p>
+
+<h2 id="how-do-you-keep-a-telegram-alert-group-from-getting-muted">How do you keep a Telegram alert group from getting muted?</h2>
+
+<p>Split alerts into two groups and send most of them silently. People keep sound on for the group that rarely speaks.</p>
+
+<p>The Telegram Bot API has a `disable&#95;notification` setting. The docs say it sends the message silently, so users get a notification with no sound. Turn it on in the Telegram node for everything but urgent words.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-telegram-alerts-3.png" alt="Two Telegram groups for Reddit alerts, one with sound for urgent words and one silent" width="640" height="220" loading="lazy"><figcaption>One loud group that rarely speaks, one quiet group for everything else.</figcaption></figure>
+
+<div class="tbl"><table><thead><tr><th>Rule</th><th>Why</th></tr></thead><tbody><tr><td data-label="Rule"><strong>Urgent group: sound on, under 5 people</strong></td><td data-label="Why"><strong>Fast replies, no crowd</strong></td></tr><tr><td data-label="Rule">All-mentions group: silent sends</td><td data-label="Why">Read once a day, no buzz</td></tr><tr><td data-label="Rule">Weekly RedCopilot check</td><td data-label="Why">Look for threads your keywords missed</td></tr></tbody></table></div>
+
+<h2 id="what-mistakes-break-telegram-alerts">What mistakes break Telegram alerts?</h2>
+
+<p>The most common mistake is pasting the bot token into a group chat. Anyone who sees it can post as your bot.</p>
+
+<ul><li><strong>Shilling in replies.</strong> In the Certified Karma directory, <a href="https://certifiedkarma.com/subreddits/cryptocurrency/" target="_blank" rel="noopener">r/CryptoCurrency</a> lists 10,176,069 members and a rule against referral links or codes, with a permanent ban. Reddit's <a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules</a> also ask you to participate authentically.</li><li><strong>Sound on for everything.</strong> People mute a group that buzzes all day.</li><li><strong>A dead feed.</strong> If nothing arrives for a week, check the feed address first.</li></ul>
+
+<p>For tools beyond Telegram, see the Certified Karma guide to <a href="https://certifiedkarma.com/blog/reddit-monitoring-tools" target="_blank" rel="noopener">Reddit monitoring tools</a>. Crypto teams should also read our post on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-monitoring-crypto-projects?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">Reddit monitoring for crypto projects</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="do-i-need-to-code-to-get-reddit-alerts-on-telegram">Do I need to code to get Reddit alerts on Telegram?</h3>
+
+<p>No. n8n lets you build the flow from nodes. You only copy a token and a chat ID.</p>
+
+<h3 id="how-do-i-find-my-telegram-groups-chat-id">How do I find my Telegram group's chat ID?</h3>
+
+<p>Add the bot, send a message in the group, then call `getUpdates` and read `message.chat.id`. Do it within 24 hours of that message.</p>
+
+<h3 id="can-redcopilot-send-alerts-to-telegram">Can RedCopilot send alerts to Telegram?</h3>
+
+<p>Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Today you can ask RedCopilot about any thread from your phone browser, with no Reddit API key.</p>
+
+<h3 id="can-i-send-alerts-silently">Can I send alerts silently?</h3>
+
+<p>Yes. Turn on `disable&#95;notification` in the Telegram node. Telegram's docs say the message then arrives with no sound.</p>
+
+<p>Back to that Sunday night. With the bot in place, the stuck-bridge post lands in Reddit Urgent with a buzz, your core team sees it soon after the feed updates, and RedCopilot sums up what holders report. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> with your own project's name.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://core.telegram.org/bots/tutorial" target="_blank" rel="noopener">Telegram bot tutorial</a></li><li><a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Telegram Bot API</a></li><li><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/" target="_blank" rel="noopener">n8n Telegram node docs</a></li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.rssfeedreadtrigger/" target="_blank" rel="noopener">n8n RSS Feed Trigger node docs</a></li><li><a href="https://github.com/karanb192/reddit-mcp-buddy" target="_blank" rel="noopener">reddit-mcp-buddy README</a></li><li><a href="https://syften.com/" target="_blank" rel="noopener">Syften home page</a></li><li><a href="https://f5bot.com/" target="_blank" rel="noopener">F5Bot home page</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-telegram-alerts">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-telegram-alerts/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-telegram-alerts/">https://redcopilot.certifiedkarma.com/blog/reddit-telegram-alerts/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

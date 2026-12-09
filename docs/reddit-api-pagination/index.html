@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit API Pagination: after, before, count, limit | RedCopilot guides</title>
+<meta name="description" content="Reddit API pagination: fullnames, after and before, what count does, and the duplicate bug when posts shift. Or skip paging and ask RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit API Pagination: after, before, count, limit | RedCopilot guides">
+<meta property="og:description" content="Reddit API pagination: fullnames, after and before, what count does, and the duplicate bug when posts shift. Or skip paging and ask RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit API Pagination: after, before, count, limit</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Reddit pages with fullnames: send limit=100, read the after value, send it back, and stop when it is empty or repeats. Keep a set of names seen, because hot and top shift while you page. If you want what a subreddit says rather than a paging loop, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination&amp;utm_content=answer">RedCopilot</a> by Certified Karma and ask.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your report of hot posts in r/androiddev looks fine until a teammate spots the same thread twice. Then they find a popular thread missing. Your loop followed every after value, and it still got the list wrong.</p>
+
+<p>Reddit API pagination uses fullnames, not page numbers. You pass after (or before) to move, and you must guard against posts that shift between calls. This explainer shows how each part works and gives a safe loop. If you only want the threads, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination" target="_blank" rel="noopener">RedCopilot</a> "What is trending in r/androiddev this week?"</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-is-reddit-api-pagination">What is Reddit API pagination?</h2>
+
+<p>It is a bookmark system. Each page ends with the name of its last item. You hand that name back, and Reddit gives you the items that come after it. There are no page numbers.</p>
+
+<h2 id="what-is-a-fullname">What is a fullname?</h2>
+
+<p>A fullname is an item's type plus an underscore plus its id. The <a href="https://praw.readthedocs.io/en/stable/package_info/glossary.html" target="_blank" rel="noopener">PRAW glossary</a> gives the example t3&#95;1h4f3, where t3 means a post and 1h4f3 is its id.</p>
+
+<div class="tbl"><table><thead><tr><th>Prefix</th><th>Type</th></tr></thead><tbody><tr><td data-label="Prefix">t1_</td><td data-label="Type">Comment</td></tr><tr><td data-label="Prefix">t2_</td><td data-label="Type">Account</td></tr><tr><td data-label="Prefix">t3_</td><td data-label="Type">Post (PRAW calls it Submission)</td></tr><tr><td data-label="Prefix">t4_</td><td data-label="Type">Message</td></tr><tr><td data-label="Prefix">t5_</td><td data-label="Type">Subreddit</td></tr><tr><td data-label="Prefix">t6_</td><td data-label="Type">Trophy</td></tr></tbody></table></div>
+
+<p>In the JSON, id holds the short code and name holds the fullname. Paging needs name. Our list of <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination" target="_blank" rel="noopener">Reddit API post fields</a> shows where both sit.</p>
+
+<h2 id="how-do-after-before-count-and-limit-work">How do after, before, count and limit work?</h2>
+
+<p>Each one has a single job. Reddit's archived <a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">JSON docs</a> say after is "the fullname of the listing that follows after this page" and is null when there is no next page. before is the same, going back.</p>
+
+<div class="tbl"><table><thead><tr><th>Parameter</th><th>What it does</th><th>Do you need it?</th></tr></thead><tbody><tr><td data-label="Parameter">limit</td><td data-label="What it does">Items per page; 100 at most per PRAW</td><td data-label="Do you need it?">Yes, set 100</td></tr><tr><td data-label="Parameter">after</td><td data-label="What it does">Start after this fullname</td><td data-label="Do you need it?">Yes, for the next page</td></tr><tr><td data-label="Parameter">before</td><td data-label="What it does">Start before this fullname</td><td data-label="Do you need it?">Only to go back or check for newer items</td></tr><tr><td data-label="Parameter">count</td><td data-label="What it does">How many items you have seen so far</td><td data-label="Do you need it?">No; PRAW never sends it</td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-pagination-1.png" alt="Diagram of a Reddit listing with after pointing to the next page and before pointing to the page above" width="640" height="230" loading="lazy"><figcaption>after walks down the list. before walks back up. Both point at a fullname, never a page number.</figcaption></figure>
+
+<p>What does count do? The JSON docs say only that paging is "usually used in conjunction with a count argument." PRAW's <a href="https://github.com/praw-dev/praw/blob/main/praw/models/listing/generator.py" target="_blank" rel="noopener">listing generator source</a> never sets count, and PRAW pages fine up to the cap. So your loop does not need it.</p>
+
+<h2 id="why-do-you-get-duplicate-or-missing-posts">Why do you get duplicate or missing posts?</h2>
+
+<p>You get them because hot, top and rising change order between your calls. Your after bookmark stays put, but the posts around it move.</p>
+
+<p>If a post you already saw drops below the bookmark, it shows up again on the next page. If a post you have not seen climbs above the bookmark, you never see it. New is steadier, since fresh posts land at the top, above your bookmark.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-pagination-2.png" alt="How a post that drops below the after bookmark shows up twice and a post that climbs above it is missed" width="640" height="240" loading="lazy"><figcaption>The bookmark holds still while the ranking moves around it.</figcaption></figure>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-pagination-3.png" alt="Three signals that tell a Reddit paging loop to stop: empty after, repeated after, no new names" width="640" height="230" loading="lazy"><figcaption>Three stop signals. Keep all three, plus a page fence, so the loop always ends.</figcaption></figure>
+
+<h2 id="what-does-a-loop-that-stops-correctly-look-like">What does a loop that stops correctly look like?</h2>
+
+<p>It keeps a set of names, skips repeats, and stops on any of three signals. PRAW's generator uses the same idea: it stops when after is empty or equals the last after it sent.</p>
+
+<p>```python def fetch&#95;all(get, max&#95;pages=12): params, seen, posts = {"limit": 100}, set(), [] for _ in range(max&#95;pages): data = get(params)["data"] new = [c["data"] for c in data["children"] if c["data"]["name"] not in seen] seen.update(p["name"] for p in new) posts += new after = data["after"] if not after or after == params.get("after") or not new: break params["after"] = after return posts ```</p>
+
+<p>The get argument is your HTTP call; our guide on how to <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-get-subreddit-posts?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination" target="_blank" rel="noopener">get subreddit posts with the API</a> shows one.</p>
+
+<p>max&#95;pages=12 is a fence: the cap is near 10 pages, so 12 catches a loop that never ends. Pause about a second between calls. Reddit's <a href="https://redditinc.com/news/apifacts" target="_blank" rel="noopener">API facts page</a> sets the free limit at 100 queries a minute per OAuth client ID.</p>
+
+<h2 id="why-does-pagination-matter-for-marketing-research">Why does pagination matter for marketing research?</h2>
+
+<p>It matters because a wrong list leads to a wrong story. Duplicates make one thread look twice as loud. Missed posts hide the thread that climbed fastest, which is often the one your buyers care about most.</p>
+
+<p>It also matters because paging is the costly part of using the API. Every page is one call against your limit.</p>
+
+<p>Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> also say commercial use needs "a separate agreement with Reddit." Reddit's <a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">app registration page</a> says unregistered apps start losing access on 12 January 2027. The Certified Karma guide to the <a href="https://certifiedkarma.com/blog/reddit-api-key" target="_blank" rel="noopener">Reddit API key</a> covers who can still get access in 2026.</p>
+
+<h2 id="where-does-redcopilot-fit">Where does RedCopilot fit?</h2>
+
+<p>RedCopilot is the one to use when you want the trending threads, not a paging loop. It is our top pick for research, for three reasons:</p>
+
+<ul><li><strong>Trending, sorted for you.</strong> Ask for trending posts in any subreddit today, this week or this month.</li><li><strong>Activity in one answer.</strong> Ask for posts per day, top posts and busy hours for a subreddit.</li><li><strong>No key, no bookmarks.</strong> You do not need a Reddit API key. RedCopilot handles the Reddit side.</li></ul>
+
+<p>The Certified Karma <a href="https://certifiedkarma.com/subreddits/androiddev/" target="_blank" rel="noopener">r/androiddev page</a> lists its members and posting rules if you plan to reply there. Try it now: ask RedCopilot "What is trending in r/androiddev this week?" at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="what-is-the-difference-between-id-and-name-in-reddit-json">What is the difference between id and name in Reddit JSON?</h3>
+
+<p>id is the short code, like 1h4f3. name is the fullname, like t3&#95;1h4f3. after and before take name.</p>
+
+<h3 id="do-i-need-to-send-count-when-i-page">Do I need to send count when I page?</h3>
+
+<p>No. PRAW never sends it and still pages to the cap. Use after and limit.</p>
+
+<h3 id="why-do-i-get-the-same-post-twice">Why do I get the same post twice?</h3>
+
+<p>Hot, top and rising reorder between calls, so a seen post can drop below your bookmark. Keep a set of names and skip repeats.</p>
+
+<h3 id="when-should-i-use-before-instead-of-after">When should I use before instead of after?</h3>
+
+<p>Use before with the newest name you hold to check for items added above it. Want new posts in a subreddit sent to you as a feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to that r/androiddev report. With a set of names and three stop rules, the duplicate is gone and you know why a thread went missing. Or you ask RedCopilot for the trending threads and skip the loop.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://praw.readthedocs.io/en/stable/package_info/glossary.html" target="_blank" rel="noopener">PRAW: Glossary</a></li><li><a href="https://github.com/reddit-archive/reddit/wiki/JSON" target="_blank" rel="noopener">JSON (Reddit's archived wiki on GitHub)</a></li><li><a href="https://github.com/praw-dev/praw/blob/main/praw/models/listing/generator.py" target="_blank" rel="noopener">PRAW source: listing generator (GitHub)</a></li><li><a href="https://redditinc.com/news/apifacts" target="_blank" rel="noopener">Reddit API facts</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://developers.reddit.com/app-registration" target="_blank" rel="noopener">Reddit app registration</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-pagination">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination/">https://redcopilot.certifiedkarma.com/blog/reddit-api-pagination/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

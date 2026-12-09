@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit API Deleted Posts: What Your App Must Handle | RedCopilot guides</title>
+<meta name="description" content="How to spot deleted and removed Reddit posts in API data, what Reddit&#x27;s terms ask you to do with stored copies, and a small sync job. Or let RedCopilot do it.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-api-deleted-content/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit API Deleted Posts: What Your App Must Handle | RedCopilot guides">
+<meta property="og:description" content="How to spot deleted and removed Reddit posts in API data, what Reddit&#x27;s terms ask you to do with stored copies, and a small sync job. Or let RedCopilot do it.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-api-deleted-content/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit API Deleted Posts: What Your App Must Handle</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Treat a deleted mark as the author&#x27;s choice and a removed mark as a mod or filter action, read removed_by_category to tell them apart, and delete your stored copy in both cases. Re-check stored IDs in batches of 100. If you only need answers about Reddit, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content&amp;utm_content=answer">RedCopilot</a> by Certified Karma and skip the sync job.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your app shows a feed of Reddit posts about home espresso machines. A user writes in: a post they deleted last week still shows up in your app, with their username next to it. You check your database. The copy is there, frozen on the day you fetched it.</p>
+
+<p>Reddit API deleted posts need three things from your app. Tell [deleted] from [removed]. Delete your stored copy in both cases. Run a small job that re-checks stored IDs on a schedule. If you only need answers about what people say on Reddit, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content" target="_blank" rel="noopener">RedCopilot</a> handles the Reddit side so you never run that job.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-does-deleted-mean-in-reddit-api-data">What does deleted mean in Reddit API data?</h2>
+
+<p>Deleted means the author took the post down. Removed means a moderator, a filter or Reddit took it down. Reddit shows [deleted] for the first and [removed] for the second, as our <a href="https://certifiedkarma.com/tools/reddit-undelete/" target="_blank" rel="noopener">Reddit undelete tool</a> explains.</p>
+
+<p>In the JSON you see it in a few places:</p>
+
+<div class="tbl"><table><thead><tr><th>Signal</th><th>Deleted by author</th><th>Removed by mods or Reddit</th></tr></thead><tbody><tr><td data-label="Signal">selftext</td><td data-label="Deleted by author">"[deleted]"</td><td data-label="Removed by mods or Reddit">"[removed]"</td></tr><tr><td data-label="Signal">author</td><td data-label="Deleted by author">"[deleted]"</td><td data-label="Removed by mods or Reddit">not a reliable signal</td></tr><tr><td data-label="Signal">removed&#95;by&#95;category</td><td data-label="Deleted by author">deleted</td><td data-label="Removed by mods or Reddit">moderator, automod&#95;filtered, reddit and others</td></tr><tr><td data-label="Signal">What you do</td><td data-label="Deleted by author">Delete your copy</td><td data-label="Removed by mods or Reddit">Delete your copy</td></tr></tbody></table></div>
+
+<p>The removed&#95;by&#95;category values above are the ones the Certified Karma team reads when it measures removal rates. Read the field first, then fall back to the text marks. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-post-fields?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content" target="_blank" rel="noopener">guide to Reddit API response fields</a> covers the rest of the post object.</p>
+
+<h2 id="how-often-do-posts-disappear">How often do posts disappear?</h2>
+
+<p>More often than most developers expect. The <a href="https://certifiedkarma.com/tools/founder-kit/" target="_blank" rel="noopener">Founder Kit</a> checked up to 600 posts per subreddit from Oct 27 to Nov 26, 2026. In r/startups, 71% of recent posts were removed. In r/SaaS it was 53%, and in r/SideProject 62%.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-deleted-content-1.png" alt="Bar chart of the share of recent posts removed in four subreddits, Oct to Nov 2026" width="640" height="260" loading="lazy"><figcaption>In busy startup subreddits, half or more of new posts are removed. Stored copies go stale fast.</figcaption></figure>
+
+<p>A copy you saved an hour ago can already be out of date. Mods and filters also hold some new posts and approve them later, so status can flip both ways. Our <a href="https://redcopilot.certifiedkarma.com/blog/find-deleted-reddit-comments?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content" target="_blank" rel="noopener">public post on removed comments</a> covers what archives keep.</p>
+
+<h2 id="what-do-reddits-terms-ask-you-to-do-with-stored-copies">What do Reddit's terms ask you to do with stored copies?</h2>
+
+<p>Delete them, and soon. Reddit's <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> say that if any user content "is deleted, gains protected status, or is suspended, withheld, modified, or removed", you "will delete or modify that User Content ... as soon as possible".</p>
+
+<p>The same terms list more cases. You delete data when Reddit asks, when the user asks, or when the law requires it. The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> add that you must "immediately delete any data not required" for your use case. If your access ends, you delete everything, including "any data or models that were derived from" it.</p>
+
+<p>Back to the espresso feed: the fix is not a one-off delete. It is a job that keeps checking.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-deleted-content-2.png" alt="What to do with a stored Reddit post for each status the sync job finds" width="640" height="230" loading="lazy"><figcaption>Three outcomes, three actions. Nothing deleted on Reddit stays in your app.</figcaption></figure>
+
+<h2 id="how-does-a-small-sync-job-work">How does a small sync job work?</h2>
+
+<p>Re-check every stored ID against Reddit in batches of 100, then act on what comes back. Reddit's /api/info endpoint returns posts, comments and subreddits by their fullnames. A fullname is the kind plus the ID, like t3&#95;abc123 for a post. The <a href="https://praw.readthedocs.io/en/stable/code_overview/reddit_instance.html" target="_blank" rel="noopener">PRAW docs</a> say its info helper sends "batches for each 100 fullnames".</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-api-deleted-content-3.png" alt="Loop of a sync job that re-checks stored Reddit post IDs in batches" width="640" height="220" loading="lazy"><figcaption>Load, batch, check, compare, repeat. Small and boring is the goal.</figcaption></figure>
+
+<p>Here is the shape of the job in plain Python:</p>
+
+<p>```python for batch in chunks(stored&#95;ids, 100): live = fetch&#95;info(["t3_" + i for i in batch]) for post&#95;id in batch: post = live.get(post&#95;id) if post is None or post["removed&#95;by&#95;category"]: delete&#95;copy(post&#95;id) elif post["selftext"] in ("[deleted]", "[removed]"): delete&#95;copy(post&#95;id) else: update&#95;copy(post&#95;id, post) sleep&#95;to&#95;stay&#95;under&#95;rate&#95;limit() ```</p>
+
+<p>Four tips keep it sane:</p>
+
+<ul><li><strong>Check new posts more often.</strong> New posts are the ones mods and filters are still reviewing.</li><li><strong>Treat a missing item as gone.</strong> PRAW notes that "Items that cannot be matched will not be generated."</li><li><strong>Store a checked&#95;at time.</strong> It shows when you last saw the post live.</li><li><strong>Keep to the rate limit.</strong> The terms ban going past call limits.</li></ul>
+
+<h2 id="why-does-this-matter-for-marketing-data">Why does this matter for marketing data?</h2>
+
+<p>A feed that keeps removed posts shows a false picture. Removed posts are often spam or rule breaks, so they skew any count of "what people want". Keeping them also breaks the terms and upsets the people who deleted them.</p>
+
+<h2 id="where-does-redcopilot-fit">Where does RedCopilot fit?</h2>
+
+<p>RedCopilot is the best pick when you need answers about Reddit, not a copy of it. Ask what people say about espresso machines this month, or which threads are worth a reply. You get a plain answer, and the sync work is not yours.</p>
+
+<p>You do not need a Reddit API key. RedCopilot handles the Reddit side. It reads public Reddit data and never logs in, posts, comments or votes for you. RedCopilot is not affiliated with Reddit.</p>
+
+<p>RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Try it now: ask RedCopilot "What are people in r/espresso asking about grinders this month?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content" target="_blank" rel="noopener">web chat</a>.</p>
+
+<p>So the user's deleted post is gone from your feed, and the next one will be too. Or you drop the feed and ask RedCopilot instead.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="what-is-the-difference-between-deleted-and-removed">What is the difference between [deleted] and [removed]?</h3>
+
+<p>Deleted means the author took it down. Removed means mods, a filter or Reddit did. Delete your copy either way.</p>
+
+<h3 id="how-fast-must-i-delete-a-removed-post-from-my-database">How fast must I delete a removed post from my database?</h3>
+
+<p>The Developer Terms say "as soon as possible". A daily sync, with new posts checked more often, is a sensible floor.</p>
+
+<h3 id="can-i-keep-deleted-posts-for-research">Can I keep deleted posts for research?</h3>
+
+<p>Not under the standard terms. Research above the limits needs "a separate agreement with Reddit". Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-terms-plain-english?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content" target="_blank" rel="noopener">simple guide to the Reddit API terms</a> explains each clause.</p>
+
+<h3 id="does-redcopilot-show-posts-that-were-removed">Does RedCopilot show posts that were removed?</h3>
+
+<p>RedCopilot answers from public Reddit data about what people say now, so your answers are not built on stale copies. For a single removed post, the free <a href="https://certifiedkarma.com/tools/reddit-undelete/" target="_blank" rel="noopener">Reddit undelete tool</a> shows what a public archive saved. Want removed posts inside RedCopilot? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li><li><a href="https://praw.readthedocs.io/en/stable/code_overview/reddit_instance.html" target="_blank" rel="noopener">Reddit instance, info() (PRAW docs)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-api-deleted-content">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-deleted-content/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-deleted-content/">https://redcopilot.certifiedkarma.com/blog/reddit-api-deleted-content/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

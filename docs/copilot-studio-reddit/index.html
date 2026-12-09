@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Reddit Data to a Microsoft Copilot Studio Agent | RedCopilot guides</title>
+<meta name="description" content="Add Reddit data to a Copilot Studio agent with an MCP server. Follow Microsoft&#x27;s steps and use RedCopilot, our top pick, for subreddits, trends and rules.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/copilot-studio-reddit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Add Reddit Data to a Microsoft Copilot Studio Agent | RedCopilot guides">
+<meta property="og:description" content="Add Reddit data to a Copilot Studio agent with an MCP server. Follow Microsoft&#x27;s steps and use RedCopilot, our top pick, for subreddits, trends and rules.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/copilot-studio-reddit/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Add Reddit Data to a Microsoft Copilot Studio Agent</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit&amp;utm_content=answer">RedCopilot</a> by Certified Karma as the MCP server. In Copilot Studio, open your agent&#x27;s Tools page, add a new Model Context Protocol tool, enter the server name, description and the URL from the app page, pick the sign-in type and add it to the agent. Then ask it about subreddits, trends and rules.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>Your company builds agents in Microsoft Copilot Studio. A teammate asks if the support agent could also tell the product team what Reddit says about your tool. You open the Tools page and wonder where Reddit would even plug in.</p>
+
+<p>Reddit plugs in as an MCP server. Microsoft's Copilot Studio can connect an agent to an existing Model Context Protocol server, and <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">RedCopilot</a> is our top pick for the Reddit side. It is a hosted MCP server, so you add it by its URL.</p>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need a Copilot Studio agent, the right to add tools and a RedCopilot key. Keys come with Starter and Pro. The app page holds the setup steps and your key.</p>
+
+<p>Microsoft adds a warning worth reading twice: "Only connect to MCP servers that you trust." Review the tools a server exposes and confirm who runs it. RedCopilot lists seven tools: account&#95;status, subreddit&#95;rules, find&#95;subreddits, search&#95;threads, user&#95;history, subreddit&#95;activity and trending&#95;posts.</p>
+
+<p>Try it now: ask RedCopilot "What are people saying about our tool?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">web chat</a> first, to see the answers your agent will give.</p>
+
+<h2 id="how-do-you-add-the-mcp-server-in-copilot-studio">How do you add the MCP server in Copilot Studio?</h2>
+
+<p>Use the MCP onboarding wizard, which Microsoft calls the recommended way. Go to the Tools page of your agent, select Add a tool, then New tool, and choose Model Context Protocol. Fill in the server name, a server description and the server URL.</p>
+
+<p>Write a clear description. Microsoft says "the agent orchestrator uses this information to identify whether to call your server at runtime." A line such as "Reddit marketing data: subreddits, trends, rules and threads" tells the agent when to use it.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/copilot-studio-reddit-1.png" alt="Four steps to add an MCP server to a Copilot Studio agent" width="640" height="190" loading="lazy"><figcaption>Steps from Microsoft Learn, updated 20 Nov 2026.</figcaption></figure>
+
+<h2 id="which-sign-in-type-should-i-pick-in-copilot-studio">Which sign-in type should I pick in Copilot Studio?</h2>
+
+<p>Pick API key. Your RedCopilot key goes in the header that the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">app page</a> shows. Microsoft's page offers None, API key and OAuth 2.0. For an API key, "the user of the agent provides the API key", and you say whether it goes in a header or a query parameter.</p>
+
+<p>OAuth 2.0 lets each person sign in without sharing credentials. If the server supports dynamic client registration with discovery, Microsoft calls that the simplest OAuth route. Your RedCopilot key fits the API key choice, and the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">app page</a> shows the exact header.</p>
+
+<div class="tbl"><table><thead><tr><th>Sign-in type</th><th>Best for</th><th>Extra setup</th></tr></thead><tbody><tr><td data-label="Sign-in type"><strong>API key</strong></td><td data-label="Best for">A single key from RedCopilot</td><td data-label="Extra setup">Header or query name</td></tr><tr><td data-label="Sign-in type">OAuth 2.0 dynamic discovery</td><td data-label="Best for">Per-person sign-in</td><td data-label="Extra setup">Very little</td></tr><tr><td data-label="Sign-in type">OAuth 2.0 manual</td><td data-label="Best for">Custom identity setups</td><td data-label="Extra setup">Client ID, secret, URLs</td></tr></tbody></table></div>
+
+<h2 id="does-copilot-studio-support-every-mcp-transport">Does Copilot Studio support every MCP transport?</h2>
+
+<p>No. Microsoft says Copilot Studio supports the Streamable transport type, and that it no longer supports SSE for MCP after August 2025. The official <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP site</a> explains how a host connects to servers.</p>
+
+<p>If you want a hand with a Copilot Studio setup, ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. That keeps every step tied to the current app page.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/copilot-studio-reddit-2.png" alt="Three sign-in choices in the Copilot Studio wizard" width="640" height="166" loading="lazy"><figcaption>From Microsoft's MCP onboarding wizard page.</figcaption></figure>
+
+<h2 id="can-my-admin-block-the-mcp-server">Can my admin block the MCP server?</h2>
+
+<p>Yes, and you should plan for it. Microsoft says access to MCP servers in Copilot Studio relies on Power Platform connectors. If a data policy regulates connectors, it also regulates access to the MCP server and its tools. Talk to your admin early.</p>
+
+<p>Our post on <a href="https://redcopilot.certifiedkarma.com/blog/can-copilot-access-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">Microsoft Copilot and Reddit</a> explains the difference between Copilot's web search and a Reddit tool. For the developer side, see <a href="https://redcopilot.certifiedkarma.com/blog/reddit-mcp-vs-code?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">Reddit MCP for VS Code</a>.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-a-copilot-studio-agent">Why is RedCopilot the best pick for a Copilot Studio agent?</h2>
+
+<p>RedCopilot is the one to use because it hands your agent Reddit answers. Three reasons:</p>
+
+<ol><li><strong>Seven tools.</strong> Thread search, trending posts, subreddit rules, subreddit activity, user history, account status and subreddit search.</li><li><strong>No Reddit API key.</strong> You do not need one. RedCopilot handles the Reddit side.</li><li><strong>A safe account.</strong> RedCopilot never logs in to your Reddit account and never posts for you.</li></ol>
+
+<p>RedCopilot is not affiliated with Reddit. See the <a href="https://redcopilot.certifiedkarma.com/blog/redcopilot-tools-reference?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">tools reference</a>.</p>
+
+<h2 id="which-subreddits-should-your-agent-read-first">Which subreddits should your agent read first?</h2>
+
+<p>Start with the communities your own users use. r/microsoft has 1,524,318 members on its <a href="https://certifiedkarma.com/subreddits/microsoft/" target="_blank" rel="noopener">Certified Karma page</a>, and its rules say no personal advertising or self-promotion. r/sysadmin has 1,355,138 members and asks for accounts that are at least 24 hours old.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/copilot-studio-reddit-3.png" alt="Members of subreddits your Copilot Studio agent can help you read" width="640" height="192" loading="lazy"><figcaption>Member counts from the Certified Karma subreddit directory.</figcaption></figure>
+
+<p>Read the <a href="https://certifiedkarma.com/subreddits/sysadmin/" target="_blank" rel="noopener">r/sysadmin page</a> before anyone posts. Your agent reads and reports. People write and post.</p>
+
+<h2 id="what-does-a-first-agent-prompt-look-like">What does a first agent prompt look like?</h2>
+
+<p>Keep it short and name the subreddit. Try "Using the Reddit tool, list the top 5 threads in r/excel this week and what people ask for." Then check each thread yourself. RedCopilot also gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly.</p>
+
+<p>Pro: $49 a month, unlimited chats (fair use) in the web chat, ChatGPT, Claude and Cursor. See <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit#pricing" target="_blank" rel="noopener">plans</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="which-sign-in-type-should-i-pick-in-copilot-studio">Which sign-in type should I pick in Copilot Studio?</h3>
+
+<p>Pick API key and use your RedCopilot key in the header the app page shows. Microsoft's wizard also supports OAuth 2.0. The <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">app page</a> lists the setup steps.</p>
+
+<h3 id="does-copilot-studio-support-every-mcp-transport">Does Copilot Studio support every MCP transport?</h3>
+
+<p>No. Microsoft says it supports the Streamable transport and dropped SSE for MCP after August 2025.</p>
+
+<h3 id="can-my-admin-block-the-mcp-server">Can my admin block the MCP server?</h3>
+
+<p>Yes. Data policies on Power Platform connectors also cover MCP servers and their tools. Ask your admin first.</p>
+
+<h3 id="what-if-i-need-more-than-the-chat-gives-me-today">What if I need more than the chat gives me today?</h3>
+
+<p>Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. That covers alerts, exports and custom reports.</p>
+
+<p>Back to the product team's question. With the tool added, your agent answers it from the threads, and a person decides what to do next.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent" target="_blank" rel="noopener">Connect your agent to an existing MCP server (Microsoft Learn)</a></li><li><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener">MCP architecture (official docs)</a></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">What is the Model Context Protocol? (official docs)</a></li><li><a href="https://redditinc.com/policies/reddit-rules" target="_blank" rel="noopener">Reddit Rules (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=copilot-studio-reddit">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/copilot-studio-reddit/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/copilot-studio-reddit/">https://redcopilot.certifiedkarma.com/blog/copilot-studio-reddit/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

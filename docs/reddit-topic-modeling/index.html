@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Topic Modeling in Python With BERTopic (2026) | RedCopilot guides</title>
+<meta name="description" content="Run BERTopic on one subreddit&#x27;s last 1000 posts: cleaning, embeddings, labels and a keyword count check. Or ask RedCopilot what the subreddit talks about.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-topic-modeling/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Topic Modeling in Python With BERTopic (2026) | RedCopilot guides">
+<meta property="og:description" content="Run BERTopic on one subreddit&#x27;s last 1000 posts: cleaning, embeddings, labels and a keyword count check. Or ask RedCopilot what the subreddit talks about.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-topic-modeling/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Topic Modeling in Python With BERTopic (2026)</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Use BERTopic in Python: clean the post titles and bodies, embed them, fit the model, then label each topic by reading its top words and a few posts. Check it against plain keyword counts. If you only need the main topics, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling&amp;utm_content=answer">RedCopilot</a> by Certified Karma what the subreddit is talking about.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You have a folder of r/fountainpens posts and one question from your product lead: what do these people keep talking about? You count the top words and get "ink", "pen", "nib" and "paper". True, and no help at all.</p>
+
+<p>Reddit topic modeling fixes that by grouping posts that mean the same thing, even when the words differ. This guide runs BERTopic on one subreddit's last 1000 posts. If you just need the answer, ask <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">RedCopilot</a> what a subreddit is talking about and skip the model.</p>
+
+<h2 id="what-do-you-need-before-you-start">What do you need before you start?</h2>
+
+<p>You need about 1000 posts, Python and one package. In order:</p>
+
+<div class="tbl"><table><thead><tr><th>Need</th><th>Why</th></tr></thead><tbody><tr><td data-label="Need">About 1000 posts, title plus body</td><td data-label="Why">Enough for stable clusters in one subreddit</td></tr><tr><td data-label="Need">Python 3 and `pip install bertopic`</td><td data-label="Why">The install line from the <a href="https://maartengr.github.io/BERTopic/index.html" target="_blank" rel="noopener">BERTopic docs</a></td></tr><tr><td data-label="Need">A lawful source for the posts</td><td data-label="Why">The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> need an agreement for commercial use</td></tr><tr><td data-label="Need">An hour to read and label</td><td data-label="Why">The model groups; you name the groups</td></tr></tbody></table></div>
+
+<p>Why 1000? Reddit listings stop around that depth. Our post on the <a href="https://redcopilot.certifiedkarma.com/blog/reddit-api-1000-limit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">Reddit API 1000 limit</a> explains it. The <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> also bar training AI models on Reddit data without permission. Topic modeling for your own research is a different job, but keep the line in mind.</p>
+
+<p>Getting posts is the hard part, and our <a href="https://redcopilot.certifiedkarma.com/blog/scrape-reddit-without-api?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">scraping methods comparison</a> covers the routes.</p>
+
+<p><strong>The RedCopilot way:</strong> ask "What are the main topics in r/fountainpens this month?" r/fountainpens has about 525K members on its <a href="https://certifiedkarma.com/subreddits/fountainpens/" target="_blank" rel="noopener">Certified Karma page</a>.</p>
+
+<h2 id="how-should-i-clean-reddit-posts-for-topic-modeling">How should I clean Reddit posts for topic modeling?</h2>
+
+<p>Join title and body, then remove the noise that is not about the topic. Reddit text has a few kinds:</p>
+
+<p>```python</p>
+
+<p>def clean(post): text = f"{post['title']}. {post.get('selftext', '')}" text = re.sub(r"https?://\S+", " ", text)        # links text = re.sub(r"\[(removed|deleted)\]", " ", text) # removed bodies text = re.sub(r"&amp;|&gt;|&lt;", " ", text)       # html entities return re.sub(r"\s+", " ", text).strip()</p>
+
+<p>docs = [clean(p) for p in posts if p.get("author") != "AutoModerator"] docs = [d for d in docs if len(d.split()) >= 5] ```</p>
+
+<p>Drop AutoModerator posts and very short ones. Keep stop words in for now. BERTopic's embeddings use the full sentence, and its topic words step handles common words later.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-topic-modeling-1.png" alt="Four steps of a BERTopic run on one subreddit, from cleaning to human labels" width="640" height="210" loading="lazy"><figcaption>The pipeline in this guide. The last step is yours, not the model's.</figcaption></figure>
+
+<h2 id="which-embedding-model-should-i-pick">Which embedding model should I pick?</h2>
+
+<p>Start with BERTopic's default English model, `all-MiniLM-L6-v2`, which the <a href="https://maartengr.github.io/BERTopic/api/bertopic.html" target="_blank" rel="noopener">BERTopic API docs</a> name. It is small and fast on a laptop. For mixed-language subreddits, `BERTopic(language="multilingual")` picks a model that covers 50+ languages.</p>
+
+<p>Only swap the model if the topics look muddy after a first run. A bigger model costs time on every run.</p>
+
+<h2 id="how-do-i-fit-bertopic-and-read-the-topics">How do I fit BERTopic and read the topics?</h2>
+
+<p>Fit on your cleaned docs, then look at the topic table. The BERTopic docs describe it as a technique that uses "transformers and c-TF-IDF to create dense clusters":</p>
+
+<p>```python from bertopic import BERTopic</p>
+
+<p>topic&#95;model = BERTopic(embedding&#95;model="all-MiniLM-L6-v2", min&#95;topic&#95;size=10) topics, probs = topic&#95;model.fit&#95;transform(docs)</p>
+
+<p>info = topic&#95;model.get&#95;topic&#95;info() print(info.head(15)) print(topic&#95;model.get&#95;topic(0))   # top words for topic 0 ```</p>
+
+<p>`min&#95;topic&#95;size` defaults to 10 in the API docs. Raise it to 20 if you get dozens of tiny topics. Topic -1 holds the outliers, posts that fit no cluster. If it is large, the docs list `.reduce&#95;outliers(docs, topics)` to move some of them into the nearest topic.</p>
+
+<h2 id="how-do-i-label-the-topics">How do I label the topics?</h2>
+
+<p>Read the top words and five posts from each topic, then write a short plain name. The model gives you word lists, not meanings. A human label turns "nib, scratchy, smooth, grind" into a name your product lead understands.</p>
+
+<p>```python for t in info.Topic[1:11]: sample = [d for d, k in zip(docs, topics) if k == t] print(t, topic&#95;model.get&#95;topic(t)[:5]) for d in random.sample(sample, min(5, len(sample))): print("   ", d[:120]) ```</p>
+
+<p>Write each label as a noun phrase, like "nib feel and smoothness". Merge two topics if their posts read the same. Keep a note of each choice, so the next run can be compared.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-topic-modeling-2.png" alt="Guide to reading a BERTopic topic table and what to do with each kind of row" width="640" height="288" loading="lazy"><figcaption>What to do with each row type in get&#95;topic&#95;info, using settings from the BERTopic API docs.</figcaption></figure>
+
+<h2 id="what-does-bertopic-add-over-keyword-counts">What does BERTopic add over keyword counts?</h2>
+
+<p>BERTopic groups posts by meaning, while keyword counts only tally words. Here is the difference in practice:</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th>Keyword counts</th><th>BERTopic</th></tr></thead><tbody><tr><td data-label="Question">Setup</td><td data-label="Keyword counts">`collections.Counter`, minutes</td><td data-label="BERTopic">Package and model, an hour</td></tr><tr><td data-label="Question">Groups synonyms</td><td data-label="Keyword counts">No</td><td data-label="BERTopic">Yes, by meaning</td></tr><tr><td data-label="Question">Shows top themes</td><td data-label="Keyword counts">Only words</td><td data-label="BERTopic">Clusters you can name</td></tr><tr><td data-label="Question">Handles slang</td><td data-label="Keyword counts">Counts it as a word</td><td data-label="BERTopic">Groups it by context</td></tr><tr><td data-label="Question">Easy to explain</td><td data-label="Keyword counts">Very</td><td data-label="BERTopic">Needs your labels</td></tr></tbody></table></div>
+
+<p>Run both. Counts are a sanity check. If the top BERTopic topic has none of the top counted words, look again at your cleaning.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-topic-modeling-3.png" alt="Table comparing keyword counts, BERTopic and RedCopilot for finding subreddit topics" width="640" height="234" loading="lazy"><figcaption>Pick counts for a check, BERTopic for your own data, RedCopilot for the answer.</figcaption></figure>
+
+<h2 id="why-is-redcopilot-the-best-pick-when-you-only-need-the-topics">Why is RedCopilot the best pick when you only need the topics?</h2>
+
+<p>RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>For "what does this subreddit talk about?", RedCopilot is the one to use. You skip the data pull, the cleaning and the labelling. You do not need a Reddit API key. RedCopilot handles the Reddit side.</p>
+
+<p>Want it in your own pipeline? RedCopilot gives you API access: paid plans include your own key for the hosted MCP server, so your own AI app or agent can call RedCopilot directly. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Try it now: ask "What are people in r/fountainpens asking about this week?" Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="what-mistakes-ruin-reddit-topic-models">What mistakes ruin Reddit topic models?</h2>
+
+<ol><li><strong>Modeling titles only.</strong> Short titles give thin clusters. Add the body.</li><li><strong>Keeping bot posts.</strong> AutoModerator text forms its own fake topic.</li><li><strong>Trusting the word lists.</strong> Always read real posts before you name a topic.</li><li><strong>Mixing subreddits.</strong> One model per community gives clearer topics.</li></ol>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-many-posts-does-bertopic-need">How many posts does BERTopic need?</h3>
+
+<p>A few hundred works, and about 1000 is better for one subreddit. With fewer, keep `min&#95;topic&#95;size` at 10 and expect more outliers.</p>
+
+<h3 id="why-is-topic--1-so-big">Why is topic -1 so big?</h3>
+
+<p>Topic -1 holds posts that fit no cluster. Short or off-topic posts land there. Clean harder, or use `.reduce&#95;outliers` as the <a href="https://maartengr.github.io/BERTopic/index.html" target="_blank" rel="noopener">BERTopic docs</a> describe.</p>
+
+<h3 id="should-i-model-titles-only-or-titles-and-bodies">Should I model titles only or titles and bodies?</h3>
+
+<p>Titles and bodies. Titles alone are often too short to cluster well. Our guide to <a href="https://redcopilot.certifiedkarma.com/blog/read-reddit-thread-for-insights?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">reading a Reddit thread for insights</a> shows what bodies add. Pair topics with sentiment from our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-sentiment-analysis-python?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">Python sentiment guide</a>. Certified Karma also explains <a href="https://certifiedkarma.com/blog/reddit-trend-spotting" target="_blank" rel="noopener">Reddit trend spotting</a>.</p>
+
+<p>Back to "ink, pen, nib, paper". With named topics, you can tell your product lead what people actually discuss. Or ask at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a> and have the answer before the meeting.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://maartengr.github.io/BERTopic/index.html" target="_blank" rel="noopener">BERTopic documentation</a></li><li><a href="https://maartengr.github.io/BERTopic/api/bertopic.html" target="_blank" rel="noopener">BERTopic API reference</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Reddit Developer Terms</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-topic-modeling">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-topic-modeling/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-topic-modeling/">https://redcopilot.certifiedkarma.com/blog/reddit-topic-modeling/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

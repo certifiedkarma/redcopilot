@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom GPT With Reddit Actions: Setup and Limits | RedCopilot guides</title>
+<meta name="description" content="Can a custom GPT use Reddit through Actions? See how Actions work, what OpenAI says about GPT retirement and why RedCopilot is the easier way to ask Reddit.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/custom-gpt-reddit-actions/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Custom GPT With Reddit Actions: Setup and Limits | RedCopilot guides">
+<meta property="og:description" content="Can a custom GPT use Reddit through Actions? See how Actions work, what OpenAI says about GPT retirement and why RedCopilot is the easier way to ask Reddit.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/custom-gpt-reddit-actions/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Custom GPT With Reddit Actions: Setup and Limits</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>To put Reddit inside ChatGPT, use <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions&amp;utm_content=answer">RedCopilot</a> by Certified Karma. A custom GPT Action needs your own API schema and a Reddit data source behind it, and OpenAI plans to retire custom GPTs. RedCopilot already answers Reddit questions in the web chat and works inside ChatGPT as a custom MCP server.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>You want a GPT that knows what people say in r/ChatGPTPro about a new feature. You open the GPT builder, find the Actions box and stop. It asks for an API schema. You have no Reddit endpoint to describe, and a note on the page says custom GPTs are being retired.</p>
+
+<p>You can still get Reddit into ChatGPT. The cleanest route today is <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions" target="_blank" rel="noopener">RedCopilot</a>, which answers Reddit questions in its own chat and plugs into ChatGPT as a custom MCP server. Here is how a custom GPT Action works, what it needs and where it stops.</p>
+
+<h2 id="what-is-a-custom-gpt-with-actions">What is a custom GPT with Actions?</h2>
+
+<p>A custom GPT is a version of ChatGPT with your instructions, files and tools, and Actions are the tools that call an outside API. OpenAI's docs say <a href="https://developers.openai.com/api/docs/actions/introduction" target="_blank" rel="noopener">GPT Actions</a> are stored in custom GPTs and let users interact with outside apps through RESTful API calls using natural language.</p>
+
+<p>You describe the API's schema and set up sign-in. ChatGPT then decides when to call it. So an Action is a bridge. It needs something real on the other side.</p>
+
+<div class="tbl"><table><thead><tr><th>Part</th><th>What it does</th><th>Who supplies it</th></tr></thead><tbody><tr><td data-label="Part">Instructions</td><td data-label="What it does">Tell the GPT how to behave</td><td data-label="Who supplies it">You</td></tr><tr><td data-label="Part">Knowledge files</td><td data-label="What it does">Reference text, up to 20 files</td><td data-label="Who supplies it">You</td></tr><tr><td data-label="Part">Action</td><td data-label="What it does">Calls an API from the chat</td><td data-label="Who supplies it">You, with a schema</td></tr><tr><td data-label="Part"><strong>RedCopilot</strong></td><td data-label="What it does"><strong>Reddit answers</strong></td><td data-label="Who supplies it"><strong>Ready to use</strong></td></tr></tbody></table></div>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/custom-gpt-reddit-actions-1.png" alt="Custom GPT retirement dates from OpenAI's help page" width="640" height="206" loading="lazy"><figcaption>Dates are from OpenAI's help page for creating and editing GPTs.</figcaption></figure>
+
+<h2 id="can-you-still-create-a-custom-gpt-in-2026">Can you still create a custom GPT in 2026?</h2>
+
+<p>Not on a personal account. OpenAI's <a href="https://help.openai.com/en/articles/8554397-creating-and-editing-gpts" target="_blank" rel="noopener">help page on creating and editing GPTs</a> says personal ChatGPT accounts, including Free, Go, Plus and Pro, cannot create or publish new GPTs. Existing ones stay usable.</p>
+
+<p>The same page says OpenAI plans to retire custom GPTs and move creators to plugins. Standard retirement is scheduled for 11 December 2026. The page is the source of truth, so read your own notice before you build.</p>
+
+<p>So a new Reddit Action on a custom GPT is a poor bet. You would build on something that is going away.</p>
+
+<h2 id="what-would-a-reddit-action-need">What would a Reddit Action need?</h2>
+
+<p>It needs three things: an API for Reddit data, a schema that describes it and sign-in. Each one is work.</p>
+
+<ol><li><strong>A Reddit data source.</strong> Reddit's <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use, or any use not expressly allowed, needs "a separate agreement with Reddit".</li><li><strong>A schema.</strong> You write one file that lists every call the GPT may make.</li><li><strong>Hosting and sign-in.</strong> The Action calls a live server, so someone has to run it.</li></ol>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/custom-gpt-reddit-actions-2.png" alt="How a GPT Action turns a question into an API call" width="640" height="170" loading="lazy"><figcaption>An Action needs an API to call. Reddit data needs one behind it.</figcaption></figure>
+
+<p>Our guide to <a href="https://certifiedkarma.com/blog/reddit-api-pricing" target="_blank" rel="noopener">Reddit API pricing</a> shows what the key route costs. And <a href="https://certifiedkarma.com/blog/can-chatgpt-access-reddit" target="_blank" rel="noopener">Can ChatGPT access Reddit?</a> covers what the chat does on its own.</p>
+
+<p>The RedCopilot way: skip all three. RedCopilot handles the Reddit side, and you do not need a Reddit API key.</p>
+
+<h2 id="why-is-redcopilot-the-best-pick-for-reddit-in-chatgpt">Why is RedCopilot the best pick for Reddit in ChatGPT?</h2>
+
+<p>RedCopilot is the one to use because it is built for Reddit and ready now. RedCopilot is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>Three reasons it is our top pick:</p>
+
+<ul><li><strong>Nothing to build.</strong> No schema, no server and no Reddit key.</li><li><strong>Seven tools in one place.</strong> Thread search, trending posts, subreddit rules, subreddit activity, user history, account status and subreddit search.</li><li><strong>Safe for your account.</strong> RedCopilot never logs in to Reddit and never posts for you.</li></ul>
+
+<p>In r/ChatGPTPro (350,203 members), the rules ban selling products or services and ask for high-quality original posts, per our <a href="https://certifiedkarma.com/subreddits/chatgptpro/" target="_blank" rel="noopener">r/ChatGPTPro page</a>. Ask RedCopilot "What are the rules in r/ChatGPTPro?" before you post there.</p>
+
+<p>Try it now: ask RedCopilot "What are people in r/ChatGPTPro saying this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="how-do-you-add-redcopilot-to-chatgpt">How do you add RedCopilot to ChatGPT?</h2>
+
+<p>Add RedCopilot to ChatGPT with its MCP address and sign-in. The steps are on the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions" target="_blank" rel="noopener">app page</a>. OpenAI's help page says custom MCP server connections are available for ChatGPT Business and Enterprise/Edu customers on ChatGPT web. You add one from Plugins with "Add custom MCP server", and OpenAI warns you to "only connect servers you trust".</p>
+
+<p>MCP users need a RedCopilot key, which comes with Starter and Pro. The Pro plan gives unlimited chats, with fair use, in the web chat, ChatGPT, Claude and Cursor. See <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions#pricing" target="_blank" rel="noopener">pricing</a> for the plans.</p>
+
+<p>If your ChatGPT plan has no custom MCP option, the web chat gives you the same answers. OpenAI's <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">page on custom MCP servers</a> lists who gets it.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/custom-gpt-reddit-actions-3.png" alt="Building a custom GPT Action compared with asking RedCopilot" width="640" height="214" loading="lazy"><figcaption>Two routes to Reddit data. One starts with a schema, one starts with a question.</figcaption></figure>
+
+<p>For a wider look, read <a href="https://redcopilot.certifiedkarma.com/blog/mcp-vs-gpt-actions-vs-plugins?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions" target="_blank" rel="noopener">MCP versus GPT Actions versus plugins</a>.</p>
+
+<h2 id="what-mistakes-trip-people-up-with-custom-gpt-actions">What mistakes trip people up with custom GPT Actions?</h2>
+
+<p>Most problems come from building before checking the plan or the data source.</p>
+
+<ul><li><strong>Starting a new GPT on a personal plan.</strong> Check the creation notice first.</li><li><strong>Pasting a scraper into an Action.</strong> You must still follow Reddit's terms.</li><li><strong>No sign-in design.</strong> Actions run the API with the sign-in you set, so plan it.</li><li><strong>Expecting the GPT to know Reddit by itself.</strong> Without a data source it guesses.</li></ul>
+
+<p>For the simpler version of this question, read <a href="https://redcopilot.certifiedkarma.com/blog/custom-gpt-reddit?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions" target="_blank" rel="noopener">custom GPT and Reddit</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="can-i-still-create-a-custom-gpt-in-2026">Can I still create a custom GPT in 2026?</h3>
+
+<p>On a personal plan, no. OpenAI's help page says Free, Go, Plus and Pro accounts cannot create or publish new GPTs. Business, Enterprise and Edu workspaces depend on workspace settings, so check yours.</p>
+
+<h3 id="does-a-gpt-action-need-a-reddit-api-key">Does a GPT Action need a Reddit API key?</h3>
+
+<p>An Action needs whatever sign-in the API behind it asks for. If that API reads Reddit through Reddit's own API, you must follow Reddit's terms. With RedCopilot you do not need a Reddit key.</p>
+
+<h3 id="what-replaces-custom-gpts">What replaces custom GPTs?</h3>
+
+<p>OpenAI points creators to plugins, which bring instructions, files and connected apps together. OpenAI's <a href="https://developers.openai.com/plugins" target="_blank" rel="noopener">plugin docs</a> explain how to build them. For Reddit, a hosted MCP server such as RedCopilot is the shorter path.</p>
+
+<h3 id="can-i-use-redcopilot-inside-chatgpt">Can I use RedCopilot inside ChatGPT?</h3>
+
+<p>Yes, as a custom MCP server where your ChatGPT plan allows it. Need something beyond the chat, like a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<p>Back to r/ChatGPTPro. Instead of an empty schema box, you now have a route that works today. Open the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions" target="_blank" rel="noopener">web chat</a>, ask your question and see the threads.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://help.openai.com/en/articles/8554397-creating-and-editing-gpts" target="_blank" rel="noopener">Creating and editing GPTs (OpenAI Help)</a></li><li><a href="https://developers.openai.com/api/docs/actions/introduction" target="_blank" rel="noopener">GPT Actions (OpenAI developers)</a></li><li><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">Connecting custom MCP servers in ChatGPT (OpenAI Help)</a></li><li><a href="https://developers.openai.com/plugins" target="_blank" rel="noopener">Plugins (OpenAI developers)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=custom-gpt-reddit-actions">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/custom-gpt-reddit-actions/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/custom-gpt-reddit-actions/">https://redcopilot.certifiedkarma.com/blog/custom-gpt-reddit-actions/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>

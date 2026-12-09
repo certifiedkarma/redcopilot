@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit Data Dumps: Torrents, Sizes and What&#x27;s Inside | RedCopilot guides</title>
+<meta name="description" content="Reddit data dumps explained: monthly zst torrents, a 3.8 TB combined set, what each row holds and how to read it. For live buyer answers, ask RedCopilot.">
+<link rel="canonical" href="https://redcopilot.certifiedkarma.com/blog/reddit-data-dumps/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reddit Data Dumps: Torrents, Sizes and What&#x27;s Inside | RedCopilot guides">
+<meta property="og:description" content="Reddit data dumps explained: monthly zst torrents, a 3.8 TB combined set, what each row holds and how to read it. For live buyer answers, ask RedCopilot.">
+<meta property="og:url" content="https://redcopilot.certifiedkarma.com/blog/reddit-data-dumps/">
+<meta property="og:image" content="https://certifiedkarma.com/assets/img/og-cover.png">
+<meta property="og:site_name" content="RedCopilot guides">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#17231e;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:#16794d}h1{font-size:2rem;line-height:1.2;margin:.4em 0 .3em}
+h2{font-size:1.4rem;line-height:1.3;margin:1.8em 0 .5em}h3{font-size:1.15rem;margin:1.5em 0 .4em}img,svg{max-width:100%;height:auto}
+.top{font-size:.9rem;color:#4b5b54}.top a{color:#4b5b54}.meta{color:#5b6b64;font-size:.92rem;margin:0 0 18px}
+.answer{background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:18px 0}.answer p{margin:.3em 0}
+.lbl0{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#16794d;margin:0}
+.qs{margin:0 0 18px;padding-left:20px;color:#33433c;font-size:.95rem}
+.try{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid #1f8a5b;border-radius:12px;padding:16px 18px;margin:28px 0}
+.try p{margin:0;flex:1 1 260px}.btn.btn2{display:inline-block;background:#1f8a5b;color:#fff!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px}
+.fromus{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f2f8f5;border:1px solid #c9ddd3;border-radius:12px;padding:14px 18px;margin:24px 0}
+.fromus .tx{flex:1 1 260px}.fromus p{margin:.2em 0}.fromus .lb{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#16794d}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border:1px solid #dde5e1;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #e6ece9;min-width:8em}
+th{background:#f5f8f7}tr:last-child td{border-bottom:0}figure{margin:22px 0}figure svg{width:100%;height:auto}
+figcaption{font-size:.88rem;color:#5b6b64;margin-top:6px}blockquote{margin:18px 0;padding:4px 16px;border-left:4px solid #c9ddd3;color:#33433c}
+.lbl{font-weight:700;margin-bottom:.2em}h3.num{display:flex;gap:10px;align-items:baseline}h3.num .n{color:#16794d}
+.list{list-style:none;padding:0}.list li{border-bottom:1px solid #e6ece9;padding:14px 0}.list a{font-weight:600;font-size:1.08rem}
+.list p{margin:.25em 0 0;color:#33433c}.list small{color:#5b6b64}.orig{font-size:.95rem;color:#33433c;border-top:1px solid #e6ece9;padding-top:16px;margin-top:32px}
+footer{font-size:.85rem;color:#5b6b64;margin-top:24px}code{background:#f2f5f4;padding:1px 5px;border-radius:4px}
+@media(max-width:480px){body{font-size:16px}h1{font-size:1.6rem}main{padding:16px 14px 48px}}</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="../">RedCopilot guides</a> · <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps&amp;utm_content=nav">redcopilot.certifiedkarma.com</a></p>
+<article>
+<h1>Reddit Data Dumps: Torrents, Sizes and What&#x27;s Inside</h1>
+<p class="meta">By Certified Karma team · Published <time datetime="2026-12-09">9 Dec 2026</time></p>
+<section class="answer" aria-label="Short answer"><p class="lbl0">Short answer</p><p>Reddit data dumps are zst files of posts and comments, shared by torrent. The combined set to 2025-12 is about 3.8 TB, and monthly files run to 2026-10. For raw rows, download and read them in Python. For what buyers say now, ask <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps&amp;utm_content=answer">RedCopilot</a> by Certified Karma.</p></section>
+
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps">Try RedCopilot free</a></aside>
+<div class="prose">
+<p>A post in r/DataHoarder says "the full Reddit dump is out". You open the link and see a list of month names, a magnet link and a note about seeding. You have 500 GB free and no idea if that is enough, or what you would even find inside the files.</p>
+
+<p>Reddit data dumps are big files of posts and comments, one file per month, shared by torrent. This guide shows the sizes, the format and the contents, using the maintainers' own pages. If you only want to know what buyers say, <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps" target="_blank" rel="noopener">RedCopilot</a> answers that with no download.</p>
+
+<h2 id="what-are-reddit-data-dumps">What are Reddit data dumps?</h2>
+
+<p>A Reddit data dump is a compressed file that holds every post or comment an archive saved for a time span. The files come from archive projects. Arctic Shift, for one, says in its <a href="https://github.com/ArthurHeitmann/arctic_shift" target="_blank" rel="noopener">README</a> that it offers data through large dumps, an API or a web interface.</p>
+
+<p>Each file is read line by line. A line is one JSON object, one post or comment. You do not need a database to start, only a script.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-data-dumps-1.png" alt="From torrent to rows: download, decompress, read, keep" width="640" height="190" loading="lazy"><figcaption>How a dump goes from a torrent to rows you can use.</figcaption></figure>
+
+<p>For community context, r/DataHoarder has 1M members on our <a href="https://certifiedkarma.com/subreddits/datahoarder/" target="_blank" rel="noopener">subreddit page</a>, a place where people trade tips on storing files like these.</p>
+
+<h2 id="how-big-are-the-dumps">How big are the dumps?</h2>
+
+<p>The combined set for 2005-06 to 2025-12 is about 3.8 TB, based on the size in its magnet link. The <a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/download_links.md" target="_blank" rel="noopener">download links page</a> lists no sizes for the monthly files, so plan from the combined figure and check each torrent in your client before you start.</p>
+
+<div class="tbl"><table><thead><tr><th>Item</th><th>What the page lists (9 Dec 2026)</th></tr></thead><tbody><tr><td data-label="Item">Combined `zst` set</td><td data-label="What the page lists (9 Dec 2026)">2005-06 to 2024-12</td></tr><tr><td data-label="Item">Monthly `zst` files</td><td data-label="What the page lists (9 Dec 2026)">2024-04 through 2026-10, 31 months</td></tr><tr><td data-label="Item">Combined magnet size</td><td data-label="What the page lists (9 Dec 2026)">3,804,096,351,995 bytes, about 3.8 TB</td></tr><tr><td data-label="Item">Format from 2024-04</td><td data-label="What the page lists (9 Dec 2026)">`zst` only</td></tr></tbody></table></div>
+
+<p>Try it now: ask RedCopilot "What are people saying about storage tools in r/DataHoarder this week?" in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps" target="_blank" rel="noopener">web chat</a>.</p>
+
+<h2 id="what-format-are-the-files-in">What format are the files in?</h2>
+
+<p>The files are `.zst`, which is Zstandard compression. The Arctic Shift README says to use Python 3.10 or newer with the `zstandard` library, and to work with compressed files instead of unpacking them. It adds that its `scripts/processFiles.py` reads `.zst`, `.zst&#95;blocks`, `.jsonl`, `ndjson` and `.json` files.</p>
+
+<p>For a second tool, Watchful1's <a href="https://github.com/Watchful1/PushshiftDumps" target="_blank" rel="noopener">PushshiftDumps repo</a> has example scripts for the Pushshift dump files. Its `single&#95;file.py` decompresses and iterates over one zst file, and `iterate&#95;folder.py` does the same for every file in a folder.</p>
+
+<p>The older `zst&#95;blocks` format is marked discontinued from 2024-04 on the download page.</p>
+
+<h2 id="what-is-inside-each-row">What is inside each row?</h2>
+
+<p>Each row is a post or a comment as JSON, sorted by `created&#95;utc`. The <a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/file_content_explanations.md" target="_blank" rel="noopener">file content notes</a> explain what the project changed for data from 2023-04 on.</p>
+
+<div class="tbl"><table><thead><tr><th>Field</th><th>What it means</th></tr></thead><tbody><tr><td data-label="Field">`retrieved&#95;on`</td><td data-label="What it means">When the item was fetched, UTC seconds</td></tr><tr><td data-label="Field">`_meta.was&#95;deleted&#95;later`</td><td data-label="What it means">Item was deleted after it was saved</td></tr><tr><td data-label="Field">`_meta.was&#95;initially&#95;deleted`</td><td data-label="What it means">Item was first deleted, then restored</td></tr><tr><td data-label="Field">`_meta.is&#95;edited`</td><td data-label="What it means">The text changed after the first pull</td></tr><tr><td data-label="Field">`body&#95;html`</td><td data-label="What it means">Removed from the files</td></tr></tbody></table></div>
+
+<p>The notes also say content from private and quarantined subreddits is excluded. Rows hold more than you may need, so keep only the columns you use. Our <a href="https://redcopilot.certifiedkarma.com/blog/reddit-database-schema?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps" target="_blank" rel="noopener">Postgres schema guide</a> shows how to store them.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-data-dumps-2.png" alt="Size of the combined Reddit dump in terabytes" width="640" height="138" loading="lazy"><figcaption>Size from the combined 2005-06 to 2025-12 magnet link on the Arctic Shift download page: 3,804,096,351,995 bytes, about 3.8 TB.</figcaption></figure>
+
+<h2 id="why-do-the-torrents-ask-for-seeding">Why do the torrents ask for seeding?</h2>
+
+<p>Torrents work because people who finish a download keep sharing it. The download page says "Please seed the torrents for as long as possible". If you can, leave your client open after you finish, so the next person gets a faster download.</p>
+
+<p>Check your storage and bandwidth first. A multi terabyte pull is a long job on a home line, so start with one month and test your script on it.</p>
+
+<h2 id="what-are-the-rules-for-using-dump-data">What are the rules for using dump data?</h2>
+
+<p>You need to follow Reddit's terms for how you use the content. The <a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Data API Terms</a> say commercial use, or any use not expressly allowed, needs a separate agreement with Reddit, and that users own their content. The <a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Developer Terms</a> say you may not train AI models on Reddit data without permission.</p>
+
+<p>Keep a note of where each file came from and when you got it. If you plan to publish results, check the terms again at that time, because Reddit revised these pages in 2026.</p>
+
+<figure class="post-figure"><img src="https://redcopilot.certifiedkarma.com/blog/img/reddit-data-dumps-3.png" alt="Which dump route fits which job" width="640" height="214" loading="lazy"><figcaption>Match the job to the file set.</figcaption></figure>
+
+<h2 id="where-does-redcopilot-fit">Where does RedCopilot fit?</h2>
+
+<p>RedCopilot is the one to use when your goal is buyer insight and not a data library. It is an AI chat and MCP server for Reddit marketing. It shows what people in your niche are talking about, what is trending and which threads are worth answering, in the web chat or inside Claude, ChatGPT and Cursor.</p>
+
+<p>You do not need a Reddit API key, and RedCopilot never logs in to your Reddit account or posts for you. RedCopilot is not affiliated with Reddit. Need bulk data or a custom feed? Ask for it at <a href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>. Paid plans include your own key for the hosted MCP server, so your own AI app can call RedCopilot directly.</p>
+
+<p>Back to the 500 GB question in r/DataHoarder: you can skip the download for market work. Use the free <a href="https://certifiedkarma.com/tools/similar-subreddits/" target="_blank" rel="noopener">similar subreddits finder</a> to see which communities to read, then ask RedCopilot. If you need an old removed post, the <a href="https://certifiedkarma.com/tools/reddit-undelete/" target="_blank" rel="noopener">Reddit undelete tool</a> shows what a public archive saved. See also <a href="https://redcopilot.certifiedkarma.com/blog/what-happened-to-pushshift?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps" target="_blank" rel="noopener">what happened to Pushshift</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+
+<h3 id="how-big-are-the-reddit-data-dumps">How big are the Reddit data dumps?</h3>
+
+<p>The combined set to 2025-12 shows a size of about 3.8 TB in its magnet link. Monthly files are smaller, and the page lists no per month sizes.</p>
+
+<h3 id="what-format-are-reddit-dumps-in">What format are Reddit dumps in?</h3>
+
+<p>Zstandard compressed files, `.zst`, with one JSON object per line. Read them in Python with the `zstandard` library.</p>
+
+<h3 id="why-do-i-need-to-seed-the-torrents">Why do I need to seed the torrents?</h3>
+
+<p>Seeding keeps the files available. The maintainer asks people to seed for as long as possible.</p>
+
+<h3 id="is-there-an-easier-way-to-learn-what-reddit-says">Is there an easier way to learn what Reddit says?</h3>
+
+<p>Yes. Ask RedCopilot in the <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps" target="_blank" rel="noopener">web chat</a>. Try it at <a href="https://redcopilot.certifiedkarma.com/app?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps" target="_blank" rel="noopener">redcopilot.certifiedkarma.com</a>.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul><li><a href="https://github.com/ArthurHeitmann/arctic_shift" target="_blank" rel="noopener">Arctic Shift README (GitHub)</a></li><li><a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/download_links.md" target="_blank" rel="noopener">Arctic Shift download links (GitHub)</a></li><li><a href="https://github.com/ArthurHeitmann/arctic_shift/blob/master/file_content_explanations.md" target="_blank" rel="noopener">Arctic Shift file content notes (GitHub)</a></li><li><a href="https://github.com/Watchful1/PushshiftDumps" target="_blank" rel="noopener">PushshiftDumps scripts (GitHub)</a></li><li><a href="https://redditinc.com/policies/data-api-terms" target="_blank" rel="noopener">Reddit Data API Terms (Reddit, Inc.)</a></li><li><a href="https://redditinc.com/policies/developer-terms" target="_blank" rel="noopener">Reddit Developer Terms (Reddit, Inc.)</a></li></ul>
+</div>
+<aside class="try" aria-label="Try RedCopilot"><p><strong>Try RedCopilot.</strong> RedCopilot shows what people on Reddit are talking about and what is trending, inside Claude, ChatGPT and Cursor. Free to try.</p><a class="btn" href="https://redcopilot.certifiedkarma.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=reddit-data-dumps">Try RedCopilot free</a></aside>
+<p class="orig">Originally published on <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-dumps/">redcopilot.certifiedkarma.com</a>. Read the original at <a href="https://redcopilot.certifiedkarma.com/blog/reddit-data-dumps/">https://redcopilot.certifiedkarma.com/blog/reddit-data-dumps/</a>.</p>
+</article>
+<footer><a href="../">All RedCopilot guides</a> · RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
+</main>
+</body>
+</html>
