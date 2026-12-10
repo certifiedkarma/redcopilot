@@ -309,7 +309,7 @@ def main():
     # Fresh docs/ each run, so removed posts disappear too
     if DOCS.exists():
         for f in sorted(DOCS.rglob("*"), reverse=True):
-            if not re.fullmatch(r"[0-9a-f]{32}\.txt", f.name):
+            if not re.fullmatch(r"[0-9a-f]{32}\.txt|google[0-9a-f]+\.html", f.name):
                 f.unlink() if f.is_file() else (f.rmdir() if not any(f.iterdir()) else None)
     DOCS.mkdir(exist_ok=True)
     for p in posts:
