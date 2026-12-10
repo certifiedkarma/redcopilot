@@ -137,6 +137,7 @@ def rc_posts(src: Path) -> list[dict]:
             "answer": fm.get("answer") or fm.get("description", ""),
             "date": d, "updated": str(upd)[:10] if upd else None, "questions": [],
             "md": md, "base": RC, "canonical": f"{RC}/blog/{slug}/", "home": "redcopilot.certifiedkarma.com",
+            "type": fm.get("type", ""),
         })
     return out
 
@@ -247,10 +248,41 @@ def index_page(posts) -> str:
     out += f"""<h1>RedCopilot and Certified Karma guides</h1>
 <p><a href="{RC}/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=index">RedCopilot</a> is an AI chat and hosted MCP server for live Reddit marketing data, made by Certified Karma. Ask what people on Reddit are talking about, which subreddits fit your product, and what their rules say, right inside Claude, ChatGPT and Cursor.</p>
 {try_box("index")}
+<p>Browse RedCopilot guides by type: {type_links()}</p>
 <h2>All guides ({len(posts)})</h2>
 <p>Every guide from the <a href="https://certifiedkarma.com/blog/">Certified Karma blog</a>, with RedCopilot guides for Reddit research and marketing.</p>
 <ul class="list">{items}</ul>
 <footer>Each guide is a copy of the original. The original page is the main version. RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma. <a href="https://github.com/certifiedkarma/redcopilot">Source on GitHub</a>.</footer>
+</main>
+</body>
+</html>
+"""
+    return out
+
+
+TYPES = {"how-to": "How-to guides", "list": "Best-of lists", "comparison": "Comparisons",
+         "alternative": "Alternatives", "explainer": "Explainers", "question": "Questions answered"}
+
+
+def type_links(prefix="") -> str:
+    return " · ".join(f'<a href="{prefix}type/{k}/">{v}</a>' for k, v in TYPES.items())
+
+
+def type_page(kind, posts) -> str:
+    name = TYPES[kind]
+    out = head(f"RedCopilot {name.lower()}: Reddit marketing and research",
+               f"All RedCopilot {name.lower()} on Reddit marketing, Reddit research and Reddit MCP servers, from the Certified Karma team.",
+               f"{RC}/blog/type/{kind}/", "website", f"{PAGES}/type/{kind}/")
+    items = "".join(
+        f'<li><a href="../../{esc(p["slug"])}/">{esc(p["title"])}</a><p>{esc(p["description"])}</p>'
+        f'<small>{nice_date(p["updated"] or p["date"])} · <a href="{esc(p["canonical"])}">Original</a></small></li>'
+        for p in posts)
+    out += f"""<p class="top"><a href="../../">All guides</a></p>
+<h1>RedCopilot {esc(name.lower())} ({len(posts)})</h1>
+<p>Browse by type: {type_links("../../")}</p>
+{try_box("type-" + kind)}
+<ul class="list">{items}</ul>
+<footer>Each guide is a copy of the original on <a href="{RC}/blog/type/{kind}/">redcopilot.certifiedkarma.com</a>. RedCopilot is made by Certified Karma and is not affiliated with Reddit. Content © Certified Karma.</footer>
 </main>
 </body>
 </html>
@@ -284,10 +316,17 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(b.no_em_dashes(page(p, b)))
     (DOCS / "index.html").write_text(b.no_em_dashes(index_page(posts)))
+    type_urls = []
+    for kind in TYPES:
+        group = [p for p in posts if p.get("type") == kind]
+        if group:
+            (DOCS / "type" / kind).mkdir(parents=True, exist_ok=True)
+            (DOCS / "type" / kind / "index.html").write_text(b.no_em_dashes(type_page(kind, group)))
+            type_urls.append(f"{PAGES}/type/{kind}/")
     (DOCS / ".nojekyll").write_text("")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {PAGES}/sitemap.xml\n")
     today = max([(p["updated"] or p["date"])[:10] for p in posts] or [date.today().isoformat()])
-    urls = [f"  <url><loc>{PAGES}/</loc><lastmod>{today}</lastmod></url>"] + [
+    urls = [f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in [f"{PAGES}/"] + type_urls] + [
         f"  <url><loc>{PAGES}/{p['slug']}/</loc><lastmod>{(p['updated'] or p['date'])[:10]}</lastmod></url>" for p in posts]
     (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
